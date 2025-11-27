@@ -214,15 +214,16 @@ input:focus, select:focus {
         <!-- Right Side Inputs -->
         <div>
             <label>Category *</label>
-            <select>
-                <option value="">Select Category</option>
-                <option>ID / Cards</option>
-                <option>Electronics</option>
-                <option>Clothing</option>
-                <option>Bags</option>
-                <option>Accessories</option>
-                <option>Others</option>
-            </select>
+            <label for="category">Category *</label>
+<select id="category" name="category" required>
+    <option value="" disabled selected>Select Category</option>
+    <option value="id_cards">ID / Cards</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+    <option value="bags">Bags</option>
+    <option value="accessories">Accessories</option>
+    <option value="others">Others</option>
+</select>
 
             <label>Enter Item Description *</label>
             <input type="text" placeholder="Describe the item you found">
@@ -230,8 +231,8 @@ input:focus, select:focus {
             <label>Where did you find it? *</label>
             <input type="text" placeholder="Enter location">
 
-            <label>Date Found *</label>
-            <input type="date">
+ <label for="dateLost">Date Lost *</label>
+<input type="date" id="dateLost" name="date_lost" required>
 
             <label>Your Contacts (optional)</label>
             <input type="text" placeholder="Phone, email, etc.">

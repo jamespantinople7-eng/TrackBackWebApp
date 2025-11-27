@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrackBack - Claim Request</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+    background:
+    linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),
+    url("BackgroundTB.jpg") center/cover no-repeat;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 50px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.nav {
+    display: flex;
+    gap: 40px;
+    font-weight: 600;
+}
+
+.nav a {
+    text-decoration: none;
+    color: black;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav a:hover::after {
+    content: "";
+    width: 100%;
+    height: 4px;
+    background: #05005C;
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    border-radius: 2px;
+}
+
+/* MAIN CONTAINER */
+.claim-container {
+    width: 900px;
+    margin: 60px auto;
+    background: rgba(5, 0, 92, 0.85);
+    padding: 40px;
+    border-radius: 25px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.claim-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* DESCRIPTION TEXT */
+.claim-desc {
+    font-size: 14px;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* TOP TABS */
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    padding: 10px 30px;
+    background: white;
+    color: #05005C;
+    border-radius: 20px;
+    font-weight: 700;
+    border: none;
+    font-size: 14px;
+}
+
+/* GRID LAYOUT */
+.claim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* UPLOAD BOX */
+.upload-box {
+    width: 100%;
+    height: 250px;
+    border: 3px dashed white;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+}
+
+.upload-box:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.upload-box img {
+    width: 70px;
+    opacity: 0.9;
+}
+
+.upload-box p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* INPUT FIELDS */
+label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 3px solid #7ea5ff;
+}
+
+/* REQUEST BUTTON */
+.request-btn {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: #05005C;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-top: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.request-btn:hover {
+    background: #dfe3ff;
+}
+
+@media (max-width: 800px) {
+    .claim-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="LOGOT.png" alt="TrackBack Logo">
+        <h2>TrackBack</h2>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">HOME</a>
+        <a href="#">ABOUT US</a>
+        <a href="#">CONTACT US</a>
+    </div>
+</header>
+
+<!-- CLAIM REQUEST BOX -->
+<div class="claim-container">
+
+    <div class="claim-title">← Claim Request</div>
+    <p class="claim-desc">
+        “Please fill out this form to claim a found item. The information you provide will be 
+        reviewed by the person who found it for verification.”
+    </p>
+
+    <!-- TABS -->
+    <div class="tab-buttons">
+        <button class="tab-btn">Upload Item Photo</button>
+        <button class="tab-btn">Item Details</button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="claim-grid">
+
+        <!-- UPLOAD BOX -->
+        <div>
+            <div class="upload-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png" alt=" flaticon">
+                <p>Tap to add photo<br><small>Clear photo helps identification</small></p>
+            </div>
+        </div>
+
+        <!-- RIGHT INPUTS -->
+        <div>
+            <label for="category">Category *</label>
+<select id="category" name="category" required>
+    <option value="" disabled selected>Select Category</option>
+    <option value="id_cards">ID / Cards</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+    <option value="bags">Bags</option>
+    <option value="accessories">Accessories</option>
+    <option value="others">Others</option>
+</select>
+
+            <label>Enter Item Description *</label>
+            <input type="text" placeholder="Describe the item you lost" required>
+
+            <label>Where did you lose it? *</label>
+            <input type="text" placeholder="Enter location" required>
+
+ <label for="dateLost">Date Lost *</label>
+<input type="date" id="dateLost" name="date_lost" required>
+
+            
+            <label>Your Contacts (optional)</label>
+            <input type="text" placeholder="Phone, email, etc.">
+        </div>
+    </div>
+
+    <button class="request-btn">REQUEST</button>
+
+</div>
+
+</body>
+</html>
