@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackBack Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 45px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.right-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.right-profile img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+/* SEARCH BAR */
+.search-container {
+    width: 100%;
+    padding: 20px 80px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    font-size: 16px;
+}
+
+/* LAYOUT GRID */
+.dashboard {
+    display: grid;
+    grid-template-columns: 70% 30%;
+    padding: 20px 80px;
+    gap: 30px;
+}
+
+/* LEFT PANEL */
+.category-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.category-box h3 {
+    font-size: 20px;
+    color: #05005C;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.category-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.category-item {
+    width: 110px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.category-item img {
+    width: 38px;
+    opacity: 0.8;
+}
+
+.category-item p {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* LATEST LOST REPORTS */
+.latest {
+    margin-top: 25px;
+}
+
+.latest h3 {
+    font-size: 20px;
+    color: #05005C;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.card-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.item-card {
+    width: 260px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.item-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.item-content {
+    padding: 15px;
+}
+
+.item-content h4 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.item-content p {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 3px;
+}
+
+.available-tag {
+    background: #3ecf5e;
+    color: white;
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+    position: absolute;
+    margin: 10px;
+}
+
+.claim-btn {
+    width: 100%;
+    background: #05005C;
+    color: white;
+    border: none;
+    padding: 10px 0;
+    border-radius: 0 0 20px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.claim-btn:hover {
+    background: #111B3E;
+}
+
+/* RIGHT PANEL */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.side-btn {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #05005C;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    text-align: center;
+}
+
+.side-btn:hover {
+    background: #05005C;
+    color: white;
+}
+
+.stats-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+.stats-box h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #05005C;
+}
+
+.stat-grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat {
+    background: #f8f8ff;
+    width: 48%;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+}
+
+.stat h1 {
+    font-size: 32px;
+    color: #05005C;
+}
+
+.stat p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="LOGOT.png">
+        <h2>TrackBack</h2>
+    </div>
+
+    <div class="right-profile">
+        <img src="profile.png">
+    </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-container">
+    <input type="text" placeholder="Search Item Lost (e.g., iPhone, wallet, keys)">
+</div>
+
+<!-- DASHBOARD GRID -->
+<div class="dashboard">
+
+    <!-- LEFT SIDE -->
+    <div>
+
+        <!-- Category Section -->
+        <div class="category-box">
+            <h3>Browse by Category</h3>
+
+            <div class="category-list">
+                <div class="category-item">
+                    <img src="id.png"><p>ID Cards</p>
+                </div>
+
+                <div class="category-item">
+                    <img src="wallet.png"><p>Wallets/Bags</p>
+                </div>
+
+                <div class="category-item">
+                    <img src="electronics.png"><p>Electronics</p>
+                </div>
+
+                <div class="category-item">
+                    <img src="docs.png"><p>Documents</p>
+                </div>
+
+                <div class="category-item">
+                    <img src="keys.png"><p>Keys</p>
+                </div>
+
+                <div class="category-item">
+                    <img src="user.png"><p>Personal</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Lost Reports -->
+        <div class="latest">
+            <h3>Latest Lost Reports</h3>
+
+            <div class="card-container">
+
+                <!-- CARD 1 -->
+                <div class="item-card">
+                    <div class="available-tag">Available</div>
+                    <img src="lost1.jpg">
+                    <div class="item-content">
+                        <h4>School ID</h4>
+                        <p>Category: ID Cards</p>
+                        <p>Location: Canteen</p>
+                        <p>12 views</p>
+                    </div>
+                    <button class="claim-btn">Claim Request</button>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="item-card">
+                    <div class="available-tag">Available</div>
+                    <img src="watch.jpg">
+                    <div class="item-content">
+                        <h4>Smart Watch</h4>
+                        <p>Category: Electronics</p>
+                        <p>Location: Library</p>
+                        <p>26 views</p>
+                    </div>
+                    <button class="claim-btn">Claim Request</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE PANEL -->
+    <div class="side-panel">
+
+        <div class="side-btn">Report Found Item</div>
+        <div class="side-btn">Report Lost Item</div>
+        <div class="side-btn">My Lost Items</div>
+
+        <div class="stats-box">
+            <h3>Recent Activity</h3>
+            
+            <div class="stat-grid">
+                <div class="stat">
+                    <h1>12</h1>
+                    <p>Items found today</p>
+                </div>
+
+                <div class="stat">
+                    <h1>4</h1>
+                    <p>Items claimed today</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
