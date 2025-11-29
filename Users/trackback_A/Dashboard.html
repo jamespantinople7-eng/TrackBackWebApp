@@ -21,40 +21,37 @@ body {
     background: #f3f6fb;
 }
 
-/* HEADER */
-header {
+/* DASHBOARD HEADER */
+.dashboard-header {
     width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 40px;
-    background: #ffffff;
-    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-.logo {
+.header-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
-.logo img {
-    width: 45px;
+.header-logo {
+    width: 42px;
 }
 
-.logo h2 {
+.dashboard-header h2 {
     font-size: 22px;
     font-weight: 700;
     color: #05005C;
 }
 
-.right-profile {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.right-profile img {
+.header-right img {
     width: 45px;
     height: 45px;
     border-radius: 50%;
@@ -106,12 +103,17 @@ header {
 
 .category-item {
     width: 110px;
+    height: 110px;
     background: #ffffff;
     border-radius: 15px;
     box-shadow: 0 3px 6px rgba(0,0,0,0.15);
     padding: 15px;
     text-align: center;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .category-item img {
@@ -143,60 +145,88 @@ header {
     flex-wrap: wrap;
 }
 
+/* CARD WRAPPER */
 .item-card {
     width: 260px;
-    background: white;
+    background: #ffffff;
     border-radius: 20px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
     overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    position: relative;
+    transition: 0.3s ease;
 }
 
-.item-card img {
+.item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* IMPROVED INDICATOR */
+.available-tag {
+background: #e9ffe9;
+color: #2e8b2e;
+padding: 6px 15px;
+font-size: 12px;
+font-weight: 700;
+border-radius: 12px;
+position: absolute;
+top: 12px;
+right: 12px;
+border: 2px solid #3ecf5e;
+box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+margin-bottom: 10px;
+}
+
+/* HEADER IMAGE SECTION */
+.item-image {
     width: 100%;
-    height: 170px;
+    height: 180px;
+    position: relative;
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
 }
 
+/* CONTENT SECTION */
 .item-content {
-    padding: 15px;
+    background: #ffffff;
+    padding: 18px 16px;
 }
 
 .item-content h4 {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
+    color: #05005C;
 }
 
 .item-content p {
     font-size: 14px;
-    color: #444;
-    margin-bottom: 3px;
+    color: #555;
+    margin: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
-
-.available-tag {
-    background: #3ecf5e;
-    color: white;
-    padding: 5px 12px;
-    font-size: 12px;
-    border-radius: 20px;
-    position: absolute;
-    margin: 10px;
-}
-
+/* CLAIM BUTTON */
 .claim-btn {
     width: 100%;
-    background: #05005C;
-    color: white;
+    padding: 12px 0;
     border: none;
-    padding: 10px 0;
-    border-radius: 0 0 20px 20px;
-    cursor: pointer;
+    background: #05005C;
+    color: #ffffff;
     font-size: 14px;
     font-weight: 600;
+    border-radius: 0 0 20px 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .claim-btn:hover {
-    background: #111B3E;
+    background: #1a1a75;
 }
 
 /* RIGHT PANEL */
@@ -265,15 +295,15 @@ header {
 
 <body>
 
-<!-- HEADER -->
-<header>
-    <div class="logo">
-       <!-- <img src="LOGOT.png"> -->
+<!-- DASHBOARD HEADER -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <img src="logo_TB.png" alt="Logo" class="header-logo">
         <h2>TrackBack</h2>
     </div>
 
-    <div class="right-profile">
-   <!--     <img src="profile.png"> -->
+    <div class="header-right">
+        <img src="profile.png" alt="Profile" class="profile-icon">
     </div>
 </header>
 
@@ -293,29 +323,12 @@ header {
             <h3>Browse by Category</h3>
 
             <div class="category-list">
-                <div class="category-item">
-                   <!-- <img src="id.png"><p>ID Cards</p> -->
-                </div>
-
-                <div class="category-item">
-                  <!--  <img src="wallet.png"><p>Wallets/Bags</p> -->
-                </div>
-
-                <div class="category-item">
-                    <!--<img src="electronics.png"><p>Electronics</p> -->
-                </div>
-
-                <div class="category-item">
-    <!--                <img src="docs.png"><p>Documents</p> -->
-                </div>
-
-                <div class="category-item">
-                 <!--   <img src="keys.png"><p>Keys</p> -->
-                </div>
-
-                <div class="category-item">
-                   <!-- <img src="user.png"><p>Personal</p> -->
-                </div>
+                <div class="category-item"><p>Category 1</p></div>
+                <div class="category-item"><p>Category 2</p></div>
+                <div class="category-item"><p>Category 3</p></div>
+                <div class="category-item"><p>Category 4</p></div>
+                <div class="category-item"><p>Category 5</p></div>
+                <div class="category-item"><p>Category 6</p></div>
             </div>
         </div>
 
@@ -327,13 +340,17 @@ header {
 
                 <!-- CARD 1 -->
                 <div class="item-card">
+                    <div class="item-image">
+                        <img src="BackgroundTB.jpg" alt="Item" style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />
                     <div class="available-tag">Available</div>
-                 <!--   <img src="lost1.jpg"> -->
+                    </div>
+                        
                     <div class="item-content">
                         <h4>School ID</h4>
                         <p>Category: ID Cards</p>
-                        <p>Location: Canteen</p>
-                        <p>12 views</p>
+                        <p>📅 4 hrs ago</p>
+                        <p>📍 Canteen</p>
+                        <p>👁️ 12 views</p>
                     </div>
                     <button class="claim-btn">Claim Request</button>
                 </div>
@@ -341,7 +358,9 @@ header {
                 <!-- CARD 2 -->
                 <div class="item-card">
                     <div class="available-tag">Available</div>
-                  <!--  <img src="watch.jpg"> -->
+                    <div class="item-image">
+                        <img src="BackgroundTB.jpg" alt="Item" style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />
+                    </div>
                     <div class="item-content">
                         <h4>Smart Watch</h4>
                         <p>Category: Electronics</p>
