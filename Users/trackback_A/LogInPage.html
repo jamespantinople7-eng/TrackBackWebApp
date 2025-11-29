@@ -1,257 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrackBack – Log In</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrackBack – Login</title>
 
-  <!-- FONTS -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:"Poppins",sans-serif;
-    }
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
 
-    body{
-      background:white;
-    }
+body{
+  background: #e9edf7;
+}
 
-    /* HEADER */
-    header {
+/* ===================== NAVBAR ========================= */
+header{
   width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 70px;       
-  padding: 40px;     
+  padding: 18px 50px;
   background: white;
-  border-bottom: 1px solid #ddd;
-  position: sticky;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 10;
 }
 
-.logo {
-  height: 100px; 
+.logo{
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.logo img {
-  margin-top: 10px;
-  height: 100%; 
-  width: auto;
+.logo img{
+  height: 40px;
 }
-    .logo h2{
-      font-size:22px;
-      font-weight:700;
-      color:#05005C;
-    }
 
-    .nav{
-      display:flex;
-      gap:40px;
-      font-weight:600;
-    }
+.logo h2{
+  font-size: 22px;
+  font-weight: 700;
+  color: #05005C;
+}
 
-    .nav a{
-      text-decoration:none;
-      color:black;
-      position:relative;
-      padding-bottom:5px;
-    }
+nav{
+  display: flex;
+  gap: 30px;
+}
 
-    .nav a.active::after,
-    .nav a:hover::after{
-      content:"";
-      width:100%;
-      height:4px;
-      background:#05005C;
-      position:absolute;
-      bottom:-6px;
-      left:0;
-      border-radius:2px;
-    }
+nav a{
+  text-decoration: none;
+  font-weight: 600;
+  color: #05005C;
+  font-size: 15px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: .2s;
+}
 
-    /* BACKGROUND */
-    .login-bg{
-      width:100%;
-      height:100vh;
-      background:
-        linear-gradient(rgba(255,255,255,0.50), rgba(255,255,255,0.50)),
-        url("BackgroundTB.jpg") center/cover no-repeat;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      padding:40px 20px;
-    }
+nav a:hover{
+  background: #05005C;
+  color: white;
+}
 
-    /* LOGIN BOX */
-    .login-box{
-      width:420px;
-      background:rgba(255,255,255,0.25);
-      border:4px solid #05005C;
-      border-radius:40px;
-      padding:40px 35px;
-      box-shadow:0px 4px 4px rgba(255,255,255,0.6);
-      backdrop-filter:blur(6px);
-      text-align:center;
-    }
+nav a.active{
+  background: #05005C;
+  color: white;
+}
 
-    .login-box img {
-  height: 100px; 
+/* Hamburger menu */
+.hamburger{
+  width: 28px;
+  height: 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.hamburger span{
   display: block;
-  margin-left: auto;
-  margin-right: auto;
+  height: 4px;
+  background: #05005C;
+  border-radius: 10px;
 }
 
-    .logo {
-  height: 100px; 
+/* Mobile menu */
+@media(max-width:850px){
+  nav{
+    position: absolute;
+    top: 75px;
+    right: 20px;
+    background: white;
+    flex-direction: column;
+    width: 160px;
+    padding: 15px;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 10px;
+  }
+  nav.open{
+    display: flex;
+  }
+  .hamburger{
+    display: flex;
+  }
+}
+
+/* ===================== LOGIN WRAPPER ========================= */
+.login-wrapper{
+  width: 100%;
+  margin-top: 130px; /* push down for navbar */
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  padding: 20px;
 }
 
-.logo img {
-  margin-top: 5px;
-  height: 60px; 
-  width: auto;
-}
-    /* INPUTS */
-    .login-box input{
-      width:100%;
-      padding:12px;
-      margin:7px 0;
-      border-radius:8px;
-      border:2px solid #05005C;
-      background:white;
-      font-size:15px;
-      outline:none;
-    }
-
-    /* REMEMBER ME */
-    .remember {
-    margin-top: 10px;
-    text-align: left;
-    font-size: 14px;
+/* MAIN CARD */
+.login-container{
+  width: 900px;
+  height: 550px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
 
-.remember label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+/* LEFT SIDE */
+.left-panel{
+  background: url("BackgroundTB.jpg") center/cover no-repeat;
+  position: relative;
 }
 
-.remember input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+.left-panel::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5,0,92,0.55);
 }
 
-    /* LINKS */
-    .forgot-links{
-      margin-top:8px;
-      margin-bottom:12px;
-      font-size:13px;
-    }
+.left-content{
+  position: absolute;
+  z-index: 2;
+  color: white;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 80%;
+}
 
-    .forgot-links a{
-      color:#05005C;
-      text-decoration:none;
-      font-weight:600;
-    }
+.left-content img{
+  height: 80px;
+  margin-bottom: 20px;
+}
 
-    /* BUTTON */
-    .btn{
-      width:100%;
-      padding:14px;
-      border:none;
-      background:#05005C;
-      color:white;
-      font-size:17px;
-      font-weight:700;
-      border-radius:10px;
-      margin-top:10px;
-      cursor:pointer;
-    }
+.left-content h2{
+  font-size: 30px;
+  font-weight: 700;
+}
 
-    .btn:hover{
-      background:#2f34a4;
-    }
+.left-content p{
+  margin-top: 10px;
+  font-size: 15px;
+}
 
-    .signup-link{
-      margin-top:15px;
-      font-size:14px;
-    }
+/* RIGHT SIDE */
+.right-panel{
+  padding: 50px 45px;
+}
 
-    .signup-link a{
-      color:#05005C;
-      font-weight:600;
-      text-decoration:none;
-    }
+.top-link{
+  text-align: right;
+  font-size: 14px;
+}
 
-    @media (max-width:450px){
-      .login-box{
-        width:90%;
-        padding:25px;
-      }
-    }
-  </style>
+.top-link a{
+  color: #05005C;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.right-panel h1{
+  margin-top: 25px;
+  margin-bottom: 20px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #05005C;
+}
+
+/* INPUTS */
+.input-group{
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.input-group input{
+  width: 100%;
+  padding: 14px 50px;
+  border-radius: 10px;
+  border: 2px solid #05005C;
+  outline: none;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.input-group i{
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #05005C;
+}
+
+.show-pass{
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-btn{
+  width: 100%;
+  padding: 14px;
+  background: #05005C;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* SOCIAL ICONS */
+.or{
+  text-align: center;
+  margin: 20px 0;
+}
+
+.social-icons{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.social-icons div{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.google{ background: #dd4b39; }
+.fb{ background: #3b5998; }
+.twitter{ background: #1da1f2; }
+
+</style>
 </head>
+
 <body>
 
-<!-- HEADER -->
+<!-- ================= NAVBAR ================= -->
 <header>
   <div class="logo">
     <img src="logo_TB.png" alt="">
     <h2>TrackBack</h2>
   </div>
 
-  <div class="nav">
-    <a href="#">HOME</a>
-    <a href="#">ABOUT US</a>
-    <a href="#">CONTACT US</a>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
   </div>
 </header>
 
-<!-- LOGIN SECTION -->
-<section class="login-bg">
-  <div class="login-box">
-    <img src="logo_TB.png" alt="logo">
-    <h1>LOG IN</h1>
+<!-- ================= LOGIN AREA ================= -->
+<div class="login-wrapper">
 
-    <form>
-      <input type="email" placeholder="Enter Email" required>
-      <input type="password" placeholder="Enter Password" required> 
+  <div class="login-container">
 
-<div class="remember">
-  <label>
-      <input type="checkbox">
-      Remember Me 
-  </label>
+    <div class="left-panel">
+      <div class="left-content">
+        <img src="logo_TB.png">
+        <h2>Welcome Back!</h2>
+        <p>Log in and continue tracking lost and found items.</p>
+      </div>
+    </div>
+
+    <div class="right-panel">
+
+      <p class="top-link">
+        Don't have an account?
+        <a href="SignUpPage.html">Create one</a>
+      </p>
+
+      <h1>Log In</h1>
+
+      <form>
+        <div class="input-group">
+          <i>👤</i>
+          <input type="text" placeholder="Email / Username" required>
+        </div>
+
+        <div class="input-group">
+          <i>🔒</i>
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <div class="show-pass">
+          <div>
+            <input type="checkbox" onclick="togglePass()">
+            <label>Show Password</label>
+          </div>
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <button class="login-btn">Log In</button>
+
+        <div class="or">Or with</div>
+
+        <div class="social-icons">
+          <div class="google">G</div>
+          <div class="fb">f</div>
+          <div class="twitter">t</div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
 </div>
 
-      <div class="forgot-links">
-        <a href="#">Forgot password?</a> | 
-        <a href="ForgotPassword.html">Recover here</a>
-      </div>
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("open");
+}
 
-      <button class="btn" type="submit">LOG IN</button>
-
-
-      <p class="signup-link">
-      
-        Don't have an account?   <a href="SignUpPage.html">Sign Up here</a>
-      </p>
-    </form>
-  </div>
-</section>
+function togglePass(){
+  const pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
 
 </body>
 </html>
