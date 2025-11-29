@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrackBack | Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{
+  margin:0; padding:0; box-sizing:border-box;
+  font-family:"Poppins", sans-serif;
+}
+
+.profile-container{
+  width:88%;
+  margin:40px auto;
+  background: rgba(255,255,255,0.90);
+  backdrop-filter: blur(8px);
+  border:4px solid #05005C;
+  border-radius:25px;
+  padding:25px 35px;
+}
+
+
+/* HEADER */
+header{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:70px;
+  padding:40px;
+  background:white;
+  border-bottom:1px solid #ddd;
+}
+
+.logo{
+  height:100px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  height:60px;
+}
+
+.logo h2{
+  font-size:22px;
+  font-weight:700;
+  color:#05005C;
+}
+
+.nav{
+  display:flex;
+  gap:40px;
+}
+
+.nav a{
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+  position:relative;
+}
+
+.nav a.active::after,
+.nav a:hover::after{
+  content:"";
+  width:100%;
+  height:3px;
+  background:#05005C;
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  border-radius:2px;
+}
+
+/* PROFILE MAIN CARD */
+.profile-container{
+  width:88%;
+  margin:40px auto;
+  background:white;
+  border:4px solid #05005C;
+  border-radius:25px;
+  padding:25px 35px;
+}
+
+.cover-img{
+  width:100%;
+  height:180px;
+  border-radius:18px;
+  object-fit:cover;
+  border:3px solid #05005C;
+}
+
+/* Edit Cover Button */
+.edit-cover{
+  margin-top:10px;
+  background:#05005C;
+  color:white;
+  padding:8px 18px;
+  border:none;
+  border-radius:20px;
+  font-size:14px;
+  cursor:pointer;
+  float:right;
+}
+
+/* PROFILE ROW */
+.profile-row{
+  display:flex;
+  gap:25px;
+  margin-top:20px;
+}
+
+/* PROFILE PIC */
+.profile-pic-box{
+  width:170px;
+  height:170px;
+}
+
+.profile-pic-box img{
+  width:100%;
+  height:100%;
+  border-radius:100%;
+  border:4px solid #05005C;
+  object-fit:cover;
+}
+
+/* USER INFO */
+.profile-info{
+  flex:1;
+  margin-top:5px;
+}
+
+.profile-info h2{
+  font-size:28px;
+  font-weight:700;
+  color:#05005C;
+}
+
+.helper-badge{
+  color:#0085ff;
+  font-size:15px;
+  font-weight:600;
+}
+
+.profile-info p{
+  margin-top:5px;
+}
+
+.edit-btn{
+  margin-top:14px;
+  padding:8px 22px;
+  background:#05005C;
+  color:white;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* STATS BOXES */
+.stats-boxes{
+  display:flex;
+  justify-content:space-between;
+  margin-top:30px;
+  gap:20px;
+}
+
+.stat{
+  flex:1;
+  background:white;
+  text-align:center;
+  padding:20px;
+  border-radius:18px;
+  border:3px solid #05005C;
+  font-weight:700;
+  color:#05005C;
+}
+
+.stat-number{
+  font-size:28px;
+  font-weight:800;
+  margin-top:10px;
+  color:#111B3E;
+}
+
+/* HERO POINTS SECTION */
+.hero-section{
+  margin-top:30px;
+  background:white;
+  border:3px solid #05005C;
+  border-radius:20px;
+  padding:20px;
+}
+
+.hero-title{
+  font-size:20px;
+  font-weight:700;
+  color:#05005C;
+}
+
+.hero-bar{
+  width:100%;
+  height:14px;
+  background:#d7d7ff;
+  border-radius:20px;
+  margin:15px 0;
+  overflow:hidden;
+}
+
+.hero-fill{
+  width:65%;
+  height:100%;
+  background:#05005C;
+}
+
+.tasks-btn{
+  background:#05005C;
+  color:white;
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width:900px){
+  .profile-row{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .stats-boxes{
+    flex-direction:column;
+  }
+}
+body {
+  background: url("BackgroundTB.jpg") center/cover no-repeat fixed;
+}
+.profile-container {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <img src="logo_TB.png" alt="">
+    <h2>TrackBack</h2>
+  </div>
+
+  <nav class="nav">
+    <a href="home.html">HOME</a>
+    <a href="#" class="active">PROFILE</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<!-- MAIN PROFILE CARD -->
+<div class="profile-container">
+
+  <img src="cover.jpg" class="cover-img" alt = "profile pic">
+  <button class="edit-cover">Edit cover photo</button>
+
+  <div class="profile-row">
+
+    <!-- PROFILE PIC -->
+    <div class="profile-pic-box">
+      <img src="profilepic.jpg" alt="">
+    </div>
+
+    <!-- USER INFO -->
+    <div class="profile-info">
+      <h2>ASHLY NICLE MAMITES</h2>
+      <div class="helper-badge">💠 Helper</div>
+      <p>"Honesty is the best policy"</p>
+      <p>📧 mamitestnickol@gmail.com</p>
+      <p>📅 January 11, 2005</p>
+
+      <button class="edit-btn">✏ Edit</button>
+    </div>
+
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-boxes">
+    <div class="stat">
+      Items Found
+      <div class="stat-number">5</div>
+    </div>
+
+    <div class="stat">
+      Items Returned
+      <div class="stat-number">3</div>
+    </div>
+
+    <div class="stat">
+      Report Submitted
+      <div class="stat-number">8</div>
+    </div>
+  </div>
+
+  <!-- HERO POINTS -->
+  <div class="hero-section">
+    <div class="hero-title">Hero Points</div>
+    <div class="hero-bar">
+      <div class="hero-fill"></div>
+    </div>
+    <button class="tasks-btn">View Tasks to Earn Points</button>
+  </div>
+
+</div>
+
+</body>
+</html>
