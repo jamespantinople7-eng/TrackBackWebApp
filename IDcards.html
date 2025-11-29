@@ -7,9 +7,17 @@
 
 <style>
     body {
+       
+        background-image: url('BackgroundTB.jpg'); 
+            
+          
+        background-repeat: no-repeat;
+        background-size: cover; 
+        opacity: 0.8;
+        background-attachment: fixed;
         margin: 0;
         font-family: Arial, sans-serif;
-        background: #0e1b66;
+    
     }
 
     /* Header */
@@ -42,11 +50,11 @@
     .container {
         margin: auto;
         width: 90%;
-        background: rgba(255, 255, 255, 0.1);
+        background-color: #0e1b66;
         padding: 30px;
         border-radius: 20px;
         margin-top: 15px;
-        border: 1px solid rgba(255,255,255,0.4);
+        border: 5px solid white;
     }
 
     /* Category title */
@@ -83,21 +91,7 @@
     }
 
     /* Card */
-    .cards {
-        display: flex;
-        gap: 25px;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    }
-
-    .card {
-        width: 30%;
-        background: white;
-        border-radius: 20px;
-        padding: 10px;
-        box-shadow: 0 0 10px rgba(0,0,0,0.15);
-        position: relative;
-    }
+    
 
     .status {
         position: absolute;
@@ -111,10 +105,35 @@
         font-weight: bold;
     }
 
+    .cards {
+        display: flex;
+        gap: 25px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 30%;
+        background: white;
+        border-radius: 20px;
+        padding: 10px;
+         border: 3px solid black;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        position: relative;
+       
+        text-align: center; 
+    }
+
+   
     .card img {
-        width: 100%;
+        width: 75%;
         border-radius: 10px;
         margin-bottom: 15px;
+       
+        display: block; 
+        margin-top: 10px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .item-title {
@@ -154,16 +173,17 @@
 <!-- Top Brand Header -->
 <div class="header">
     <img src="LOGOT.png" alt="Logo" style="width:20px !important;">
+
     TrackBack
 </div>
 
 <!-- Back Button -->
-<div class="back-btn">← ID Cards</div>
+<div class="back-btn">← Wallet/Bags</div>
 
 <!-- Main container -->
 <div class="container">
 
-    <div class="category-title">Category: ID Cards</div>
+    <div class="category-title">Category: Wallet/Bags</div>
 
     <!-- Search bar -->
     <div class="search-bar">
@@ -177,9 +197,9 @@
         <!-- Card 1 -->
         <div class="card">
             <div class="status">Available</div>
-            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
-            <div class="item-title">School ID (ID Cards)</div>
-            <div class="item-desc">Black iPhone with blue case</div>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-title">ID Cards</div>
+            <div class="item-desc">Black </div>
 
             <div class="info">⏱ 4 hrs ago</div>
             <div class="info">📍 Canteen</div>
@@ -192,8 +212,8 @@
         <div class="card">
             <div class="status">Available</div>
             <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
-            <div class="item-title">School ID (ID Cards)</div>
-            <div class="item-desc">Clear case with black lanyard</div>
+            <div class="item-title">School ID</div>
+            <div class="item-desc">color black big</div>
 
             <div class="info">⏱ 5 hrs ago</div>
             <div class="info">📍 Gym</div>
@@ -205,8 +225,8 @@
         <!-- Card 3 -->
         <div class="card">
             <div class="status">Available</div>
-            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2">
-            <div class="item-title">School ID (ID Cards)</div>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-title">School ID</div>
             <div class="item-desc">Pink Chanel Wallet</div>
 
             <div class="info">⏱ 9 hrs ago</div>
@@ -221,4 +241,3 @@
 
 </body>
 </html>
-
