@@ -235,9 +235,9 @@ nav a.active{
   </div>
 
   <nav id="navMenu">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
+    <a href="LandingPage.html#home">Home</a>
+    <a href="LandingPage.html#about">About</a>
+    <a href="LandingPage.html#contact">Contact</a>
   </nav>
 
   <div class="hamburger" onclick="toggleMenu()">
@@ -260,11 +260,11 @@ nav a.active{
 
       <h1>Sign Up</h1>
 
-      <form>
-        <div class="input-group"><i>👤</i><input type="text" placeholder="First Name" required></div>
-        <div class="input-group"><i>👤</i><input type="text" placeholder="Last Name" required></div>
-        <div class="input-group"><i>📧</i><input type="email" placeholder="Email Address" required></div>
-        <div class="input-group"><i>🎂</i><input type="date" required></div>
+      <form id="signupForm">
+        <div class="input-group"><i>👤</i><input type="text" id="firstName" placeholder="First Name" required></div>
+        <div class="input-group"><i>👤</i><input type="text" id="lastName" placeholder="Last Name" required></div>
+        <div class="input-group"><i>📧</i><input type="email" id="email" placeholder="Email Address" required></div>
+        <div class="input-group"><i>🎂</i><input type="date" id="birthDate" required></div>
         <div class="input-group"><i>🔒</i><input type="password" id="password" placeholder="Password" required></div>
         <div class="input-group"><i>🔒</i><input type="password" id="confirmPass" placeholder="Confirm Password" required></div>
 
@@ -277,11 +277,49 @@ nav a.active{
   </div>
 </div>
 
-<script>
+<!-- <script>
 function toggleMenu(){
   document.getElementById("navMenu").classList.toggle("open");
 }
+</script> -->
+
+<script type="module">
+import { registerUser } from "../Controllers/Auth/register.js";
+
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("open");
+}
+
+document.getElementById("signupForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const formData = {
+    FirstName: document.getElementById("firstName").value.trim(),
+    LastName: document.getElementById("lastName").value.trim(),
+    Email: document.getElementById("email").value.trim(),
+    BirthDate: document.getElementById("birthDate").value.trim(),
+    Password: document.getElementById("password").value
+  };
+
+  const confirmPass = document.getElementById("confirmPass").value;
+
+  if (formData.Password !== confirmPass) {
+    alert("Passwords do not match");
+    return;
+  }
+
+  const result = await registerUser(formData);
+
+  if (!result.success) {
+    alert(result.message);
+    return;
+  }
+
+  alert("Account created successfully!");
+  window.location.href = "LogInPage.html";
+});
 </script>
+
 
 </body>
 </html>
