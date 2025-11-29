@@ -363,5 +363,39 @@ function togglePass(){
 }
 </script>
 
+<script type="module">
+import { loginUser } from "../Controllers/Auth/login.js";
+
+document.querySelector("form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const emailOrUsername = document.querySelector("input[type='text']").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!emailOrUsername || !password) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  const credentials = {
+    Email: emailOrUsername, // backend uses Email field
+    Password: password
+  };
+
+  const result = await loginUser(credentials);
+
+  if (!result.success) {
+    alert(result.message);
+    return;
+  }
+
+  alert("Login successful!");
+
+  // redirect to dashboard or home page
+  window.location.href = "dashboard.html"; 
+});
+</script>
+
+
 </body>
 </html>
