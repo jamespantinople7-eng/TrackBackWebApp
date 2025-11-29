@@ -112,296 +112,418 @@ body {
   font-weight: 600;
 }
 
-    /* HERO SECTION */
+/* HERO SECTION */
 .hero {
   width: 100%;
-  height: 90vh; /* Make hero fill the whole screen */
-  padding: 40px 20px;
-
+  min-height: 90vh;
+  padding: 60px 8%;
   background:
-    /* White overlay at 50% opacity */
-    linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),
+    linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)),
     url("BackgroundTB.jpg") center/cover no-repeat;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 40px;
+  gap: 60px;
   flex-wrap: wrap;
-  text-align: left;
+  
 }
 
-
+/* Logo box (left side) */
 .logo-box {
-  width: 480px;
-  height: 480px;
-  margin-left: 180px;
-  margin-top: 20px;
-  background: rgba(255,255,255,0.25);
-  border: 5px solid #05005C;
-  border-radius: 50px;
+  width: 400px;
+  height: 400px;
+  background: rgba(255,255,255,0.35);
+  border: 4px solid #05005C;
+  border-radius: 40px;
   padding: 25px;
   text-align: center;
   animation: fadeUp 1s ease forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .logo-box img {
-  width: 80%;
+  width: 70%;
+  margin: 0 auto;
 }
 
 .logo-box p {
-  margin-top: 15px;
-  font-size: 24px;
+  margin-top: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: #05005C;
+  letter-spacing: 1px;
 }
 
+/* Text (right side) */
 .hero-text {
-  max-width: 500px;
-  margin-right: 100px;
-  text-align: left;
+  max-width: 520px;
   animation: fadeRight 1s ease forwards;
 }
 
 .hero-text h1 {
-  
-  font-size: 52px;
+  font-size: 56px;
   font-family: "Montserrat", sans-serif;
   font-weight: 800;
   color: #05005C;
+  line-height: 1.15;
 }
 
 .hero-text p {
-  margin-top: 10px;
+  margin-top: 18px;
   font-size: 20px;
-  color: #111B3E;
-  line-height: 32px;
+  color: #222C55;
+  line-height: 34px;
 }
 
 .cta {
   display: inline-block;
-  margin-top: 25px;
-  padding: 12px 30px;
+  margin-top: 30px;
+  padding: 14px 38px;
   background: #05005C;
   color: white;
-  border-radius: 25px;
+  border-radius: 30px;
   font-weight: 700;
   text-decoration: none;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
 }
 
 .cta:hover {
-  background: #0b0b95;
-}
-/*
-/* ABOUT SECTION */
-.about-section { 
-  width: 100%; 
-  height: 100vh; 
-  padding: 40px 20px; 
-  background: linear-gradient(#040230ba), url("BackgroundTB.jpg") center/cover no-repeat; 
-  width: 100%; 
-  height: 100vh; 
-  color: white; 
-  padding: 80px 20px; 
-  text-align: center; 
+  background: #0a0a95;
+  transform: translateY(-3px);
 }
 
-.section-title {
-  background: white;
-  color: #05005C;
-  padding: 15px 60px;
-  border-radius: 50px;
-  width: fit-content;
-  margin: 30px auto 50px;
-  font-size: 36px;
-  font-weight: 800;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-.about-inner-box {
-  background: white;
-  padding: 20px 40px;
-  border: 4px solid #05005C;
-  border-radius: 25px;
-  color: #05005C;
-  font-size: 18px;
-  line-height: 1.7;
-  text-align: justify;
-  max-width: 900px;
-  margin: 0 auto 40px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .logo-box {
+    width: 320px;
+    height: 320px;
+  }
+
+  .hero-text h1 {
+    font-size: 42px;
+  }
+
+  .hero-text p {
+    font-size: 18px;
+  }
 }
 
+/* ============================
+   ABOUT US SECTION (OPTION A)
+=============================== */
+/* ABOUT WRAPPER */
+.about-wrapper {
+    padding: 80px 10%;
+    background: #ffffff;
+}
+
+/* Section Header */
+.about-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.about-header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #05005C;
+}
+
+.about-header p {
+    max-width: 700px;
+    margin: 10px auto 0;
+    color: #444;
+    font-size: 18px;
+}
+
+/* MAIN ABOUT FLEX */
+.about-main {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TEXT SIDE */
+.about-content {
+    flex: 1;
+    min-width: 320px;
+}
+
+.section-subtitle {
+    font-size: 26px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.about-intro {
+    color: #333;
+    margin: 12px 0 28px;
+    line-height: 1.7;
+}
+
+
+
+/* CARDS */
+.about-card-grid {
+    display: grid;
+    gap: 18px;
+}
 
 .about-card {
-  max-width: 1100px;
-  margin: auto;
-  background: rgba(255,255,255,0.2);
-  border: 4px solid white;
-  padding: 40px;
-  border-radius: 40px;
-  animation: fadeUp 1s ease forwards;
+    background: #fff;
+    border: 1px solid #dbe1ff;
+    border-radius: 22px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: .25s;
 }
 
-.about-inner-box {
-  background: white;            
-  padding: 18px 25px;          
-  border: 3px solid #05005C;
-  border-radius: 28px;
-  color: #05005C; 
-  font-size: 18px;
-  line-height: 1.6;
-  text-align: justify;
-  width: 90%;                 
-  max-width: 900px;
-  margin: 0 auto 30px;         
+.about-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
 
-
-.about-text {
-  font-size: 20px;
-  line-height: 32px;
-  margin-bottom: 40px;
+.card-icon {
+    font-size: 34px;
 }
 
-/* MISSION & VISION */
-.mv-container {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-.mv-title {
-  background: white;
-  color: #05005C;
-  font-size: 22px;
-  font-weight: 800;
-  border: 4px solid #040230ba;
-  border-radius: 50px;
-  padding: 8px 30px;
-  width: fit-content;
-  margin: -50px auto 20px; /* pulls title upward like the image */
+.card-text h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
 }
 
 
-.mv-box {
-  width: 380px;
-  background: white;
-  padding: 25px 35px;
-  border-radius: 25px;
-  border: 4px solid #05005C;
-  color: #05005C;
-  font-weight: 600;
-  text-align: justify;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+/* ILLUSTRATION */
+.about-illustration img {
+    width: 420px;
+    max-width: 90%;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
 }
 
 
-/* CONTACT SECTION */
-.contact-section {
-  width: 100%; 
-  height: 100vh; 
-  padding: 40px 20px; 
-  background: linear-gradient(#040230ba), url("BackgroundTB.jpg") center/cover no-repeat; 
-  width: 100%; 
-  height: 100vh; 
-  color: white; 
-  padding: 80px 20px; 
-  text-align: center; 
+
+/* FEATURES */
+.features-section {
+    margin-top: 80px;
 }
 
-/* Description text */
-.contact-desc {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 35px;
-  opacity: 0.95;
+.center {
+    text-align: center;
 }
 
-/* Contact card */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.feature-box {
+    background: #fff;
+    border: 1px solid #dbe1ff;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.f-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.feature-box h4 {
+    color: #05005C;
+}
+
+
+
+/* GAMIFICATION */
+.gamification-section {
+    margin-top: 90px;
+}
+
+.gamify-text {
+    text-align: center;
+    max-width: 750px;
+    margin: 12px auto 35px;
+    color: #333;
+}
+
+.gamify-cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gamify-box {
+    background: #fff;
+    border: 1px solid #dbe1ff;
+    border-radius: 20px;
+    padding: 20px 25px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.gamify-box span {
+    font-size: 40px;
+}
+
+
+
+/* HOW IT WORKS */
+.how-section {
+    margin-top: 100px;
+}
+
+.how-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.how-step {
+    background: #fff;
+    border: 1px solid #dbe1ff;
+    border-radius: 20px;
+    padding: 25px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.step-num {
+    background: #05005C;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+
+
+/* ============================
+   Contact + Footer (Blue + White)
+   ============================ */
+   .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Contact Header */
+.contact-section { background: #f8fbff; padding: 64px 0; color: #0b1638; }
+.contact-header h2 { font-size: 36px; color: #05005C; margin-bottom: 6px; }
+.contact-header .sub { color: #4e5a78; margin-bottom: 28px; }
+
+/* Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Card base */
 .contact-card {
-  max-width: 720px;
-  margin: 0 auto 40px;
-  padding: 12px 14px;
-  background: white;
-  border-radius: 28px;
-  border: 4px solid #05005C;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
-  transition: 0.3s ease;
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(5,0,92,0.06);
+  border: 1px solid rgba(5,0,92,0.05);
 }
 
-/* Hover lift effect */
-.contact-card:hover {
-  transform: translateY(-4px);
+/* Details card */
+.details-card h3 { margin-top: 0; color: #05005C; font-size: 22px; }
+.details-card .muted { color: #6e7a98; margin-bottom: 14px; }
+.contact-list { list-style: none; padding: 0; margin: 8px 0 16px; color: #344163; line-height: 1.6; }
+.contact-list li { margin-bottom: 12px; }
+.contact-list a { color: #05005C; text-decoration: none; }
+
+/* small CTA */
+.small-cta { display:flex; gap:12px; align-items:center; margin-top:18px; flex-wrap:wrap; }
+.small-btn {
+  background: linear-gradient(90deg,#0b2bd6,#05005C);
+  color: #fff; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight:700;
+  box-shadow: 0 6px 18px rgba(5,0,92,0.12);
+}
+.linkless { color:#05005C; font-weight:600; text-decoration:none; opacity:0.9; }
+
+/* Form card */
+.form-card h3 { margin-top: 0; color: #05005C; font-size: 22px; margin-bottom: 12px; }
+.form-card label { display:block; font-size:14px; color:#2e3956; margin-bottom:6px; font-weight:600; }
+.form-card input, .form-card textarea {
+  width: 100%; padding:12px 14px; border-radius:10px; border:1px solid #e3e8f8; font-size:15px;
+  background:#fbfdff; color:#0b1638; outline:none; box-shadow:none;
+}
+.form-card input:focus, .form-card textarea:focus { box-shadow: 0 6px 20px rgba(11,43,214,0.06); border-color:#c8d0ff; }
+
+/* Actions */
+.actions { display:flex; gap:12px; align-items:center; margin-top:14px; }
+.btn-primary {
+  background: linear-gradient(90deg,#0b2bd6,#05005C);
+  color:#fff; padding:12px 20px; border-radius:12px; border:none; font-weight:700; cursor:pointer;
+  box-shadow: 0 8px 20px rgba(5,0,92,0.12);
+}
+.btn-primary:hover { transform: translateY(-3px); }
+.btn-ghost {
+  background: transparent; border: 1px solid rgba(5,0,92,0.08); padding:10px 14px; border-radius:12px; cursor:pointer;
 }
 
-/* Text area */
-.contact-card textarea {
-  flex: 1;
-  min-height: 140px;
-  padding: 18px;
-  border-radius: 18px;
-  border: 3px solid #05005C;
-  font-size: 16px;
-  outline: none;
-  resize: none;
-  line-height: 1.6;
-  color: #05005C;
-  background: #f8f8ff;
-  transition: 0.25s;
+/* Map */
+.map-wrap { margin-top: 22px; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(5,0,92,0.06); }
+
+/* Footer */
+.site-footer { background: #ffffff; color: #223056; padding: 36px 0 0; border-top: 1px solid rgba(5,0,92,0.06); }
+.footer-grid { display:flex; gap:30px; align-items:flex-start; justify-content:space-between; padding: 28px 20px; flex-wrap:wrap; }
+.footer-brand { max-width:360px; }
+.footer-logo { height:48px; margin-bottom:12px; }
+.footer-links ul { list-style:none; padding:0; margin:0; }
+.footer-links h4, .footer-contact h4 { margin-bottom:10px; color: #05005C; }
+.footer-links li { margin-bottom:8px; }
+.footer-links a { color:#345; text-decoration:none; }
+.footer-contact p { margin:6px 0; color:#54607a; }
+.socials { margin-top:10px; display:flex; gap:10px; }
+.socials a { display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:8px; background:#f3f6ff; text-decoration:none; color:#05005C; }
+
+/* Bottom */
+.footer-bottom { border-top:1px solid rgba(5,0,92,0.04); padding:12px 20px; text-align:center; color:#6a758f; font-size:14px; margin-top:18px; }
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .map-wrap { display:none; }            /* hide by default on mobile */
+  .footer-grid { flex-direction:column; gap:18px; }
+  .small-cta { justify-content:center; }
+  .contact-header h2 { font-size: 28px; }
 }
 
-/* Focus effect */
-.contact-card textarea:focus {
-  background: white;
-  box-shadow: 0 0 0 3px rgba(5,0,92,0.15);
-}
+/* Reveal map when toggled (JS toggles 'show-map' on body) */
+body.show-map .map-wrap { display:block; }
+body.show-map .map-wrap[aria-hidden="true"] { display:block; }
 
-/* Send Button */
-.send-btn {
-  height: 56px;
-  width: 56px;
-  background: #05005C;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  font-size: 24px;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
-  transition: 0.2s ease;
-}
-
-/* Send button hover */
-.send-btn:hover {
-  transform: scale(1.12);
-  opacity: 0.96;
-}
-
-/* Optional Contact Details */
-.contact-info {
-  margin-top: 25px;
-  font-size: 16px;
-  line-height: 1.8;
-  opacity: 0.9;
-}
-
-
-/* FOOTER */
-footer {
-  background: #05005C;
-  color: white;
-  text-align: center;
-  padding: 30px 20px;
-  margin-top: 50px;
-  font-size: 14px;
-}
 
 /* ANIMATIONS */
 @keyframes fadeUp {
@@ -452,74 +574,300 @@ footer {
   <a href="#contact">CONTACT</a>
 </div>
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 <section class="hero">
+  
   <div class="logo-box">
     <img src="logo_TB.png" alt="">
-    <p>“Find it Fast, Return it Right”</p>
+    <p>“Find it Fast, Return it Right.”</p>
   </div>
 
   <div class="hero-text">
-    <h1>Lost It? Track It Back!</h1>
-    <p>TrackBack helps you find lost belongings faster and stress-free. Whether it’s a misplaced ID, gadget, or notebook — we make sure every item finds its way home.</p>
-    <a href="SignUpPage.html" class="cta">TRACK NOW!</a>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about-section" id="about">
-
-  <h2 class="section-title">ABOUT US</h2>
-
-  <div class="about-card">
-
-    <!-- BIG INNER container for the main description -->
-    <div class="about-inner-box">
-      <p>TrackBack is a smart Lost and Found Tracking System that helps users easily report, locate, and recover lost items within the campus. It connects lost belongings with their rightful owners, promoting honesty and community.</p>
-    </div>
-
-    <!-- Mission & Vision side by side -->
-    <div class="mv-container">
-      <div class="mv-box">
-        <h3 class="mv-title">MISSION</h3>
-        <p>To provide a smart, secure, and user-friendly solution for tracking and returning lost items, ensuring that every lost item finds its way home.</p>
-      </div>
-
-      <div class="mv-box">
-        <h3 class="mv-title">VISION</h3>
-        <p>A connected and trustworthy community where no item stays lost for long.</p>
-      </div>
-    </div>
-
+    <h1>Lost Something? Track It Back.</h1>
+    <p>
+      TrackBack is CTU–Argao’s official lost and found tracking system. 
+      With real-time updates, smart item matching, and a fun rewards system, 
+      we help every item find its way home—quickly and securely.
+    </p>
+    <a href="SignUpPage.html" class="cta">Get Started</a>
   </div>
 
 </section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-wrapper">
+
+  <!-- Title -->
+  <div class="about-header">
+      <h2>About TrackBack</h2>
+      <p>Your campus-wide companion for finding, reporting, and returning lost items — 
+         now smarter and more engaging than ever.</p>
+  </div>
+
+  <!-- Main About Flex -->
+  <div class="about-main">
+      
+      <!-- Text + Cards -->
+      <div class="about-content">
+
+          <h3 class="section-subtitle">Who We Are</h3>
+          <p class="about-intro">
+              TrackBack is CTU–Argao’s official Lost & Found system designed to make item 
+              recovery easier, faster, and more secure. 
+              We combine smart item tracking with a fun gamified reward system 
+              — inspiring students to help one another while keeping the campus organized.
+          </p>
+
+          <!-- Mission Vision Objective -->
+          <div class="about-card-grid">
+
+              <div class="about-card">
+                  <div class="card-icon">🎯</div>
+                  <div class="card-text">
+                      <h4>Mission</h4>
+                      <p>Provide a secure and efficient platform for managing lost and 
+                         found items within CTU–Argao Campus.</p>
+                  </div>
+              </div>
+
+              <div class="about-card">
+                  <div class="card-icon">🌟</div>
+                  <div class="card-text">
+                      <h4>Vision</h4>
+                      <p>Become the leading campus-wide system that strengthens honesty, 
+                         unity, and accountability through technology.</p>
+                  </div>
+              </div>
+
+              <div class="about-card">
+                  <div class="card-icon">📘</div>
+                  <div class="card-text">
+                      <h4>Objectives</h4>
+                      <p>Encourage responsible reporting, streamline item recovery, 
+                         and gamify good deeds with badges and rewards.</p>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+
+
+
+  </div>
+
+
+
+  <!-- Features Section -->
+  <div class="features-section">
+
+      <h3 class="section-subtitle center">Core Features</h3>
+
+      <div class="features-grid">
+
+          <div class="feature-box">
+              <div class="f-icon">🔎</div>
+              <h4>Smart Item Tracking</h4>
+              <p>Submit lost or found reports instantly and let the system match 
+                 them for you.</p>
+          </div>
+
+          <div class="feature-box">
+              <div class="f-icon">💬</div>
+              <h4>Real-Time Notifications</h4>
+              <p>Get updates whenever an item similar to your report is submitted.</p>
+          </div>
+
+          <div class="feature-box">
+              <div class="f-icon">🏆</div>
+              <h4>Gamified Rewards</h4>
+              <p>Earn points, collect badges, and level up through responsible acts.</p>
+          </div>
+
+      </div>
+  </div>
+
+
+
+  <!-- Gamification Explainer -->
+  <div class="gamification-section">
+      <h3 class="section-subtitle center">Gamification in TrackBack</h3>
+      
+      <p class="gamify-text">
+          TrackBack turns campus responsibility into a fun and rewarding experience.  
+          Students earn points for reporting, returning, and helping others claim their belongings.  
+          These points unlock badges and ranks — inspiring a culture of honesty and teamwork.
+      </p>
+
+      <div class="gamify-cards">
+
+          <div class="gamify-box">
+              <span>🎖</span>
+              <h4>Earn Points</h4>
+              <p>Submitting or returning items adds to your overall TrackBack score.</p>
+          </div>
+
+          <div class="gamify-box">
+              <span>📈</span>
+              <h4>Level Up</h4>
+              <p>Rise through tiers — from Beginner to Campus Guardian.</p>
+          </div>
+
+          <div class="gamify-box">
+              <span>✨</span>
+              <h4>Unlock Badges</h4>
+              <p>Collect achievement badges that showcase your contributions.</p>
+          </div>
+
+      </div>
+  </div>
+
+
+
+  <!-- How It Works -->
+  <div class="how-section">
+
+      <h3 class="section-subtitle center">How TrackBack Works</h3>
+
+      <div class="how-grid">
+
+          <div class="how-step">
+              <div class="step-num">1</div>
+              <h4>Report Lost / Found</h4>
+              <p>Upload details and photos within seconds.</p>
+          </div>
+
+          <div class="how-step">
+              <div class="step-num">2</div>
+              <h4>Automatic Matching</h4>
+              <p>The system detects potential matches instantly.</p>
+          </div>
+
+          <div class="how-step">
+              <div class="step-num">3</div>
+              <h4>Recover & Earn Points</h4>
+              <p>Return items and unlock badges through good deeds.</p>
+          </div>
+
+      </div>
+
+  </div>
+
+</section>
+
+
 
 
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
-  <h2 class="section-title">CONTACT US</h2>
-  <p class="contact-desc">Got questions or feedback? Send us a message!</p>
+  <div class="container">
+    <div class="contact-header">
+      <h2>Contact Us</h2>
+      <p class="sub">Have a question, suggestion, or report? We're here to help — send us a message and we'll respond as soon as we can.</p>
+    </div>
 
-  <div class="contact-card">
-    <textarea placeholder="Write your message here..."></textarea>
-    <button class="send-btn">➤</button>
-  </div>
+    <div class="contact-grid">
+      <!-- LEFT: Contact Details -->
+      <div class="contact-card details-card" aria-hidden="false">
+        <div class="details-inner">
+          <h3>Get in touch</h3>
+          <p class="muted">CTU–Argao Campus Lost & Found | TrackBack</p>
 
-  <!-- Optional added details -->
-  <div class="contact-info">
-    <p>📍 Office: Admin Building, 2nd Floor</p>
-    <p>✉ Email: support@trackback.ph</p>
-    <p>☎ Hotline: (02) 1234-567</p>
-    <p>🕘 Open Hours: Mon–Fri, 8AM – 5PM</p>
+          <ul class="contact-list">
+            <li><strong>📍 Address</strong><br> CTU–Argao Campus, Ed Kintanar St., Argao, Cebu</li>
+            <li><strong>✉ Email</strong><br> <a href="mailto:trackback.ctu@gmail.com">trackback.ctu@gmail.com</a></li>
+            <li><strong>☎ Phone</strong><br> (032) 123-4567</li>
+            <li><strong>🕒 Office Hours</strong><br> Mon–Fri • 8:00 AM – 5:00 PM</li>
+          </ul>
+
+          <div class="small-cta">
+            <a href="SignUpPage.html" class="small-btn">Create Account</a>
+            <a href="#how-it-works" class="linkless">How it works</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <div class="contact-card form-card" role="form" aria-labelledby="contact-form-heading">
+        <h3 id="contact-form-heading">Send us a message</h3>
+
+        <form id="contactForm" action="#" method="POST" novalidate>
+          <div class="row">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+          </div>
+
+          <div class="row">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@school.edu" required>
+          </div>
+
+          <div class="row">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="Lost ID card / Report found item" required>
+          </div>
+
+          <div class="row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..." rows="6" required></textarea>
+          </div>
+
+          <div class="row actions">
+            <button type="submit" class="btn-primary">Send message</button>
+            <button type="button" id="toggle-map" class="btn-ghost" aria-expanded="false">Show map</button>
+          </div>
+
+          <p class="form-note" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-wrap" id="map-wrap" aria-hidden="true">
+      <!-- Replace the src with a Google Maps iframe centered on CTU–Argao Campus if you have API access.
+           Below is a generic placeholder centered on Cebu (change as needed). -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15807.09087342359!2d123.73196043955078!3d9.651021012345678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOsKwMzgnMjMuNSJOIDEyM8KwNDMnMjYuMSJF!5e0!3m2!1sen!2sph!4v1699999999999"
+        width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="CTU–Argao Campus location"></iframe>
+    </div>
   </div>
 </section>
 
-
 <!-- FOOTER -->
-<footer>
-  © 2025 TrackBack. All Rights Reserved.
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo_TB.png" alt="TrackBack logo" class="footer-logo">
+      <p class="muted">TrackBack — Lost & Found system for CTU–Argao Campus. Helping items find their way home.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>trackback.ctu@gmail.com</p>
+      <p>(032) 123-4567</p>
+
+      <div class="socials">
+        <a href="#" aria-label="TrackBack on Facebook">🔵</a>
+        <a href="#" aria-label="TrackBack email">✉️</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 TrackBack. All rights reserved. • Built for CTU–Argao Campus</p>
+  </div>
 </footer>
+
 
 <!-- JAVASCRIPT FOR MOBILE MENU -->
 <script>
