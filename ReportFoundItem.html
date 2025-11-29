@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrackBack - Report Found Item</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* === PAGE BACKGROUND (MATCHES HOME PAGE) === */
+body {
+    background:
+    linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),
+    url("BackgroundTB.jpg") center/cover no-repeat;
+}
+
+/* ---------- HEADER (Same as your original site) ---------- */
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 50px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.nav {
+    display: flex;
+    gap: 40px;
+    font-weight: 600;
+}
+
+.nav a {
+    text-decoration: none;
+    color: black;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav a.active::after,
+.nav a:hover::after {
+    content: "";
+    width: 100%;
+    height: 4px;
+    background: #05005C;
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    border-radius: 2px;
+}
+
+/* ======= FOUND ITEM PAGE CONTAINER ======= */
+.report-container {
+    width: 900px;
+    margin: 60px auto;
+    background: rgba(5, 0, 92, 0.85);
+    padding: 40px;
+    border-radius: 25px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.report-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: white;
+}
+
+/* GRID LAYOUT */
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Upload Box */
+.upload-box {
+    width: 100%;
+    height: 250px;
+    border: 3px dashed white;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+}
+
+.upload-box:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.upload-box img {
+    width: 70px;
+    opacity: 0.9;
+}
+
+.upload-box p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Input Fields */
+label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 3px solid #7ea5ff;
+}
+
+/* Report Button */
+.report-btn {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: #05005C;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-top: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.report-btn:hover {
+    background: #dfe3ff;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="LOGOT.png" alt="TrackBack Logo">
+        <h2>TrackBack</h2>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">HOME</a>
+        <a href="#">ABOUT US</a>
+        <a href="#">CONTACT US</a>
+    </div>
+</header>
+
+<!-- REPORT FOUND ITEM -->
+<div class="report-container">
+    <div class="report-title">← Report Found Item</div>
+
+    <div class="report-grid">
+
+        <!-- Upload Box -->
+        <div>
+            <label>Upload Item Photo</label>
+            <div class="upload-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png" alt = "icon">
+                <p>Tap to add photo<br><small>Clear photo helps identification</small></p>
+            </div>
+        </div>
+
+        <!-- Right Side Inputs -->
+        <div>
+            <label>Category *</label>
+            <label for="category">Category *</label>
+<select id="category" name="category" required>
+    <option value="" disabled selected>Select Category</option>
+    <option value="id_cards">ID / Cards</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+    <option value="bags">Bags</option>
+    <option value="accessories">Accessories</option>
+    <option value="others">Others</option>
+</select>
+
+            <label>Enter Item Description *</label>
+            <input type="text" placeholder="Describe the item you found">
+
+            <label>Where did you find it? *</label>
+            <input type="text" placeholder="Enter location">
+
+ <label for="dateLost">Date Lost *</label>
+<input type="date" id="dateLost" name="date_lost" required>
+
+            <label>Your Contacts (optional)</label>
+            <input type="text" placeholder="Phone, email, etc.">
+        </div>
+    </div>
+
+    <button class="report-btn">REPORT</button>
+</div>
+
+</body>
+</html>
