@@ -3,133 +3,174 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lost & Found Admin Dashboard</title>
+    <title>TrackBack Admin Dashboard</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-        }
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
-        /* Layout Wrapper */
-        .layout {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            height: 100vh;
-        }
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
 
-        /* Sidebar */
-        .sidebar {
-            background: #474747;
-            color: white;
-            padding: 20px;
-            font-size: 25px;
-            font-style: Times New Roman;
-            font-weight: bold;
-            display: flex;
-            align-items: flex-start;
-        }
+body {
+    background: #f3f6fb;
+}
 
-        /* Right content area */
-        .content {
-            padding: 20px;
-            border-radius: 5px;
-        }
+/* LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    height: 100vh;
+    padding: 20px;
+    gap: 20px;
+}
 
-        /* Header Bar */
-        .header {
-            background: #ffffff;
-            padding: 15px 20px;
-            border: 2px solid blue;
-            border-radius: 7px;
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
+/* SIDEBAR */
+.sidebar {
+    background: #05005C;
+    color: white;
+    padding: 25px 20px;
+    border-radius: 20px;
+}
 
-        /* Small Cards */
-        .mini-cards {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
+.sidebar ul {
+    list-style: none;
+}
 
-        .card {
-            flex: 1;
-            background: #ffffff;
-            border: 2px solid blue;
-            border-radius: 7px;
-            padding: 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
+.sidebar li {
+    padding: 14px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
 
-        /* Analytics Box */
-        .analytics-box {
-            background: #ffffff;
-            border: 1px solid #c9d3e0;
-            padding: 20px;
-            height: 500px;
-        }
+.sidebar li:hover {
+    background: #1a1a75;
+}
 
-        .analytics-title {
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
+/* CONTENT */
+.content {
+    padding: 20px;
+}
 
-        canvas {
-            width: 100% !important;
-            height: 350px !important;
-        }
-    </style>
+/* HEADER */
+.header {
+    background: #ffffff;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #05005C;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* CARDS */
+.mini-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    flex: 1;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.card p {
+    margin-top: 5px;
+    font-size: 15px;
+    color: #333;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ANALYTICS BOX */
+.analytics-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    min-height: 480px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.analytics-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
+    margin-bottom: 20px;
+}
+
+canvas {
+    width: 100% !important;
+    height: 350px !important;
+}
+</style>
+
 </head>
 
 <body>
+
 <div class="layout">
 
-    <!-- LEFT SIDEBAR -->
+    <!-- SIDEBAR -->
     <div class="sidebar">
-    
+        <ul>
+            <li>🏠 Dashboard</li>
+            <li>📦 Lost Items</li>
+            <li>✔ Claimed Items</li>
+            <li>👥 Users</li>
+            <li>⚙ Settings</li>
+            <li>🚪 Logout</li>
+        </ul>
+    </div>
 
-       <ul style="list-style: none; padding: 0; margin: 0;">
-    <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-        🏠 <span>Dashboard</span>
-    </li>
-     
-    <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-        📦 <span>Lost Items</span>
-    </li>
-
-    <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-        ✔ <span> Claimed Items</span>
-    </li>
-
-    <li style="padding:12px 0; cursor:pointer;">👥 Users</li>
-    <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-        ⚙ <span> Settings</span>
-    </li>
-    <li style="padding:12px 0; cursor:pointer;">🚪 Logout</li>
-</ul>
-
-          </div>
-
-    <!-- RIGHT CONTENT -->
+    <!-- CONTENT -->
     <div class="content">
 
-        <!-- HEADER -->
         <div class="header">Admin Dashboard</div>
 
-        <!-- LOST + CLAIMED CARDS -->
+        <!-- DASHBOARD CARDS -->
         <div class="mini-cards">
-             
-            
+            <div class="card">
+                <h3>Lost Items</h3>
+                <p>Total lost items recorded</p>
+                <h2 style="margin-top:10px; color:#05005C;">12</h2>
+            </div>
+
+            <div class="card">
+                <h3>Claimed Items</h3>
+                <p>Items that have been retrieved</p>
+                <h2 style="margin-top:10px; color:#05005C;">8</h2>
+            </div>
         </div>
 
-        <!-- ANALYTICS SECTION -->
+        <!-- ANALYTICS -->
         <div class="analytics-box">
-            <div class="analytics-title"></div>
+            <div class="analytics-title">Lost Items Analytics</div>
             <canvas id="analyticsChart"></canvas>
         </div>
 
@@ -140,31 +181,31 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    const ctx = document.getElementById('analyticsChart').getContext('2d');
+const ctx = document.getElementById('analyticsChart').getContext('2d');
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['Wallet', 'Bag', 'ID', 'Phone', 'Others'],
-            datasets: [{
-                label: 'Lost Items Count',
-                data: [12, 8, 15, 5, 4],
-                backgroundColor: [
-                    '#6c9cff',
-                    '#ffb86c',
-                    '#ff6c6c',
-                    '#6cff8c',
-                    '#d66cff'
-                ]
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { beginAtZero: true }
-            }
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Wallet', 'Bag', 'ID', 'Phone', 'Others'],
+        datasets: [{
+            label: 'Lost Items Count',
+            data: [12, 8, 15, 5, 4],
+            backgroundColor: [
+                '#6c9cff',
+                '#ffb86c',
+                '#ff6c6c',
+                '#6cff8c',
+                '#d66cff'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { beginAtZero: true }
         }
-    });
+    }
+});
 </script>
 
 </body>

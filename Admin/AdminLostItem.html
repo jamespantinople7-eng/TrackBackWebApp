@@ -3,145 +3,160 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lost & Found Admin Dashboard</title>
+    <title>Lost Items | TrackBack Admin</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-        /* Layout Wrapper */
-        .layout {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            height: 100vh;
-        }
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
 
-        /* Sidebar */
-        .sidebar {
-            background: #474747;
-            color: white;
-            padding: 20px;
-            font-size: 25px;
-            font-style: Times New Roman;
-            font-weight: bold;
-            display: flex;
-            align-items: flex-start;
-        }
+body {
+    background: #f3f6fb;
+}
 
-        /* Right content area */
-        .content {
-            padding: 20px;
-            border-radius: 5px;
-        }
+/* MAIN LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    height: 100vh;
+    padding: 20px;
+    gap: 20px;
+}
 
-        /* Header Bar */
-        .header {
-            background: #ffffff;
-            padding: 15px 20px;
-            border: 2px solid blue;
-            border-radius: 7px;
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
+/* SIDEBAR */
+.sidebar {
+    background: #05005C;
+    color: white;
+    padding: 25px 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
 
-        /* Small Cards */
-        .mini-cards {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
+.sidebar ul {
+    list-style: none;
+}
 
-        .card {
-            flex: 1;
-            background: #ffffff;
-            border: 2px solid blue;
-            border-radius: 7px;
-            padding: 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
+.sidebar li {
+    padding: 14px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
 
-        /* Analytics Box */
-        .analytics-box {
-            background: #ffffff;
-            border: 1px solid #c9d3e0;
-            padding: 20px;
-            /* Changed height to min-height to accommodate the table */
-            min-height: 500px; 
-            overflow-x: auto; /* Ensures table is scrollable if too wide */
-        }
+.sidebar li:hover {
+    background: #1a1a75;
+}
 
-        .analytics-title {
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
+/* CONTENT AREA */
+.content {
+    padding: 20px;
+}
 
-        /* --- Table Styles --- */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse; /* Removes spaces between borders */
-            font-size: 16px;
-        }
+/* HEADER */
+.header {
+    background: #ffffff;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #05005C;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
 
-        .data-table th, .data-table td {
-            border: 1px solid #e0e0e0;
-            padding: 12px 15px;
-            text-align: left;
-        }
+/* WRAPPER BOX */
+.analytics-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-height: 500px;
+    overflow-x: auto;
+}
 
-        .data-table th {
-            background-color: #f1f1f1;
-            color: #333;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
+.analytics-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
+    margin-bottom: 20px;
+}
 
-        .data-table tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        /* --- End Table Styles --- */
-        
-        canvas {
-            width: 100% !important;
-            height: 350px !important;
-        }
-    </style>
+/* TABLE */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.data-table th {
+    background: #05005C;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 12px;
+    background: #ffffff;
+}
+
+.data-table tr:nth-child(even) td {
+    background: #f4f4ff;
+}
+
+.data-table tr:hover td {
+    background: #ececff;
+}
+
+/* SCROLLBAR */
+.analytics-box::-webkit-scrollbar {
+    height: 8px;
+}
+.analytics-box::-webkit-scrollbar-thumb {
+    background: #b8b8ff;
+    border-radius: 10px;
+}
+
+</style>
 </head>
 
 <body>
+
 <div class="layout">
 
+    <!-- SIDEBAR -->
     <div class="sidebar">
-        <ul style="list-style: none; padding: 0; margin: 0;">
-            <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-                🏠 <span>Dashboard</span>
-            </li>
-            <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-                📦 <span>Lost Items</span>
-            </li>
-            <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-                ✔ <span> Claimed Items</span>
-            </li>
-            <li style="padding:12px 0; cursor:pointer;">👥 Users</li>
-            <li style="padding: 12px 0; cursor: pointer; display: flex; align-items: center; gap: 10px;">
-                ⚙ <span> Settings</span>
-            </li>
-            <li style="padding:12px 0; cursor:pointer;">🚪 Logout</li>
+        <ul>
+            <li>🏠 Dashboard</li>
+            <li>📦 Lost Items</li>
+            <li>✔ Claimed Items</li>
+            <li>👥 Users</li>
+            <li>⚙ Settings</li>
+            <li>🚪 Logout</li>
         </ul>
     </div>
 
+    <!-- CONTENT -->
     <div class="content">
 
-        <div class="header">Lost Item </div>
-        
+        <div class="header">Lost Items</div>
+
         <div class="analytics-box">
             <div class="analytics-title">Recent Lost Item Reports</div>
-            
+
             <table class="data-table">
                 <thead>
                     <tr>
@@ -153,82 +168,23 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Blue Wallet</td>
-                        <td>Leather wallet with ID and credit cards.</td>
-                        <td>Personal</td>
-                        <td>2025-11-28</td>
-                        <td>14:30</td>
-                    </tr>
-                    <tr>
-                        <td>iPhone 14 (Red)</td>
-                        <td>Phone with a cracked screen.</td>
-                        <td>Electronics</td>
-                        <td>2025-11-28</td>
-                        <td>09:15</td>
-                    </tr>
-                    <tr>
-                        <td>Silver Key Chain</td>
-                        <td>Three keys on a silver ring with a fish charm.</td>
-                        <td>Keys</td>
-                        <td>2025-11-27</td>
-                        <td>18:00</td>
-                    </tr>
-                    <tr>
-                        <td>Black Backpack</td>
-                        <td>Standard black Jansport bag, possibly textbooks inside.</td>
-                        <td>Bags</td>
-                        <td>2025-11-27</td>
-                        <td>11:45</td>
-                    </tr>
-                    <tr>
-                        <td>Prescription Glasses</td>
-                        <td>Black rimmed glasses in a blue case.</td>
-                        <td>Accessories</td>
-                        <td>2025-11-26</td>
-                        <td>16:50</td>
-                    </tr>
-                    <tr>
-                        <td>Student ID Card</td>
-                        <td>Card for John Doe, student number 12345.</td>
-                        <td>Documents</td>
-                        <td>2025-11-26</td>
-                        <td>08:00</td>
-                    </tr>
-                    <tr>
-                        <td>Small Umbrella</td>
-                        <td>Foldable umbrella, dark green color.</td>
-                        <td>Other</td>
-                        <td>2025-11-25</td>
-                        <td>13:10</td>
-                    </tr>
-                    <tr>
-                        <td>AirPods Pro</td>
-                        <td>White charging case with personalized engraving.</td>
-                        <td>Electronics</td>
-                        <td>2025-11-24</td>
-                        <td>10:20</td>
-                    </tr>
-                    <tr>
-                        <td>Baseball Cap (NY)</td>
-                        <td>Navy blue New York Yankees baseball cap.</td>
-                        <td>Clothing</td>
-                        <td>2025-11-23</td>
-                        <td>17:35</td>
-                    </tr>
-                    <tr>
-                        <td>USB Flash Drive</td>
-                        <td>8GB drive, black with a small red light.</td>
-                        <td>Electronics</td>
-                        <td>2025-11-22</td>
-                        <td>15:00</td>
-                    </tr>
+                    <tr><td>Blue Wallet</td><td>Leather wallet with ID and credit cards.</td><td>Personal</td><td>2025-11-28</td><td>14:30</td></tr>
+                    <tr><td>iPhone 14 (Red)</td><td>Phone with a cracked screen.</td><td>Electronics</td><td>2025-11-28</td><td>09:15</td></tr>
+                    <tr><td>Silver Key Chain</td><td>Three keys on a silver ring with a fish charm.</td><td>Keys</td><td>2025-11-27</td><td>18:00</td></tr>
+                    <tr><td>Black Backpack</td><td>Standard black Jansport bag, possibly textbooks inside.</td><td>Bags</td><td>2025-11-27</td><td>11:45</td></tr>
+                    <tr><td>Prescription Glasses</td><td>Black rimmed glasses in a blue case.</td><td>Accessories</td><td>2025-11-26</td><td>16:50</td></tr>
+                    <tr><td>Student ID Card</td><td>Card for John Doe, student number 12345.</td><td>Documents</td><td>2025-11-26</td><td>08:00</td></tr>
+                    <tr><td>Small Umbrella</td><td>Foldable umbrella, dark green color.</td><td>Other</td><td>2025-11-25</td><td>13:10</td></tr>
+                    <tr><td>AirPods Pro</td><td>White charging case with personalized engraving.</td><td>Electronics</td><td>2025-11-24</td><td>10:20</td></tr>
+                    <tr><td>Baseball Cap (NY)</td><td>Navy blue New York Yankees baseball cap.</td><td>Clothing</td><td>2025-11-23</td><td>17:35</td></tr>
+                    <tr><td>USB Flash Drive</td><td>8GB drive, black with a small red light.</td><td>Electronics</td><td>2025-11-22</td><td>15:00</td></tr>
                 </tbody>
             </table>
-            
+
         </div>
 
     </div>
+
 </div>
 
 </body>

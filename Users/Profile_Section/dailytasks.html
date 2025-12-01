@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Tasks – TrackBack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #eef3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* MODAL CONTAINER */
+.daily-modal {
+    width: 420px;
+    background: #ffffff;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    overflow: hidden;
+    position: relative;
+}
+
+/* HEADER BAR */
+.modal-header {
+    background: linear-gradient(to bottom, #05005C, #1a1a75);
+    padding: 18px;
+    text-align: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+/* CLOSE (X) BUTTON */
+.close-btn {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+}
+
+/* TASK LIST */
+.task-list {
+    padding: 25px 25px 30px 25px;
+}
+
+.task-item {
+    background: #f7f9ff;
+    border-radius: 15px;
+    padding: 15px 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #05005C;
+}
+
+/* CLAIM BUTTON */
+.claim-btn {
+    background: #05005C;
+    color: white;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.claim-btn:hover {
+    background: #1a1a75;
+}
+</style>
+</head>
+
+<body>
+
+<!-- DAILY TASKS MODAL -->
+<div class="daily-modal">
+
+    <div class="modal-header">
+        Daily Tasks
+        <span class="close-btn">&times;</span>
+    </div>
+
+    <div class="task-list">
+
+        <div class="task-item">
+            <p class="task-label">Report a Lost Item (20 pts)</p>
+            <button class="claim-btn">Claim</button>
+        </div>
+
+        <div class="task-item">
+            <p class="task-label">Verify a claim request (15 pts)</p>
+            <button class="claim-btn">Claim</button>
+        </div>
+
+        <div class="task-item">
+            <p class="task-label">Return a found item (20 pts)</p>
+            <button class="claim-btn">Claim</button>
+        </div>
+
+        <div class="task-item">
+            <p class="task-label">Complete all the daily tasks (50 pts)</p>
+            <button class="claim-btn">Claim</button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
