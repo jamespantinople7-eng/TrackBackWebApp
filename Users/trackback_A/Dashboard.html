@@ -83,7 +83,7 @@ body {
     width: calc(100% - 260px);
 }
 
-/* ---------- TOP BAR ---------- */
+/* TOP BAR */
 .top-bar {
     font-size: 28px;
     display: flex;
@@ -111,59 +111,140 @@ body {
     margin-bottom: 25px;
 }
 
-/* ---------- GAMIFICATION PANEL ---------- */
-.gamification-panel {
-    display: flex;
-    gap: 25px;
-    margin-bottom: 30px;
+/* DASHBOARD GRID */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
 
-.gamification-box {
-    flex: 1;
-    background: #ffffff;
+/* LEFT & RIGHT COLUMNS */
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* UNIVERSAL BOX STYLE */
+.gamification-box,
+.recent-activity-box {
+    background: #fff;
     padding: 20px;
-    border-radius: 18px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
+    width: 100%;
 }
 
-.gamification-box h3 {
-    color: #05005C;
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-.badge-display {
+/* -------- BADGE DISPLAY -------- */
+.improved-badge {
     display: flex;
-    align-items: center;
     gap: 15px;
+    align-items: center;
+    width: 100%;
 }
 
-.badge-display img {
-    width: 70px;
+.badge-icon img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.badge-details {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .level-info {
-    font-size: 15px;
-    font-weight: 600;
-    color: #05005C;
+    font-size: 20px;
+    font-weight: 700;
+    color: #00003A; /* dark navy like your sample */
 }
 
+/* Progress bar */
 .progress-bar {
     width: 100%;
-    height: 12px;
-    background: #ddd;
-    border-radius: 10px;
-    margin-top: 10px;
+    background: #e6e6e6;
+    height: 10px;
+    border-radius: 8px;
+    margin: 8px 0;
 }
 
 .progress {
-    width: 45%;
     height: 100%;
     background: #05005C;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
-/* ---------- TASKS ---------- */
+/* Percentage label */
+.progress-label {
+    font-size: 13px;
+    color: #6f6f6f;
+    margin-top: -2px;
+}
+
+/* RECENT ACTIVITY – MATCH GAMIFICATION BOX */
+.recent-activity-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
+    width: 100%;
+    color: #000;
+    text-align: left;
+}
+
+.recent-activity-box h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+
+/* GRID OF CARDS */
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px !important;   /* smaller gap between boxes */
+}
+
+/* INNER CARDS (white + border) */
+.activity-card {
+    background: #f8f9ff;
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid #d9dff5;
+    transition: transform 0.2s;
+}
+
+.activity-card:hover {
+    transform: scale(1.03);
+}
+
+.activity-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #003c8f;
+}
+
+.activity-label {
+    font-size: 14px;
+    margin-top: 6px;
+    color: #333;
+}
+
+
+/* -------- RESPONSIVE FIX -------- */
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- TASK LIST ---------- */
 .task-item {
     background: #f7f9ff;
     padding: 12px 15px;
@@ -195,6 +276,7 @@ body {
     padding: 20px;
     border-radius: 18px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-top: 30px;
 }
 
 .category-box h3 {
@@ -206,32 +288,26 @@ body {
 
 .category-list {
     display: flex;
-    justify-content: center;      /* centers all boxes */
-    gap: 70px;                    /* perfect spacing between boxes */
+    justify-content: center;
+    gap: 70px;
     flex-wrap: wrap;
     padding: 10px 0;
 }
 
 .category-item {
-    width: 120px;                 /* slightly wider for balance */
+    width: 120px;
     height: 120px;
     background: #ffffff;
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.10);
     display: flex;
-    flex-direction: column;       /* icon above the text */
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;                    /* spacing between icon + label */
+    gap: 10px;
     cursor: pointer;
     transition: 0.2s;
     text-align: center;
-}
-
-.category-item img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
 }
 
 .category-item svg {
@@ -250,15 +326,13 @@ body {
     transform: translateY(-4px);
 }
 
-.category-item:hover span {
-    color: #fff;
-}
-
+.category-item:hover span,
 .category-item:hover svg {
-    fill: #fff;
+    color: white;
+    fill: white;
 }
 
-/* ---------- CARDS ---------- */
+/* ---------- LATEST ITEMS CARDS ---------- */
 .latest {
     margin-top: 30px;
 }
@@ -372,6 +446,7 @@ function goTo(page) {
 
 <!-- MAIN CONTENT -->
 <div class="main">
+
     <div class="top-bar">
         <h2>Dashboard</h2>
         <div class="profile-btn">
@@ -383,107 +458,167 @@ function goTo(page) {
         <input type="text" placeholder="Search lost items...">
     </div>
 
-    <!-- GAMIFICATION -->
-    <div class="gamification-panel">
-        <div class="gamification-box">
-            <h3>Your Badge & Level</h3>
-            <div class="badge-display">
-                <img src="badge_level1.png">
-                <div>
-                    <div class="level-info">Level 3 — Explorer</div>
-                    <div class="progress-bar"><div class="progress"></div></div>
-                    <p style="font-size:12px; margin-top:5px; color:#666;">45% to Level 4</p>
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-grid">
+
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+
+            <!-- BADGE BOX -->
+            <div class="gamification-box">
+                <h3>Your Badge & Level</h3>
+
+                <div class="badge-display improved-badge">
+                    <div class="badge-icon">
+                        <img src="TopRescuerBadge.jpg" alt="Badge Icon">
+                    </div>
+
+                    <div class="badge-details">
+                        <div class="level-info">Level 3 — Explorer</div>
+
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 45%;"></div>
+                        </div>
+
+                        <p class="progress-label">45% to Level 4</p>
+                    </div>
                 </div>
             </div>
+
+            <!-- RECENT ACTIVITY -->
+            <div class="recent-activity-box">
+                <h3>Recent Activity</h3>
+
+                <div class="activity-grid">
+                    <div class="activity-card">
+                        <div class="activity-number">12</div>
+                        <div class="activity-label">Items found<br>today</div>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="activity-number">4</div>
+                        <div class="activity-label">Items claimed<br>today</div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- END LEFT COLUMN -->
+
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+
+            <!-- TASKS -->
+            <div class="gamification-box">
+                <h3>Tasks to Earn Points</h3>
+
+                <div class="task-item">
+                    <span>Report a lost item (+20 pts)</span>
+                    <button class="task-btn">Do Task</button>
+                </div>
+
+                <div class="task-item">
+                    <span>View 5 items (+10 pts)</span>
+                    <button class="task-btn">Do Task</button>
+                </div>
+
+                <div class="task-item">
+                    <span>Update your profile (+5 pts)</span>
+                    <button class="task-btn">Do Task</button>
+                </div>
+
+                <div class="task-item">
+                    <span>Share a found item post (+15 pts)</span>
+                    <button class="task-btn">Do Task</button>
+                </div>
+
+                <div class="task-item">
+                    <span>Verify your email (+10 pts)</span>
+                    <button class="task-btn">Do Task</button>
+                </div>
+
+            </div>
+
+        </div> <!-- END RIGHT COLUMN -->
+        
+    </div> <!-- END GRID -->
+
+<!-- CATEGORIES -->
+<div class="category-box">
+    <h3>Browse by Category</h3>
+
+    <div class="category-list">
+
+        <!-- ID Cards -->
+        <div class="category-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 
+                1.1.9 2 2 2h16c1.1 0 2-.9 
+                2-2V6c0-1.1-.9-2-2-2zm-9 4h2v2h-2V8zm7 
+                10H6v-1c0-1.66 3.33-2.5 5-2.5s5 
+                .84 5 2.5v1zm0-6H6V6h12v6z"/>
+            </svg>
+            <span>ID Cards</span>
         </div>
 
-        <div class="gamification-box">
-            <h3>Tasks to Earn Points</h3>
-
-            <div class="task-item">
-                <span>Report a lost item (+20 pts)</span>
-                <button class="task-btn">Do Task</button>
-            </div>
-
-            <div class="task-item">
-                <span>View 5 items (+10 pts)</span>
-                <button class="task-btn">Do Task</button>
-            </div>
-
-            <div class="task-item">
-                <span>Update your profile (+5 pts)</span>
-                <button class="task-btn">Do Task</button>
-            </div>
+        <!-- Wallet / Bags -->
+        <div class="category-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                <path d="M21 7H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 
+                        2h18a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm0 
+                        2v2H3V9h18zm-4 5a1 1 0 1 1 0-2 
+                        1 1 0 0 1 0 2z"/>
+            </svg>
+            <span>Wallets / Bags</span>
         </div>
+
+
+        <!-- Electronics -->
+        <div class="category-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                <path d="M7 4h10a2 2 0 012 2v12a2 2 
+                0 01-2 2H7a2 2 0 01-2-2V6a2 2 
+                0 012-2zm5 15a1 1 0 100-2 1 1 
+                0 000 2z"/>
+            </svg>
+            <span>Electronics</span>
+        </div>
+
+        <!-- Clothing -->
+        <div class="category-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                <path d="M16.5 4l-2.5 2h-4L7.5 
+                4 4 6l2 5v9c0 .55.45 1 1 
+                1h10c.55 0 1-.45 
+                1-1v-9l2-5-3.5-2z"/>
+            </svg>
+            <span>Clothing</span>
+        </div>
+
+        <!-- Documents -->
+        <div class="category-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 
+                        2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 
+                        2.5L18.5 9H14V4.5zM8 13h8v2H8v-2zm0 
+                        4h8v2H8v-2z"/>
+            </svg>
+            <span>Documents</span>
+        </div>
+
+        <!-- Personal -->
+        <div class="category-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                <path d="M12 2a5 5 0 110 10 5 5 0 
+                010-10zm0 12c-4.42 0-8 2.24-8 
+                5v1h16v-1c0-2.76-3.58-5-8-5z"/>
+            </svg>
+            <span>Personal</span>
+        </div>
+
     </div>
+</div>
 
-    <!-- CATEGORIES -->
-    <div class="category-box">
-        <h3>Browse by Category</h3>
-
-        <div class="category-list">
-
-            <div class="category-item">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                    <path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 
-                    2-.9 2-2V5c0-1.1-.9-2-2-2zM8 9c0-1.66 1.34-3 3-3s3 1.34 
-                    3 3-1.34 3-3 3-3-1.34-3-3zm10 10H6v-1c0-2 4-3.1 5-3.1s5 
-                    1.1 5 3.1v1z"/>
-                </svg>
-                <span>ID Cards</span>
-            </div>
-
-            <div class="category-item">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                    <path d="M18 6h-2a4 4 0 00-8 0H6a2 2 0 
-                    00-2 2v10a2 2 0 002 2h12a2 
-                    2 0 002-2V8a2 2 0 00-2-2zm-6-2a2 2 0 012 
-                    2H8a2 2 0 012-2zm6 14H6V8h12v10z"/>
-                </svg>
-                <span>Bags</span>
-            </div>
-
-            <div class="category-item">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                    <path d="M20 6H4C2.9 6 2 6.9 2 
-                    8v8c0 1.1.9 2 2 2h16c1.1 0 
-                    2-.9 2-2V8c0-1.1-.9-2-2-2zm0 
-                    10H4V8h16v8z"/>
-                </svg>
-                <span>Electronics</span>
-            </div>
-
-            <div class="category-item">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                    <path d="M16.7 5.3L14 3H10L7.3 
-                    5.3 4 4l2 6v10h12V10l2-6-3.3 
-                    1.3z"/>
-                </svg>
-                <span>Clothing</span>
-            </div>
-
-            <div class="category-item">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                    <path d="M18 2H6C4.9 2 4 2.9 4 
-                    4v16c0 1.1.9 2 2 
-                    2h12v-2H6V4h12v7h2V4c0-1.1-.9-2-2-2zm-1 
-                    10l-4 4-4-4 1.41-1.41L12 
-                    13.17l2.59-2.58L17 12z"/>
-                </svg>
-                <span>Books</span>
-            </div>
-
-            <div class="category-item">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                    <path d="M12 2a10 10 0 
-                    100 20 10 10 0 
-                    000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                </svg>
-                <span>Others</span>
-            </div>
-
-        </div>
-    </div>
 
     <!-- LATEST LOST ITEMS -->
     <div class="latest">
