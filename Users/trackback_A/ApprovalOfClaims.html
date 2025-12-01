@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approval - TrackBack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+}
+
+/* HEADER */
+.approval-header {
+    background: #05005C;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.approval-header img {
+    width: 26px;
+    cursor: pointer;
+}
+
+/* MAIN WRAPPER */
+.container {
+    padding: 40px 60px;
+}
+
+/* APPROVAL BOX */
+.approval-box {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #444;
+}
+
+.tab.active {
+    color: #05005C;
+    border-bottom: 3px solid #05005C;
+}
+
+/* SEARCH */
+.search-bar {
+    width: 100%;
+    margin: 15px 0 25px 0;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #f0f0ff;
+    color: #05005C;
+    font-size: 15px;
+}
+
+td {
+    padding: 14px 12px;
+    font-size: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* STATUS TAGS */
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pending {
+    background: #fff8d6;
+    color: #d6a100;
+}
+
+.approved {
+    background: #e3ffe9;
+    color: #1ea74a;
+}
+
+.rejected {
+    background: #ffe5e5;
+    color: #c73434;
+}
+
+/* CANCEL BUTTON */
+.cancel-btn {
+    background: #05005C;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.cancel-btn:hover {
+    background: #1a1a75;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="approval-header">
+    <img src="back_icon.png" alt="Back">
+    <span>Approval</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+    <div class="approval-box">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active">My Claims</div>
+            <div class="tab">Items I Found</div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-bar">
+            <input type="text" placeholder="Search by item, name or user">
+        </div>
+
+        <!-- Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Items</th>
+                    <th>Finders</th>
+                    <th>Date Requested</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Black Bag</td>
+                    <td>James Pantinople</td>
+                    <td>10/25/25</td>
+                    <td><span class="status pending">Pending</span></td>
+                    <td><button class="cancel-btn">Cancel Request</button></td>
+                </tr>
+
+                <tr>
+                    <td>Wallet</td>
+                    <td>Joshua Camarillo</td>
+                    <td>10/27/25</td>
+                    <td><span class="status approved">Approved</span></td>
+                    <td><button class="cancel-btn">Cancel Request</button></td>
+                </tr>
+
+                <tr>
+                    <td>School ID</td>
+                    <td>Ira Gonzaga</td>
+                    <td>10/28/25</td>
+                    <td><span class="status rejected">Rejected</span></td>
+                    <td><button class="cancel-btn">Cancel Request</button></td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
