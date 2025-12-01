@@ -1,6 +1,6 @@
 const { Sequelize } = require("sequelize");
 
-const sequelize = new Sequelize("trackbackdb", "root", "@dmin123", {
+const sequelize = new Sequelize("trackbackdb", "root", "", {
   host: "localhost",
   dialect: "mysql",
   logging: false,
