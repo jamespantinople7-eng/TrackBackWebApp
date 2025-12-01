@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TrackBack — Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent:#05005C;         /* deep indigo used across app */
+    --muted:#f5f7ff;         /* page background (matched to screenshot) */
+    --card-bg:#ffffff;
+    --soft:#E7E9FF;          /* light soft */
+    --success:#00B562;
+    --danger:#ff4d4d;
+    --glass: rgba(5,0,92,0.04);
+  }
+
+  /* base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:var(--muted);
+    color:#172033;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    position:fixed;
+    left:0;top:0;
+    width:270px;
+    height:100vh;
+    background:#fff;
+    border-right:1px solid #e6e9f6;
+    padding:28px 18px;
+  }
+  .logo{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:28px;
+  }
+  .logo img{width:44px}
+  .logo h2{font-size:20px;color:var(--accent);font-weight:800}
+  .nav{margin-top:8px}
+  .nav .item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    border-radius:10px;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    margin-bottom:8px;
+  }
+  .nav .item.active, .nav .item:hover{
+    background:var(--accent); color:#fff;
+  }
+
+  /* ---------- MAIN ---------- */
+  .main{
+    margin-left:270px;
+    padding:36px 48px;
+    min-height:100vh;
+  }
+
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:26px;
+  }
+  .topbar h1{font-size:34px;color:var(--accent);margin:0}
+  .topbar .profile{
+    width:54px;height:54px;border-radius:50%;
+    overflow:hidden;border:3px solid var(--accent);
+  }
+  .topbar .profile img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- SETTINGS CARD (matches Report Lost Item card) ---------- */
+  .card-wrap{display:flex;justify-content:center}
+  .card{
+    width:100%;
+    max-width:980px;
+    background:var(--card-bg);
+    border-radius:22px;
+    padding:34px;
+    box-shadow:0 10px 30px rgba(11,15,50,0.06);
+  }
+
+  .card .intro{color:#3b3f58;margin-bottom:18px;}
+  .card .intro p{margin:0;color:#556}
+
+  /* section heading */
+  .section{
+    margin-top:20px;
+    margin-bottom:6px;
+  }
+  .section h2{
+    font-size:16px;color:var(--accent);margin:0 0 12px 0;font-weight:700;
+  }
+  .section p.small{margin:0 0 14px 0;color:#6b6f86;font-size:13px}
+
+  /* inputs */
+  .row{display:flex;gap:18px;flex-wrap:wrap}
+  .col{flex:1;min-width:200px}
+  label{display:block;font-weight:600;color:#263042;margin-bottom:8px;font-size:14px}
+  input[type="text"], input[type="email"], input[type="password"], select{
+    width:100%; padding:12px 14px;border-radius:10px;border:1px solid #e6e8f5;font-size:14px;
+    background:#fff; color:#1f2430;
+  }
+
+  /* small boxes */
+  .box{background:var(--glass);padding:14px;border-radius:12px;border:1px solid #f0f2fb}
+
+  /* toggles */
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #f0f2fb}
+  .toggle-row:last-child{border-bottom:0}
+  .toggle-label{font-weight:600;color:#213042}
+  .toggle{width:50px;height:26px;border-radius:26px;background:#dcdce6;position:relative;cursor:pointer;border:1px solid rgba(0,0,0,0.04)}
+  .toggle .knob{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:2px;left:3px;box-shadow:0 2px 6px rgba(16,24,60,0.08);transition:all .18s ease}
+  .toggle.active{background:var(--success)}
+  .toggle.active .knob{left:27px}
+
+  /* login history */
+  .history{margin-top:8px;border-radius:10px;border:1px solid #f0f2fb;overflow:hidden}
+  .history .entry{display:flex;justify-content:space-between;padding:12px 14px;background:#fff;border-bottom:1px solid #f6f7fb}
+  .history .entry:last-child{border-bottom:0}
+  .history .meta{font-size:13px;color:#5d6174}
+
+  /* buttons */
+  .btn{
+    display:inline-block;padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid #e6e8f5;color:var(--accent)}
+  .btn.warn{background:var(--danger);color:#fff}
+
+  /* layout specific */
+  .spacer{height:12px}
+  .two-btns{display:flex;gap:12px;align-items:center}
+
+  /* data export fake file */
+  .small-muted{font-size:13px;color:#6b6f86}
+
+  /* modal for delete */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(6,8,30,0.5);display:none;align-items:center;justify-content:center;z-index:50}
+  .modal{background:#fff;padding:22px;border-radius:12px;max-width:420px;width:92%}
+  .modal h3{margin:0 0 10px 0;color:#172033}
+  .modal p{margin:0 0 18px 0;color:#475066}
+
+  /* responsive */
+  @media (max-width:900px){
+    .main{padding:20px}
+    .card{padding:20px}
+    .row{gap:12px}
+  }
+
+  /* dark mode toggle effect */
+  body.dark{
+    background:#0b0d1a;color:#dfe6ff;
+  }
+  body.dark .card{background:#0b0d1a;color:#e9efff;border:1px solid rgba(255,255,255,0.02)}
+  body.dark input, body.dark select{background:#071026;color:#dfe6ff;border:1px solid rgba(255,255,255,0.04)}
+  body.dark .sidebar{background:#060625;color:#fff}
+  body.dark .logo h2{color:#fff}
+</style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="Sidebar">
+    <div class="logo">
+      <img src="logo_TB.png" alt="logo">
+      <h2>TrackBack</h2>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="item">🏠 Dashboard</div>
+      <div class="item">📦 My Lost Items</div>
+      <div class="item">📤 Report Lost Item</div>
+      <div class="item">📥 Report Found Item</div>
+      <div class="item">📨 Claim Request</div>
+      <div class="item">🔔 Notifications</div>
+      <div class="item active">⚙️ Settings</div>
+      <div class="item">🚪 Logout</div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="topbar">
+      <h1>Settings</h1>
+      <div class="profile"><img src="profilePic.jpg" alt="profile"></div>
+    </div>
+
+    <div class="card-wrap">
+      <section class="card" aria-labelledby="settings-title">
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+          <div>
+            <div id="settings-title" style="font-size:20px;font-weight:800;color:var(--accent)">Account & Security</div>
+            <div class="small-muted" style="margin-top:6px">Manage your account access and security preferences.</div>
+          </div>
+
+          <div style="text-align:right">
+            <div class="small-muted">Member since <strong>2023</strong></div>
+            <div style="height:6px"></div>
+            <button class="btn ghost" id="saveAllBtn">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- ========== ACCOUNT SECURITY ========== -->
+        <div class="section" aria-labelledby="sec-security">
+          <h2 id="sec-security">Account Security</h2>
+          <p class="small">Change password and manage two-factor authentication. View recent logins below.</p>
+
+          <div class="row">
+            <div class="col">
+              <label>Current Password</label>
+              <input type="password" id="curPass" placeholder="••••••••">
+            </div>
+            <div class="col">
+              <label>New Password</label>
+              <input type="password" id="newPass" placeholder="At least 8 characters">
+            </div>
+            <div class="col">
+              <label>Confirm New</label>
+              <input type="password" id="confirmPass" placeholder="Repeat new password">
+            </div>
+          </div>
+
+          <div style="height:8px"></div>
+          <div class="two-btns">
+            <button class="btn primary" id="changePassBtn">Change Password</button>
+            <div style="font-size:13px;color:#6b6f86;align-self:center">Status: <strong id="pwStatus">Not changed</strong></div>
+          </div>
+
+          <div style="height:16px"></div>
+
+          <div class="box">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <div style="font-weight:700;color:#223049">Two-Factor Authentication</div>
+                <div style="font-size:13px;color:#5d6174">Add an extra layer of security to your account.</div>
+              </div>
+              <div>
+                <div class="toggle" id="toggle2fa"><div class="knob"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:16px"></div>
+
+          <div>
+            <div style="font-weight:700;margin-bottom:8px">Recent Login History</div>
+            <div class="history" id="loginHistory">
+              <!-- sample entries -->
+              <div class="entry">
+                <div>
+                  <div style="font-weight:700">Chrome on Windows</div>
+                  <div class="meta">Jan 12, 2025 — Cebu, PH</div>
+                </div>
+                <div class="meta">Verified</div>
+              </div>
+              <div class="entry">
+                <div>
+                  <div style="font-weight:700">Mobile Safari</div>
+                  <div class="meta">Jan 11, 2025 — Argao Campus</div>
+                </div>
+                <div class="meta">Verified</div>
+              </div>
+              <div class="entry">
+                <div>
+                  <div style="font-weight:700">Firefox</div>
+                  <div class="meta">Jan 9, 2025 — Cebu City</div>
+                </div>
+                <div class="meta">Suspicious</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== APP PREFERENCES ========== -->
+        <div class="section" aria-labelledby="sec-prefs">
+          <h2 id="sec-prefs">App Preferences</h2>
+          <p class="small">Notifications, display and language settings.</p>
+
+          <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+            <!-- left column: notification toggles -->
+            <div class="box">
+              <div style="font-weight:700;margin-bottom:8px">Notifications</div>
+              <div class="toggle-row">
+                <div class="toggle-label">Email notifications</div>
+                <div class="toggle" id="tEmail"><div class="knob"></div></div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-label">SMS notifications</div>
+                <div class="toggle" id="tSMS"><div class="knob"></div></div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-label">Push notifications</div>
+                <div class="toggle" id="tPush"><div class="knob"></div></div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-label">Notify when my lost item is found</div>
+                <div class="toggle" id="tFound"><div class="knob"></div></div>
+              </div>
+            </div>
+
+            <!-- right column: display & language -->
+            <div>
+              <div style="margin-bottom:12px">
+                <label style="color:#424b6b;font-weight:700">Display</label>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <div class="toggle" id="tDark"><div class="knob"></div></div>
+                  <div style="font-size:13px;color:#6b6f86">Toggle dark mode</div>
+                </div>
+              </div>
+
+              <div>
+                <label style="color:#424b6b;font-weight:700">Language</label>
+                <select id="langSel">
+                  <option value="en">English (US)</option>
+                  <option value="fil">Filipino</option>
+                  <option value="ceb">Cebuano</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========== PRIVACY ========== -->
+        <div class="section" aria-labelledby="sec-privacy">
+          <h2 id="sec-privacy">Privacy</h2>
+          <p class="small">Control who can see your activity and how people can contact you.</p>
+
+          <div class="box" style="margin-bottom:12px">
+            <label style="margin-bottom:10px">Profile Visibility</label>
+            <select id="visibility">
+              <option value="public">Public (anyone can see my found/lost items)</option>
+              <option value="campus">Campus only (CTU Argao users)</option>
+              <option value="private">Private (only me)</option>
+            </select>
+            <div style="height:10px"></div>
+            <label style="margin-bottom:8px">Who can message you?</label>
+            <select id="msgWho">
+              <option value="any">Anyone</option>
+              <option value="verified">Verified users only</option>
+              <option value="noone">No one</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <div>
+              <div style="font-weight:700">Data Export</div>
+              <div class="small-muted">Download a copy of your account data (JSON)</div>
+            </div>
+            <div style="margin-left:auto" class="two-btns">
+              <button class="btn ghost" id="exportBtn">Export Data</button>
+              <button class="btn warn" id="deleteBtn">Delete Account</button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <h3>Delete Account</h3>
+      <p>This will permanently delete your account and all associated reports. This action cannot be undone. Are you sure?</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+        <button class="btn ghost" id="cancelDelete">Cancel</button>
+        <button class="btn warn" id="confirmDelete">Delete Account</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* UTIL: toggle element active class */
+  function toggle(el){
+    el.classList.toggle('active');
+  }
+
+  /* ---------- Toggle bindings ---------- */
+  document.getElementById('toggle2fa').addEventListener('click', function(){ toggle(this) });
+  document.getElementById('tEmail').addEventListener('click', function(){ toggle(this) });
+  document.getElementById('tSMS').addEventListener('click', function(){ toggle(this) });
+  document.getElementById('tPush').addEventListener('click', function(){ toggle(this) });
+  document.getElementById('tFound').addEventListener('click', function(){ toggle(this) });
+
+  // dark mode toggle — toggles <body>.dark to sample dark mode
+  const darkToggle = document.getElementById('tDark');
+  darkToggle.addEventListener('click', function(){
+    toggle(this);
+    document.body.classList.toggle('dark');
+  });
+
+  /* ---------- Change password (client-side demo) ---------- */
+  document.getElementById('changePassBtn').addEventListener('click', function(){
+    const cur = document.getElementById('curPass').value.trim();
+    const n = document.getElementById('newPass').value.trim();
+    const c = document.getElementById('confirmPass').value.trim();
+    const status = document.getElementById('pwStatus');
+
+    if(!cur || !n || !c){
+      alert('Please fill all password fields.');
+      return;
+    }
+    if(n.length < 8){
+      alert('New password must be at least 8 characters.');
+      return;
+    }
+    if(n !== c){
+      alert('New password and confirmation do not match.');
+      return;
+    }
+
+    // demo: pretend to change password
+    status.textContent = 'Updated';
+    status.style.color = 'green';
+    alert('Password changed (demo). In real app, send to server.');
+  });
+
+  /* ---------- Save all (demo) ---------- */
+  document.getElementById('saveAllBtn').addEventListener('click', function(){
+    // read a few demo values
+    const twofa = document.getElementById('toggle2fa').classList.contains('active');
+    const emailNotif = document.getElementById('tEmail').classList.contains('active');
+    const lang = document.getElementById('langSel').value;
+    const vis = document.getElementById('visibility').value;
+
+    // demo save - in real app, send POST request
+    alert('Settings saved (demo).\n2FA: ' + (twofa?'on':'off') + '\nEmail notifications: ' + (emailNotif?'on':'off') + '\nLanguage: ' + lang + '\nVisibility: ' + vis);
+  }); 
+
+
+  /* ---------- Delete modal ---------- */
+  const modal = document.getElementById('modalBackdrop');
+  document.getElementById('deleteBtn').addEventListener('click', function(){ modal.style.display = 'flex'; });
+  document.getElementById('cancelDelete').addEventListener('click', function(){ modal.style.display = 'none'; });
+  document.getElementById('confirmDelete').addEventListener('click', function(){
+    modal.style.display = 'none';
+    alert('Account deleted (demo). In real app, perform server call and redirect).');
+  });
+
+</script>
+
+</body>
+</html>
