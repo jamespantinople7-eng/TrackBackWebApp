@@ -1,324 +1,457 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrackBack | Profile</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TrackBack — Profile</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* RESET */
-*{
-  margin:0; padding:0; box-sizing:border-box;
-  font-family:"Poppins", sans-serif;
-}
+  :root{
+    --brand:#05005C;
+    --accent:#1c32ff;
+    --glass-bg: rgba(255,255,255,0.55);
+    --glass-border: rgba(5,0,92,0.16);
+    --muted:#6b6f87;
+    --card-radius:18px;
+    --max-width:1100px;
+  }
 
-.profile-container{
-  width:88%;
-  margin:40px auto;
-  background: rgba(255,255,255,0.90);
-  backdrop-filter: blur(8px);
-  border:4px solid #05005C;
-  border-radius:25px;
-  padding:25px 35px;
-}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif}
+  html,body{height:100%}
 
+  /* Page background */
+  body{
+    background: url("BackgroundTB.jpg") center/cover no-repeat fixed;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+  }
 
-/* HEADER */
-header{
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  height:70px;
-  padding:40px;
-  background:white;
-  border-bottom:1px solid #ddd;
+  /* Outer container */
+  .page{
+    width:100%;
+    max-width:var(--max-width);
+    margin:12px auto;
+  }
+
+  header{
+  width: 100%;
+  padding: 18px 50px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
 }
 
 .logo{
-  height:100px;
-  display:flex;
-  align-items:center;
-  gap:10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .logo img{
-  height:60px;
+  height: 40px;
 }
 
 .logo h2{
-  font-size:22px;
-  font-weight:700;
-  color:#05005C;
+  font-size: 22px;
+  font-weight: 700;
+  color: #05005C;
 }
 
-.nav{
-  display:flex;
-  gap:40px;
+nav{
+  display: flex;
+  gap: 30px;
 }
 
-.nav a{
-  text-decoration:none;
-  color:#000;
-  font-weight:600;
-  position:relative;
+nav a{
+  text-decoration: none;
+  font-weight: 600;
+  color: #05005C;
+  font-size: 15px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: .2s;
 }
 
-.nav a.active::after,
-.nav a:hover::after{
-  content:"";
-  width:100%;
-  height:3px;
-  background:#05005C;
-  position:absolute;
-  left:0;
-  bottom:-5px;
-  border-radius:2px;
+nav a:hover{
+  background: #05005C;
+  color: white;
 }
 
-/* PROFILE MAIN CARD */
-.profile-container{
-  width:88%;
-  margin:40px auto;
-  background:white;
-  border:4px solid #05005C;
-  border-radius:25px;
-  padding:25px 35px;
+nav a.active{
+  background: #05005C;
+  color: white;
 }
 
-.cover-img{
-  width:100%;
-  height:180px;
-  border-radius:18px;
-  object-fit:cover;
-  border:3px solid #05005C;
+.hamburger{
+  width: 28px;
+  height: 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
 }
 
-/* Edit Cover Button */
-.edit-cover{
-  margin-top:10px;
-  background:#05005C;
-  color:white;
-  padding:8px 18px;
-  border:none;
-  border-radius:20px;
-  font-size:14px;
-  cursor:pointer;
-  float:right;
+.hamburger span{
+  display: block;
+  height: 4px;
+  background: #05005C;
+  border-radius: 10px;
 }
 
-/* PROFILE ROW */
-.profile-row{
-  display:flex;
-  gap:25px;
-  margin-top:20px;
-}
-
-/* PROFILE PIC */
-.profile-pic-box{
-  width:170px;
-  height:170px;
-}
-
-.profile-pic-box img{
-  width:100%;
-  height:100%;
-  border-radius:100%;
-  border:4px solid #05005C;
-  object-fit:cover;
-}
-
-/* USER INFO */
-.profile-info{
-  flex:1;
-  margin-top:5px;
-}
-
-.profile-info h2{
-  font-size:28px;
-  font-weight:700;
-  color:#05005C;
-}
-
-.helper-badge{
-  color:#0085ff;
-  font-size:15px;
-  font-weight:600;
-}
-
-.profile-info p{
-  margin-top:5px;
-}
-
-.edit-btn{
-  margin-top:14px;
-  padding:8px 22px;
-  background:#05005C;
-  color:white;
-  border:none;
-  border-radius:20px;
-  cursor:pointer;
-}
-
-/* STATS BOXES */
-.stats-boxes{
-  display:flex;
-  justify-content:space-between;
-  margin-top:30px;
-  gap:20px;
-}
-
-.stat{
-  flex:1;
-  background:white;
-  text-align:center;
-  padding:20px;
-  border-radius:18px;
-  border:3px solid #05005C;
-  font-weight:700;
-  color:#05005C;
-}
-
-.stat-number{
-  font-size:28px;
-  font-weight:800;
-  margin-top:10px;
-  color:#111B3E;
-}
-
-/* HERO POINTS SECTION */
-.hero-section{
-  margin-top:30px;
-  background:white;
-  border:3px solid #05005C;
-  border-radius:20px;
-  padding:20px;
-}
-
-.hero-title{
-  font-size:20px;
-  font-weight:700;
-  color:#05005C;
-}
-
-.hero-bar{
-  width:100%;
-  height:14px;
-  background:#d7d7ff;
-  border-radius:20px;
-  margin:15px 0;
-  overflow:hidden;
-}
-
-.hero-fill{
-  width:65%;
-  height:100%;
-  background:#05005C;
-}
-
-.tasks-btn{
-  background:#05005C;
-  color:white;
-  padding:10px 22px;
-  border:none;
-  border-radius:20px;
-  cursor:pointer;
-}
-
-/* MOBILE RESPONSIVE */
-@media (max-width:900px){
-  .profile-row{
-    flex-direction:column;
+  .brand{
+    display:flex;
+    gap:12px;
     align-items:center;
+  }
+  .brand img{height:44px}
+  .brand h1{font-size:20px;color:var(--brand);letter-spacing:0.4px}
+
+  nav.top-nav a{
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:600;
+    margin-left:18px;
+    position:relative;
+    padding:6px 4px;
+  }
+
+  nav.top-nav a.active{color:var(--brand)}
+  nav.top-nav a.active::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:-6px;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent));
+    border-radius:3px;
+  }
+
+  /* Profile glass card */
+  .profile-card{
+    margin-top:18px;
+    border-radius:calc(var(--card-radius) + 6px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.45));
+    border:1px solid var(--glass-border);
+    backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 20px 40px rgba(5,0,92,0.12);
+    overflow:hidden;
+  }
+
+  /* Cover area */
+  .cover{
+    height:220px;
+    position:relative;
+    background: linear-gradient(180deg,var(--brand), rgba(5,0,92,0.9));
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+
+  .cover img.bg{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.15;
+  }
+
+  .cover-actions{
+    position:absolute;right:20px;top:18px;
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);color:white;padding:8px 12px;border-radius:999px;font-weight:600;cursor:pointer;
+  }
+  .cover::after{
+    content:"";position:absolute;left:28px;top:26px;width:120px;height:54px;background:transparent;border-radius:8px;
+  }
+
+  /* Main content area: avatar overlaps cover */
+  .content{
+    padding:28px 32px 36px 32px;
+    display:grid;
+    grid-template-columns: 270px 1fr;
+    gap:28px;
+    align-items:start;
+  }
+
+  /* Avatar box */
+  .avatar-box{
+    position:relative;
+    margin-top:-90px; /* pull up to overlap cover */
+    display:flex;
+    justify-content:center;
+  }
+
+  .avatar{
+    width:170px;height:170px;border-radius:50%;border:6px solid white;
+    box-shadow: 0 8px 26px rgba(12,18,60,0.18);
+    overflow:hidden;background:white;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .avatar .camera{
+    position:absolute;right:-6px;bottom:-6px;background:linear-gradient(180deg,var(--brand),var(--accent));color:white;border-radius:50%;
+    width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:16px;border:3px solid white;cursor:pointer;
+    box-shadow:0 8px 18px rgba(5,0,92,0.18)
+  }
+
+  /* Left column contents under avatar */
+  .left-info{
+    margin-top:8px;
     text-align:center;
   }
-  .stats-boxes{
-    flex-direction:column;
+  .name{
+    font-size:20px;font-weight:800;color:var(--brand);margin-top:12px;
+    letter-spacing:0.2px;
   }
-}
-body {
-  background: url("BackgroundTB.jpg") center/cover no-repeat fixed;
-}
-.profile-container {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(6px);
-}
+  .role{
+    display:inline-block;margin-top:8px;background:linear-gradient(90deg,#e6f0ff,#eaf8ff);color:#003a83;padding:6px 12px;border-radius:14px;font-weight:700;
+    font-size:13px;
+  }
+  .quote{margin-top:10px;color:var(--muted);font-size:14px}
+
+  .contact-list{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.6}
+  .edit-profile{
+    margin-top:14px;padding:10px 18px;border-radius:16px;border:1px solid var(--brand);background:white;color:var(--brand);font-weight:700;cursor:pointer;
+  }
+
+  /* Right column - stats & hero - card inside */
+  .panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.78));
+    border-radius:14px;padding:18px;border:1px solid var(--glass-border);
+    box-shadow: 0 8px 24px rgba(12,18,60,0.06);
+  }
+
+  .stats-grid{
+    display:grid;grid-template-columns: repeat(3,1fr);gap:12px;
+  }
+
+  .stat{
+    border-radius:12px;padding:14px;text-align:center;border:1px solid rgba(5,0,92,0.06);background:rgba(255,255,255,0.9);
+  }
+  .stat .label{font-weight:700;color:var(--muted);font-size:13px}
+  .stat .value{font-size:26px;font-weight:800;color:var(--brand);margin-top:6px}
+
+  .hero{
+    display:flex;gap:18px;align-items:center;margin-top:18px;
+    padding:14px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(90deg, rgba(250,250,255,0.9), rgba(245,246,255,0.85));
+  }
+
+  .hero-left{flex:1}
+  .hero-right{width:140px;text-align:center}
+
+  .hero-title{font-weight:800;color:var(--brand);font-size:18px}
+  .hero-sub{color:var(--muted);font-size:13px;margin-top:6px}
+  .progress-wrap{margin-top:12px;background:#eef2ff;border-radius:999px;height:14px;overflow:hidden;border:1px solid rgba(5,0,92,0.06)}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width 900ms cubic-bezier(.2,.8,.2,1)}
+
+  .medals{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+  .medal{width:36px;height:36px;border-radius:8px;background:#fff;border:2px solid rgba(5,0,92,0.06);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+
+  .hero-actions{margin-top:12px}
+
+  .btn-primary{
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+    color:white;padding:10px 16px;border-radius:12px;border:none;font-weight:800;cursor:pointer;
+  }
+
+  /* bottom row: extra stats / badges */
+  .bottom-row{
+    display:flex;gap:18px;margin-top:22px;align-items:stretch;
+  }
+  .large-card{flex:1;padding:18px;border-radius:14px;background:rgba(255,255,255,0.9);border:1px solid var(--glass-border)}
+  .small-cards{display:flex;gap:12px;flex:0 0 240px;flex-direction:column}
+  .badge-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+
+  .hint{font-size:13px;color:var(--muted)}
+
+  /* subtle hover effects */
+  .stat, .panel, .large-card{transition: transform .18s ease, box-shadow .18s ease}
+  .stat:hover{transform: translateY(-6px);box-shadow:0 10px 30px rgba(12,18,60,0.08)}
+  .large-card:hover{transform: translateY(-6px);box-shadow:0 14px 40px rgba(12,18,60,0.08)}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .content{grid-template-columns: 1fr; padding:18px}
+    .avatar-box{margin:0 auto;display:block}
+    .left-info{text-align:center}
+    .stats-grid{grid-template-columns:repeat(3,1fr)}
+    .bottom-row{flex-direction:column}
+    .small-cards{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  }
+
+  @media (max-width:640px){
+    header.site-header{flex-direction:column;gap:10px;align-items:flex-start}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+  }
 
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">
-    <img src="logo_TB.png" alt="">
-    <h2>TrackBack</h2>
-  </div>
+<div class="page">
 
-  <nav class="nav">
-    <a href="home.html">HOME</a>
-    <a href="#" class="active">PROFILE</a>
-    <a href="contact.html">CONTACT</a>
-  </nav>
-</header>
-
-<!-- MAIN PROFILE CARD -->
-<div class="profile-container">
-
-  <img src="cover.jpg" class="cover-img" alt = "profile pic">
-  <button class="edit-cover">Edit cover photo</button>
-
-  <div class="profile-row">
-
-    <!-- PROFILE PIC -->
-    <div class="profile-pic-box">
-      <img src="profilepic.jpg" alt="">
+  <!-- top header -->
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <img src="logo_TB.png" alt="TrackBack logo" />
+      <h1>TrackBack</h1>
     </div>
 
-    <!-- USER INFO -->
-    <div class="profile-info">
-      <h2>ASHLY NICLE MAMITES</h2>
-      <div class="helper-badge">💠 Helper</div>
-      <p>"Honesty is the best policy"</p>
-      <p>📧 mamitestnickol@gmail.com</p>
-      <p>📅 January 11, 2005</p>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="LandingPage.html">Home</a>
+      <a href="UserDashboard.html">Dashboard</a>
+      <a href="#" class="active">Profile</a>
+    </nav>
+  </header>
 
-      <button class="edit-btn">✏ Edit</button>
+  <!-- profile glass card -->
+  <article class="profile-card" aria-labelledby="profileTitle">
+    <!-- cover -->
+    <div class="cover" role="img" aria-label="cover photo">
+      <img class="bg" src="cover.jpg" alt="" />
+      <div class="cover-actions">
+        <button class="btn-ghost" title="Edit cover photo">📷 Edit cover</button>
+      </div>
     </div>
 
-  </div>
+    <!-- content grid -->
+    <div class="content">
 
-  <!-- STATS -->
-  <div class="stats-boxes">
-    <div class="stat">
-      Items Found
-      <div class="stat-number">5</div>
+      <!-- left column -->
+      <div>
+        <div class="avatar-box">
+          <div class="avatar" aria-hidden="false">
+            <img src="profilepic.jpg" alt="Profile photo of Ashly Nicle Mamites">
+          </div>
+          <div class="avatar" style="display:none"></div>
+        </div>
+
+        <div class="left-info">
+          <div class="name" id="profileTitle">ASHLY NICLE MAMITES</div>
+          <div class="role" aria-label="role">💠 Helper</div>
+          <div class="quote">“Honesty is the best policy”</div>
+
+          <div class="contact-list">
+            <div>📧 <a href="mailto:mamitestnickol@gmail.com" style="color:var(--brand);text-decoration:none;font-weight:600">mamitestnickol@gmail.com</a></div>
+            <div>📅 January 11, 2005</div>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="edit-profile" title="Edit profile">✏ Edit Profile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- right column -->
+      <div>
+        <div class="panel" aria-hidden="false">
+          <!-- stats -->
+          <div class="stats-grid" role="list">
+            <div class="stat" role="listitem" aria-label="items found">
+              <div class="label">Items Found</div>
+              <div class="value">5</div>
+            </div>
+
+            <div class="stat" role="listitem" aria-label="items returned">
+              <div class="label">Items Returned</div>
+              <div class="value">3</div>
+            </div>
+
+            <div class="stat" role="listitem" aria-label="reports submitted">
+              <div class="label">Reports Submitted</div>
+              <div class="value">8</div>
+            </div>
+          </div>
+
+          <!-- hero block -->
+          <div class="hero" style="margin-top:14px">
+            <div class="hero-left">
+              <div class="hero-title">Hero Points</div>
+              <div class="hero-sub">Keep helping others to gain points</div>
+
+              <div class="progress-wrap" aria-hidden="false" aria-label="hero points progress">
+                <div class="progress-bar" id="heroProgress" style="width:0%"></div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                <div class="hint">Helper • 150 / 300</div>
+                <div class="hint">Top Rescuer</div>
+              </div>
+
+              <div class="hero-actions" style="margin-top:12px">
+                <button class="btn-primary">View Tasks to Earn Points</button>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div style="font-weight:700;color:var(--muted);font-size:13px">Badges</div>
+              <div class="medals" aria-hidden="true" style="margin-top:10px">
+                <div class="medal" title="Gold">🥇</div>
+                <div class="medal" title="Silver">🥈</div>
+                <div class="medal" title="Bronze">🥉</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- optional smaller cards row under the panel -->
+        <div class="bottom-row">
+          <div class="large-card" style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:800;color:var(--brand)">Recent Activity</div>
+              <div class="hint">See all</div>
+            </div>
+
+            <div style="margin-top:12px;color:var(--muted);font-size:14px;line-height:1.6">
+              • Returned a wallet to Juan D. • 2 days ago<br>
+              • Reported iPad Air lost • 4 days ago<br>
+              • Found School ID at Canteen • 6 days ago
+            </div>
+          </div>
+
+          <div class="small-cards" style="margin-top:16px">
+            <div class="large-card" style="padding:12px">
+              <div style="font-weight:700;color:var(--brand)">Achievements</div>
+              <div class="badge-row">
+                <div class="medal">🏅</div>
+                <div class="medal">🏵️</div>
+                <div class="medal">🎖️</div>
+              </div>
+            </div>
+
+            <div class="large-card" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+              <div style="font-weight:700;color:var(--brand)">Reputation</div>
+              <div style="margin-top:10px;font-size:20px;font-weight:800;color:#17307f">4.8 / 5</div>
+              <div class="hint" style="margin-top:6px">Based on user feedback</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="stat">
-      Items Returned
-      <div class="stat-number">3</div>
-    </div>
-
-    <div class="stat">
-      Report Submitted
-      <div class="stat-number">8</div>
-    </div>
-  </div>
-
-  <!-- HERO POINTS -->
-  <div class="hero-section">
-    <div class="hero-title">Hero Points</div>
-    <div class="hero-bar">
-      <div class="hero-fill"></div>
-    </div>
-    <button class="tasks-btn">View Tasks to Earn Points</button>
-  </div>
-
+  </article>
 </div>
 
+<script>
+  // animate hero progress on load
+  document.addEventListener("DOMContentLoaded", function(){
+    const bar = document.getElementById('heroProgress');
+    // target percentage (150 / 300 = 50%)
+    const target = 50;
+    // animate smoothly
+    let cur = 0;
+    const step = Math.max(1, Math.round(target / 30));
+    const t = setInterval(()=>{
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(t); }
+      bar.style.width = cur + '%';
+    }, 25);
+  });
+</script>
 </body>
 </html>
