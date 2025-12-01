@@ -37,6 +37,10 @@ module.exports = {
       Role: user.Role,
     });
 
-    return { token, user };
+  const parsedUser = user.toJSON ? user.toJSON() : { ...user };
+
+  delete parsedUser.PasswordHash;
+
+    return { token, user: parsedUser};
   }
 };

@@ -16,8 +16,11 @@ export async function loginUser(credentials) {
       throw new Error(data.message || "Login failed");
     }
 
+    const { token, user } = data.data;
+
     // Save JWT token
-    localStorage.setItem("token", data.data.token);
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
 
     return { success: true, data };
   } catch (err) {

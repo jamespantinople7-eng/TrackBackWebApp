@@ -438,6 +438,8 @@ body {
     </div>
 </div>
 
+
+
 <script>
 function goTo(page) {
     window.location.href = page;
@@ -450,7 +452,7 @@ function goTo(page) {
     <div class="top-bar">
         <h2>Dashboard</h2>
         <div class="profile-btn"  onclick="goTo('profile.html')">
-            <img src="profilePic.jpg">
+            <img src="" id="profilePath">
         </div>
     </div>
 
@@ -550,7 +552,7 @@ function goTo(page) {
     <div class="category-list">
 
         <!-- ID Cards -->
-        <div class="category-item">
+        <div class="category-item" onclick="goTo('../Categories/IDcards.html')">
             <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
                 <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 
                 1.1.9 2 2 2h16c1.1 0 2-.9 
@@ -737,6 +739,11 @@ function goTo(page) {
         </div>
     </div>
 </div>
+<script type="module">
+    import { profilePath } from "../utils/user.js";
+    const profilePathDisplay = document.querySelector("#profilePath")
 
+    profilePath != null ? profilePathDisplay.src = profilePath : profilePathDisplay.src = "../../uploads/default.png"
+</script>
 </body>
 </html>

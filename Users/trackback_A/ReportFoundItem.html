@@ -19,6 +19,11 @@
     font-family:"Poppins", sans-serif;
 }
 
+.upload-area.dragover{
+    background:#e2e5ff;
+    border-color:#05005C;
+}
+
 body{
     background:#f5f7ff;
     display:flex;
@@ -312,7 +317,7 @@ function goTo(page) {
                     <option>Clothing</option>
                     <option>Bags</option>
                     <option>Accessories</option>
-                    <option>Others</option>
+                    <option>Personal</option>
                 </select>
 
                 <label>Description of Found Item *</label>
@@ -346,7 +351,6 @@ function goTo(page) {
 <!-- ======================= SCRIPT ========================== -->
 <!-- ========================================================= -->
 <script>
-
 // STEP SWITCHING
 const step1 = document.getElementById("step1");
 const step2 = document.getElementById("step2");
@@ -374,28 +378,60 @@ const previewBox = document.getElementById("previewBox");
 const previewImg = document.getElementById("previewImg");
 const removeImg = document.getElementById("removeImg");
 
+// Common handler for both click-upload and drag-drop
+function handleFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        alert("Please upload an image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        previewImg.src = reader.result;
+        previewBox.style.display = "block";
+        uploadArea.style.display = "none";
+    };
+    reader.readAsDataURL(file);
+}
+
+// Click to open file picker
 uploadArea.onclick = () => uploadInput.click();
 
+// Input change (normal file select)
 uploadInput.addEventListener("change", () => {
     const file = uploadInput.files[0];
-    if(file){
-        const reader = new FileReader();
-        reader.onload = () => {
-            previewImg.src = reader.result;
-            previewBox.style.display = "block";
-            uploadArea.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-    }
+    handleFile(file);
 });
 
+// Drag & Drop events
+uploadArea.addEventListener("dragover", (e) => {
+    e.preventDefault();  // needed to allow drop
+    e.stopPropagation();
+    uploadArea.classList.add("dragover");
+});
+
+uploadArea.addEventListener("dragleave", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadArea.classList.remove("dragover");
+
+    const file = e.dataTransfer.files[0];
+    handleFile(file);
+});
+
+// Remove image
 removeImg.onclick = () => {
     uploadInput.value = "";
     previewBox.style.display = "none";
     uploadArea.style.display = "block";
 };
-
 </script>
-
 </body>
 </html>
