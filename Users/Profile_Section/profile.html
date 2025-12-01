@@ -1,457 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrackBack — Profile</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --brand:#05005C;
-    --accent:#1c32ff;
-    --glass-bg: rgba(255,255,255,0.55);
-    --glass-border: rgba(5,0,92,0.16);
-    --muted:#6b6f87;
-    --card-radius:18px;
-    --max-width:1100px;
-  }
-
-  *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif}
-  html,body{height:100%}
-
-  /* Page background */
-  body{
-    background: url("BackgroundTB.jpg") center/cover no-repeat fixed;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    padding:28px;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    min-height:100vh;
-  }
-
-  /* Outer container */
-  .page{
-    width:100%;
-    max-width:var(--max-width);
-    margin:12px auto;
-  }
-
-  header{
-  width: 100%;
-  padding: 18px 50px;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;
+/* ───────────────────────────────────────────────
+   GLOBAL THEME (Matches Dashboard)
+─────────────────────────────────────────────── */
+:root{
+  --brand:#05005C;
+  --accent:#1c32ff;
+  --gray-bg:#f4f6fb;
+  --muted:#6b6f87;
+  --radius:16px;
 }
 
-.logo{
-  display: flex;
-  align-items: center;
-  gap: 10px;
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif}
+
+body{
+  background:var(--gray-bg);
+  min-height:100vh;
+  padding-top:90px;
 }
 
-.logo img{
-  height: 40px;
+/* ───────────────────────────────────────────────
+   TOP FIXED HEADER
+─────────────────────────────────────────────── */
+header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:10;
+  background:white;
+  padding:14px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 3px 12px rgba(0,0,0,0.1);
 }
 
-.logo h2{
-  font-size: 22px;
-  font-weight: 700;
-  color: #05005C;
+header .logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+header .logo img{height:40px}
+
+header .logo h2{
+  color:var(--brand);
+  font-size:22px;
+  font-weight:700;
 }
 
 nav{
-  display: flex;
-  gap: 30px;
+  display:flex;
+  gap:24px;
 }
 
 nav a{
-  text-decoration: none;
-  font-weight: 600;
-  color: #05005C;
-  font-size: 15px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: .2s;
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+  color:var(--brand);
+  padding:6px 14px;
+  border-radius:8px;
+  transition:.2s;
 }
 
-nav a:hover{
-  background: #05005C;
-  color: white;
-}
-
+nav a:hover,
 nav a.active{
-  background: #05005C;
-  color: white;
+  background:var(--brand);
+  color:white;
 }
 
-.hamburger{
-  width: 28px;
-  height: 20px;
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
+/* ───────────────────────────────────────────────
+   PAGE CONTAINER
+─────────────────────────────────────────────── */
+.page{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:20px;
 }
 
-.hamburger span{
-  display: block;
-  height: 4px;
-  background: #05005C;
-  border-radius: 10px;
+/* ───────────────────────────────────────────────
+   PROFILE LAYOUT (Modern Dashboard Style)
+─────────────────────────────────────────────── */
+.profile-wrapper{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:24px;
 }
 
-  .brand{
-    display:flex;
-    gap:12px;
-    align-items:center;
-  }
-  .brand img{height:44px}
-  .brand h1{font-size:20px;color:var(--brand);letter-spacing:0.4px}
+/* ───────────────────── LEFT CARD ───────────────────── */
+.profile-card{
+  background:white;
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  text-align:center;
+}
 
-  nav.top-nav a{
-    text-decoration:none;
-    color:var(--muted);
-    font-weight:600;
-    margin-left:18px;
-    position:relative;
-    padding:6px 4px;
-  }
+.profile-card .avatar{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  overflow:hidden;
+  margin:0 auto;
+  border:4px solid white;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
 
-  nav.top-nav a.active{color:var(--brand)}
-  nav.top-nav a.active::after{
-    content:"";
-    position:absolute;left:0;right:0;bottom:-6px;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent));
-    border-radius:3px;
-  }
+.profile-card .avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 
-  /* Profile glass card */
-  .profile-card{
-    margin-top:18px;
-    border-radius:calc(var(--card-radius) + 6px);
-    background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.45));
-    border:1px solid var(--glass-border);
-    backdrop-filter: blur(8px) saturate(120%);
-    box-shadow: 0 20px 40px rgba(5,0,92,0.12);
-    overflow:hidden;
-  }
+.name{
+  font-size:20px;
+  font-weight:700;
+  margin-top:14px;
+  color:var(--brand);
+}
 
-  /* Cover area */
-  .cover{
-    height:220px;
-    position:relative;
-    background: linear-gradient(180deg,var(--brand), rgba(5,0,92,0.9));
-    border-bottom:1px solid rgba(255,255,255,0.06);
-  }
+.role{
+  background:#e8eeff;
+  color:var(--brand);
+  padding:6px 12px;
+  font-weight:600;
+  border-radius:14px;
+  font-size:13px;
+  margin-top:6px;
+}
 
-  .cover img.bg{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.15;
-  }
+.quote{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:14px;
+}
 
-  .cover-actions{
-    position:absolute;right:20px;top:18px;
-  }
-  .btn-ghost{
-    background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);color:white;padding:8px 12px;border-radius:999px;font-weight:600;cursor:pointer;
-  }
-  .cover::after{
-    content:"";position:absolute;left:28px;top:26px;width:120px;height:54px;background:transparent;border-radius:8px;
-  }
+.contact-list{
+  margin-top:14px;
+  color:var(--muted);
+  font-size:14px;
+}
 
-  /* Main content area: avatar overlaps cover */
-  .content{
-    padding:28px 32px 36px 32px;
-    display:grid;
-    grid-template-columns: 270px 1fr;
-    gap:28px;
-    align-items:start;
-  }
+.contact-list a{
+  color:var(--brand);
+  font-weight:600;
+  text-decoration:none;
+}
 
-  /* Avatar box */
-  .avatar-box{
-    position:relative;
-    margin-top:-90px; /* pull up to overlap cover */
-    display:flex;
-    justify-content:center;
-  }
+/* Edit button */
+.edit-profile{
+  margin-top:18px;
+  background:white;
+  border:2px solid var(--brand);
+  padding:10px 20px;
+  color:var(--brand);
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
 
-  .avatar{
-    width:170px;height:170px;border-radius:50%;border:6px solid white;
-    box-shadow: 0 8px 26px rgba(12,18,60,0.18);
-    overflow:hidden;background:white;
-  }
-  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.edit-profile:hover{
+  background:var(--brand);
+  color:white;
+}
 
-  .avatar .camera{
-    position:absolute;right:-6px;bottom:-6px;background:linear-gradient(180deg,var(--brand),var(--accent));color:white;border-radius:50%;
-    width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:16px;border:3px solid white;cursor:pointer;
-    box-shadow:0 8px 18px rgba(5,0,92,0.18)
-  }
+/* ───────────────────── RIGHT SIDE CONTENT ───────────────────── */
+.right-side .card{
+  background:white;
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.09);
+  margin-bottom:20px;
+}
 
-  /* Left column contents under avatar */
-  .left-info{
-    margin-top:8px;
-    text-align:center;
-  }
-  .name{
-    font-size:20px;font-weight:800;color:var(--brand);margin-top:12px;
-    letter-spacing:0.2px;
-  }
-  .role{
-    display:inline-block;margin-top:8px;background:linear-gradient(90deg,#e6f0ff,#eaf8ff);color:#003a83;padding:6px 12px;border-radius:14px;font-weight:700;
-    font-size:13px;
-  }
-  .quote{margin-top:10px;color:var(--muted);font-size:14px}
+/* Stats */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
 
-  .contact-list{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.6}
-  .edit-profile{
-    margin-top:14px;padding:10px 18px;border-radius:16px;border:1px solid var(--brand);background:white;color:var(--brand);font-weight:700;cursor:pointer;
-  }
+.stat{
+  background:#fafbff;
+  padding:14px;
+  border-radius:12px;
+  text-align:center;
+  border:1px solid #e7e9f3;
+  transition:.2s;
+}
 
-  /* Right column - stats & hero - card inside */
-  .panel{
-    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.78));
-    border-radius:14px;padding:18px;border:1px solid var(--glass-border);
-    box-shadow: 0 8px 24px rgba(12,18,60,0.06);
-  }
+.stat:hover{
+  transform:translateY(-4px);
+  box-shadow:0 6px 12px rgba(0,0,0,0.08);
+}
 
-  .stats-grid{
-    display:grid;grid-template-columns: repeat(3,1fr);gap:12px;
-  }
+.stat .label{
+  color:var(--muted);
+  font-weight:600;
+  font-size:13px;
+}
 
-  .stat{
-    border-radius:12px;padding:14px;text-align:center;border:1px solid rgba(5,0,92,0.06);background:rgba(255,255,255,0.9);
-  }
-  .stat .label{font-weight:700;color:var(--muted);font-size:13px}
-  .stat .value{font-size:26px;font-weight:800;color:var(--brand);margin-top:6px}
+.stat .value{
+  font-size:26px;
+  font-weight:800;
+  color:var(--brand);
+  margin-top:4px;
+}
 
-  .hero{
-    display:flex;gap:18px;align-items:center;margin-top:18px;
-    padding:14px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(90deg, rgba(250,250,255,0.9), rgba(245,246,255,0.85));
-  }
+/* Hero Points */
+.hero{
+  margin-top:18px;
+  background:#f7f8ff;
+  border-radius:14px;
+  padding:18px;
+  border:1px solid #e3e4f3;
+}
 
-  .hero-left{flex:1}
-  .hero-right{width:140px;text-align:center}
+.hero-title{
+  font-weight:800;
+  font-size:18px;
+  color:var(--brand);
+}
 
-  .hero-title{font-weight:800;color:var(--brand);font-size:18px}
-  .hero-sub{color:var(--muted);font-size:13px;margin-top:6px}
-  .progress-wrap{margin-top:12px;background:#eef2ff;border-radius:999px;height:14px;overflow:hidden;border:1px solid rgba(5,0,92,0.06)}
-  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width 900ms cubic-bezier(.2,.8,.2,1)}
+.hero-sub{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+}
 
-  .medals{display:flex;gap:8px;justify-content:flex-end;align-items:center}
-  .medal{width:36px;height:36px;border-radius:8px;background:#fff;border:2px solid rgba(5,0,92,0.06);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.progress-wrap{
+  background:#eaefff;
+  height:14px;
+  border-radius:999px;
+  margin-top:12px;
+}
 
-  .hero-actions{margin-top:12px}
+.progress-bar{
+  background:var(--accent);
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  transition:width 0.6s;
+}
 
-  .btn-primary{
-    background:linear-gradient(90deg,var(--brand),var(--accent));
-    color:white;padding:10px 16px;border-radius:12px;border:none;font-weight:800;cursor:pointer;
-  }
+.btn-primary{
+  margin-top:14px;
+  background:var(--brand);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
 
-  /* bottom row: extra stats / badges */
-  .bottom-row{
-    display:flex;gap:18px;margin-top:22px;align-items:stretch;
-  }
-  .large-card{flex:1;padding:18px;border-radius:14px;background:rgba(255,255,255,0.9);border:1px solid var(--glass-border)}
-  .small-cards{display:flex;gap:12px;flex:0 0 240px;flex-direction:column}
-  .badge-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.badges{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+}
 
-  .hint{font-size:13px;color:var(--muted)}
+/* Recent Activity / Achievements Row */
+.two-grid{
+  display:grid;
+  grid-template-columns:1fr 260px;
+  gap:20px;
+}
 
-  /* subtle hover effects */
-  .stat, .panel, .large-card{transition: transform .18s ease, box-shadow .18s ease}
-  .stat:hover{transform: translateY(-6px);box-shadow:0 10px 30px rgba(12,18,60,0.08)}
-  .large-card:hover{transform: translateY(-6px);box-shadow:0 14px 40px rgba(12,18,60,0.08)}
+.achievements, .reputation{
+  background:white;
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  margin-top:20px;
+  text-align:center;
+}
 
-  /* Responsive */
-  @media (max-width:980px){
-    .content{grid-template-columns: 1fr; padding:18px}
-    .avatar-box{margin:0 auto;display:block}
-    .left-info{text-align:center}
-    .stats-grid{grid-template-columns:repeat(3,1fr)}
-    .bottom-row{flex-direction:column}
-    .small-cards{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  }
-
-  @media (max-width:640px){
-    header.site-header{flex-direction:column;gap:10px;align-items:flex-start}
-    .stats-grid{grid-template-columns:repeat(2,1fr)}
-  }
+.medal{
+  font-size:24px;
+}
 
 </style>
 </head>
 <body>
 
+<header>
+  <div class="logo">
+    <img src="logo_TB.png">
+    <h2>TrackBack</h2>
+  </div>
+
+  <nav>
+    <a href="LandingPage.html">Home</a>
+    <a href="UserDashboard.html">Dashboard</a>
+    <a href="#" class="active">Profile</a>
+  </nav>
+</header>
+
 <div class="page">
 
-  <!-- top header -->
-  <header class="site-header" role="banner">
-    <div class="brand">
-      <img src="logo_TB.png" alt="TrackBack logo" />
-      <h1>TrackBack</h1>
-    </div>
+  <div class="profile-wrapper">
 
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="LandingPage.html">Home</a>
-      <a href="UserDashboard.html">Dashboard</a>
-      <a href="#" class="active">Profile</a>
-    </nav>
-  </header>
+    <!-- LEFT PROFILE CARD -->
+    <div class="profile-card">
 
-  <!-- profile glass card -->
-  <article class="profile-card" aria-labelledby="profileTitle">
-    <!-- cover -->
-    <div class="cover" role="img" aria-label="cover photo">
-      <img class="bg" src="cover.jpg" alt="" />
-      <div class="cover-actions">
-        <button class="btn-ghost" title="Edit cover photo">📷 Edit cover</button>
-      </div>
-    </div>
-
-    <!-- content grid -->
-    <div class="content">
-
-      <!-- left column -->
-      <div>
-        <div class="avatar-box">
-          <div class="avatar" aria-hidden="false">
-            <img src="profilepic.jpg" alt="Profile photo of Ashly Nicle Mamites">
-          </div>
-          <div class="avatar" style="display:none"></div>
-        </div>
-
-        <div class="left-info">
-          <div class="name" id="profileTitle">ASHLY NICLE MAMITES</div>
-          <div class="role" aria-label="role">💠 Helper</div>
-          <div class="quote">“Honesty is the best policy”</div>
-
-          <div class="contact-list">
-            <div>📧 <a href="mailto:mamitestnickol@gmail.com" style="color:var(--brand);text-decoration:none;font-weight:600">mamitestnickol@gmail.com</a></div>
-            <div>📅 January 11, 2005</div>
-          </div>
-
-          <div style="margin-top:14px">
-            <button class="edit-profile" title="Edit profile">✏ Edit Profile</button>
-          </div>
-        </div>
+      <div class="avatar">
+        <img src="profilepic.jpg">
       </div>
 
-      <!-- right column -->
-      <div>
-        <div class="panel" aria-hidden="false">
-          <!-- stats -->
-          <div class="stats-grid" role="list">
-            <div class="stat" role="listitem" aria-label="items found">
-              <div class="label">Items Found</div>
-              <div class="value">5</div>
-            </div>
+      <div class="name">ASHLY NICLE MAMITES</div>
+      <div class="role">💠 Helper</div>
+      <div class="quote">“Honesty is the best policy”</div>
 
-            <div class="stat" role="listitem" aria-label="items returned">
-              <div class="label">Items Returned</div>
-              <div class="value">3</div>
-            </div>
+      <div class="contact-list">
+        📧 <a href="mailto:mamitestnickol@gmail.com">mamitestnickol@gmail.com</a><br>
+        📅 January 11, 2005
+      </div>
 
-            <div class="stat" role="listitem" aria-label="reports submitted">
-              <div class="label">Reports Submitted</div>
-              <div class="value">8</div>
-            </div>
+      <button class="edit-profile">✏ Edit Profile</button>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+
+      <!-- Stats Card -->
+      <div class="card">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="label">Items Found</div>
+            <div class="value">5</div>
           </div>
 
-          <!-- hero block -->
-          <div class="hero" style="margin-top:14px">
-            <div class="hero-left">
-              <div class="hero-title">Hero Points</div>
-              <div class="hero-sub">Keep helping others to gain points</div>
+          <div class="stat">
+            <div class="label">Items Returned</div>
+            <div class="value">3</div>
+          </div>
 
-              <div class="progress-wrap" aria-hidden="false" aria-label="hero points progress">
-                <div class="progress-bar" id="heroProgress" style="width:0%"></div>
-              </div>
-
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
-                <div class="hint">Helper • 150 / 300</div>
-                <div class="hint">Top Rescuer</div>
-              </div>
-
-              <div class="hero-actions" style="margin-top:12px">
-                <button class="btn-primary">View Tasks to Earn Points</button>
-              </div>
-            </div>
-
-            <div class="hero-right">
-              <div style="font-weight:700;color:var(--muted);font-size:13px">Badges</div>
-              <div class="medals" aria-hidden="true" style="margin-top:10px">
-                <div class="medal" title="Gold">🥇</div>
-                <div class="medal" title="Silver">🥈</div>
-                <div class="medal" title="Bronze">🥉</div>
-              </div>
-            </div>
+          <div class="stat">
+            <div class="label">Reports Submitted</div>
+            <div class="value">8</div>
           </div>
         </div>
 
-        <!-- optional smaller cards row under the panel -->
-        <div class="bottom-row">
-          <div class="large-card" style="margin-top:16px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div style="font-weight:800;color:var(--brand)">Recent Activity</div>
-              <div class="hint">See all</div>
-            </div>
+        <!-- Hero Points -->
+        <div class="hero">
+          <div class="hero-title">Hero Points</div>
+          <div class="hero-sub">Keep helping others to gain points</div>
 
-            <div style="margin-top:12px;color:var(--muted);font-size:14px;line-height:1.6">
-              • Returned a wallet to Juan D. • 2 days ago<br>
-              • Reported iPad Air lost • 4 days ago<br>
-              • Found School ID at Canteen • 6 days ago
-            </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="heroProgress"></div>
           </div>
 
-          <div class="small-cards" style="margin-top:16px">
-            <div class="large-card" style="padding:12px">
-              <div style="font-weight:700;color:var(--brand)">Achievements</div>
-              <div class="badge-row">
-                <div class="medal">🏅</div>
-                <div class="medal">🏵️</div>
-                <div class="medal">🎖️</div>
-              </div>
-            </div>
+          <button class="btn-primary">View Tasks to Earn Points</button>
 
-            <div class="large-card" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center">
-              <div style="font-weight:700;color:var(--brand)">Reputation</div>
-              <div style="margin-top:10px;font-size:20px;font-weight:800;color:#17307f">4.8 / 5</div>
-              <div class="hint" style="margin-top:6px">Based on user feedback</div>
-            </div>
+          <div class="badges">
+            <div class="medal">🥇</div>
+            <div class="medal">🥈</div>
+            <div class="medal">🥉</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity + Achievements -->
+      <div class="two-grid">
+
+        <div class="card">
+          <h3 style="color:var(--brand);font-weight:800;">Recent Activity</h3>
+          <p style="margin-top:10px;color:var(--muted);line-height:1.6;">
+            • Returned a wallet • 2 days ago<br>
+            • Reported iPad Air lost • 4 days ago<br>
+            • Found School ID at Canteen • 6 days ago
+          </p>
+        </div>
+
+        <div>
+          <div class="achievements">
+            <h3 style="color:var(--brand);font-weight:700;">Achievements</h3>
+            <div style="margin-top:10px;font-size:24px">🏅 🏵️ 🎖️</div>
+          </div>
+
+          <div class="reputation">
+            <h3 style="color:var(--brand);font-weight:700;">Reputation</h3>
+            <div style="font-size:20px;margin-top:6px;color:var(--brand);font-weight:800;">4.8 / 5</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px;">Based on user feedback</div>
           </div>
         </div>
 
       </div>
-    </div>
 
-  </article>
+    </div>
+  </div>
+
 </div>
 
 <script>
-  // animate hero progress on load
-  document.addEventListener("DOMContentLoaded", function(){
-    const bar = document.getElementById('heroProgress');
-    // target percentage (150 / 300 = 50%)
-    const target = 50;
-    // animate smoothly
-    let cur = 0;
-    const step = Math.max(1, Math.round(target / 30));
-    const t = setInterval(()=>{
-      cur += step;
-      if(cur >= target){ cur = target; clearInterval(t); }
-      bar.style.width = cur + '%';
-    }, 25);
-  });
+document.addEventListener("DOMContentLoaded",()=>{
+  const bar=document.getElementById("heroProgress");
+  setTimeout(()=>{ bar.style.width="50%"; },300);
+});
 </script>
+
 </body>
 </html>
