@@ -1,239 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrackBack - ID Cards</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrackBack — Category: Documents</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+    /* RESET & GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
     body {
-       
-        background-image: url('BackgroundTB.jpg'); 
-            
-          
-        background-repeat: no-repeat;
-        background-size: cover; 
-        opacity: 0.8;
-        background-attachment: fixed;
         margin: 0;
-        font-family: Arial, sans-serif;
-    
+        font-family: "Poppins", sans-serif;
+        background: #f5f7ff;
     }
 
-    /* Header */
-    .header {
-        background: #ffffff;
-        padding: 15px ;
-        display: flex;
-        align-items: center;
-        font-size: 26px;
-        font-weight: bold;
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    height: 100vh;
+    border-right: 1px solid #ddd;
+    padding: 25px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.sidebar .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.sidebar .logo-section img {
+    width: 42px;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.menu {
+    margin-top: 10px;
+}
+
+.menu-item {
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #05005C;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background: #05005C;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    background: #05005C;
+    color: white;
+}
+
+/* TOP BAR WITH PROFILE BUTTON */
+.top-bar {
+    font-size: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile-btn img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #05005C;
+}
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.nav-item {
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  background: #ececff;
+  color: #05005C;
+}
+
+.active {
+  background: #05005C;
+  color: white !important;
+}
+
+
+    /* ---------- MAIN WRAPPER (FIXED) ---------- */
+    .main {
+        margin-left: 260px; /* FIXED TO MATCH SIDEBAR WIDTH */
+        padding: 40px 60px;
     }
 
-    .header img {
-        width: 42px;
-        margin-right: 10px;
-    }
-
-    .back-btn {
-        font-size: 28px;
-        color: white;
-        display: flex;
-        align-items: center;
-        margin-bottom: 20px;
-        cursor: pointer;
-        padding-left: 30px;
-        padding-top: 20px;
-    }
-
-    /* Main content box */
-    .container {
-        margin: auto;
-        width: 90%;
-        background-color: #0e1b66;
-        padding: 30px;
-        border-radius: 20px;
-        margin-top: 15px;
-        border: 5px solid white;
-    }
-
-    /* Category title */
-    .category-title {
-        color: white;
-        font-size: 28px;
-        margin-bottom: 20px;
-        font-weight: bold;
-    }
-
-    /* Search bar */
-    .search-bar {
-        background: white;
-        width: 95%;
-        padding: 12px 20px;
-        border-radius: 30px;
-        display: flex;
-        align-items: center;
-        font-size: 16px;
+    /* Page title */
+    .page-title {
+        font-size: 42px;
+        font-weight: 700;
         margin-bottom: 30px;
+        color: #111;
     }
 
-    .search-bar input {
+    /* Filters + search row */
+    .filters-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .search-box {
+        flex: 1;
+        background: white;
+        border-radius: 14px;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+
+    .search-box input {
         border: none;
         outline: none;
-        flex: 1;
-        font-size: 17px;
+        font-size: 16px;
+        width: 100%;
     }
 
-    .search-icon {
-        font-size: 22px;
-        color: gray;
-        margin-left: 10px;
+    select {
+        background: white;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid #ddd;
+        font-size: 15px;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.07);
     }
 
-    /* Card */
-    
-
-    .status {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        background: #19c55d;
-        color: white;
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: bold;
+    /* Cards grid */
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
     }
 
-    .cards {
-        display: flex;
-        gap: 25px;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    }
-
-    .card {
-        width: 30%;
+    /* Card design */
+    .item-card {
         background: white;
         border-radius: 20px;
-        padding: 10px;
-         border: 3px solid black;
-        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+        padding-bottom: 18px;
+        border: 1px solid #eee;
         position: relative;
-       
-        text-align: center; 
+        transition: 0.2s;
     }
 
-   
-    .card img {
-        width: 75%;
-        border-radius: 10px;
-        margin-bottom: 15px;
-       
-        display: block; 
-        margin-top: 10px;
-        margin-left: auto;
-        margin-right: auto;
+    .item-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 5px 18px rgba(0,0,0,0.15);
+    }
+
+    .item-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .status-badge {
+    background: #ddffe4;
+    color: #1d8a3b;
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 12px;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-weight: 700;
+    border: 1px solid #32c957;
+    }
+
+    .item-info {
+        padding: 18px;
     }
 
     .item-title {
-        font-weight: bold;
         font-size: 18px;
-        margin-bottom: 5px;
+        font-weight: 600;
+        color: #111;
     }
 
     .item-desc {
         font-size: 14px;
-        color: gray;
-        margin-bottom: 8px;
+        color: #777;
+        margin-bottom: 12px;
     }
 
-    .info {
+    .meta {
         font-size: 13px;
-        color: #444;
+        color: #555;
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin-bottom: 4px;
     }
 
     .claim-btn {
-        width: 95%;
+        margin-top: 10px;
+        background: #eef0f7;
+        border-radius: 12px;
         padding: 10px;
-        background: #eee;
         text-align: center;
-        border-radius: 10px;
-        font-size: 16px;
-        margin-top: 15px;
+        font-size: 15px;
         cursor: pointer;
-        border: 1px solid #ccc;
+        font-weight: 600;
+        border: 1px solid #dcdde6;
+        transition: 0.2s;
+    }
+
+    .claim-btn:hover {
+        background: #dfe2ee;
     }
 </style>
-
 </head>
+
 <body>
 
-<!-- Top Brand Header -->
-<div class="header">
-    <img src="LOGOT.png" alt="Logo" style="width:20px !important;">
+<script>
+function goTo(page) {
+    window.location.href = page;
+}
+</script>
 
-    TrackBack
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+    <div class="logo-section">
+        <img src="logo_TB.png" />
+        <h2>TrackBack</h2>
+    </div>
+  
+    <div class="menu">
+      <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
+      <div class="menu-item" onclick="goTo('MyLostItem.html')">📦 My Lost Items</div>
+      <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
+      <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+      <div class="menu-item" onclick="goTo('Notifications.html')">🔔 Notifications</div>
+      <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
+      <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
+    </div>
 </div>
 
-<!-- Back Button -->
-<div class="back-btn">← Personal</div>
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main">
 
-<!-- Main container -->
-<div class="container">
-
-    <div class="category-title">Category: Personal</div>
-
-    <!-- Search bar -->
-    <div class="search-bar">
-        <input type="text" placeholder="Search Item Lost (eg., Iphone, wallet, keys)">
-        <div class="search-icon">🔍</div>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <h2>Personal</h2> <!-- FIXED TITLE -->
+        <div class="profile-btn">
+            <img src="profilePic.jpg">
+        </div>
     </div>
 
-    <!-- Cards container -->
-    <div class="cards">
 
-        <!-- Card 1 -->
-        <div class="card">
-            <div class="status">Available</div>
+    <!-- Filters -->
+    <div class="filters-row">
+        <div class="search-box">
+            <input type="text" placeholder="Search items...">
+            🔍
+        </div>
+
+        <select>
+            <option>All Status</option>
+            <option>Available</option>
+            <option>Claimed</option>
+        </select>
+
+        <select>
+            <option>Sort by</option>
+            <option>Recent</option>
+            <option>Most Viewed</option>
+        </select>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="cards-grid">
+
+        <!-- Example card -->
+        <div class="item-card">
+            <span class="status-badge">Available</span>
             <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
-            <div class="item-title">Hand Fan</div>
-            <div class="item-desc">iPhone 12 with red case </div>
+            <div class="item-info">
+                <div class="item-title">Journal</div>
+                <div class="item-desc">Red booklet</div>
 
-            <div class="info">⏱ 4 hrs ago</div>
-            <div class="info">📍 Canteen</div>
-            <div class="info">👁 12 views</div>
+                <div class="meta">⏱ 4 hrs ago</div>
+                <div class="meta">📍 Canteen</div>
+                <div class="meta">👁 12 views</div>
 
-            <div class="claim-btn">Claim Request</div>
+                <div class="claim-btn">Claim Request</div>
+            </div>
         </div>
 
         <!-- Card 2 -->
-        <div class="card">
-            <div class="status">Available</div>
+        <div class="item-card">
+            <span class="status-badge">Available</span>
             <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
-            <div class="item-title">Water Bottle</div>
-            <div class="item-desc">color gold</div>
+            <div class="item-info">
+                <div class="item-title">Portfolio</div>
+                <div class="item-desc">Blue Envelope</div>
 
-            <div class="info">⏱ 5 hrs ago</div>
-            <div class="info">📍 Gym</div>
-            <div class="info">👁 15 views</div>
+                <div class="meta">⏱ 5 hrs ago</div>
+                <div class="meta">📍 Gym</div>
+                <div class="meta">👁 15 views</div>
 
-            <div class="claim-btn">Claim Request</div>
+                <div class="claim-btn">Claim Request</div>
+            </div>
         </div>
 
         <!-- Card 3 -->
-        <div class="card">
-            <div class="status">Available</div>
+        <div class="item-card">
+            <span class="status-badge">Available</span>
             <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
-            <div class="item-title">Hair Clip</div>
-            <div class="item-desc">ipad with stylus pen</div>
+            <div class="item-info">
+                <div class="item-title">Notes</div>
+                <div class="item-desc">Green plastic</div>
 
-            <div class="info">⏱ 9 hrs ago</div>
-            <div class="info">📍 Library</div>
-            <div class="info">👁 28 views</div>
+                <div class="meta">⏱ 9 hrs ago</div>
+                <div class="meta">📍 Library</div>
+                <div class="meta">👁 28 views</div>
 
-            <div class="claim-btn">Claim Request</div>
+                <div class="claim-btn">Claim Request</div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-info">
+                <div class="item-title">Notes</div>
+                <div class="item-desc">Green plastic</div>
+
+                <div class="meta">⏱ 9 hrs ago</div>
+                <div class="meta">📍 Library</div>
+                <div class="meta">👁 28 views</div>
+
+                <div class="claim-btn">Claim Request</div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-info">
+                <div class="item-title">Notes</div>
+                <div class="item-desc">Green plastic</div>
+
+                <div class="meta">⏱ 9 hrs ago</div>
+                <div class="meta">📍 Library</div>
+                <div class="meta">👁 28 views</div>
+
+                <div class="claim-btn">Claim Request</div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-info">
+                <div class="item-title">Notes</div>
+                <div class="item-desc">Green plastic</div>
+
+                <div class="meta">⏱ 9 hrs ago</div>
+                <div class="meta">📍 Library</div>
+                <div class="meta">👁 28 views</div>
+
+                <div class="claim-btn">Claim Request</div>
+            </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-info">
+                <div class="item-title">Notes</div>
+                <div class="item-desc">Green plastic</div>
+
+                <div class="meta">⏱ 9 hrs ago</div>
+                <div class="meta">📍 Library</div>
+                <div class="meta">👁 28 views</div>
+
+                <div class="claim-btn">Claim Request</div>
+            </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-info">
+                <div class="item-title">Notes</div>
+                <div class="item-desc">Green plastic</div>
+
+                <div class="meta">⏱ 9 hrs ago</div>
+                <div class="meta">📍 Library</div>
+                <div class="meta">👁 28 views</div>
+
+                <div class="claim-btn">Claim Request</div>
+            </div>
         </div>
 
     </div>
