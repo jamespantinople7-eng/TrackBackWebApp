@@ -1,246 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TrackBack - Report Found Item</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrackBack — Report Found Item</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* GLOBAL STYLES */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+
+/* ========================================================= */
+/* ======================= GLOBAL ========================== */
+/* ========================================================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", sans-serif;
 }
 
-/* === PAGE BACKGROUND (MATCHES HOME PAGE) === */
-body {
-    background:
-    linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),
-    url("BackgroundTB.jpg") center/cover no-repeat;
+body{
+    background:#f5f7ff;
+    display:flex;
 }
 
-/* ---------- HEADER (Same as your original site) ---------- */
-header {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: white;
-    border-bottom: 1px solid #ddd;
-    flex-wrap: wrap;
-    gap: 10px;
+/* ========================================================= */
+/* ======================= SIDEBAR ========================= */
+/* ========================================================= */
+.sidebar{
+    width:270px;
+    background:white;
+    height:100vh;
+    padding:30px 20px;
+    border-right:1px solid #e4e7f0;
+    position:fixed;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.logo-section{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding-left:10px;
 }
 
-.logo img {
-    width: 50px;
+.logo-section img{
+    width:45px;
 }
 
-.logo h2 {
-    font-size: 22px;
-    font-weight: 700;
-    color: #05005C;
+.logo-section h2{
+    font-size:22px;
+    color:#05005C;
+    font-weight:700;
 }
 
-.nav {
-    display: flex;
-    gap: 40px;
-    font-weight: 600;
+.menu{
+    margin-top:40px;
 }
 
-.nav a {
-    text-decoration: none;
-    color: black;
-    position: relative;
-    padding-bottom: 5px;
+.menu-item{
+    padding:14px 18px;
+    font-size:15px;
+    border-radius:12px;
+    margin-bottom:8px;
+    cursor:pointer;
+    font-weight:500;
+    color:#333;
 }
 
-.nav a.active::after,
-.nav a:hover::after {
-    content: "";
-    width: 100%;
-    height: 4px;
-    background: #05005C;
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    border-radius: 2px;
+.menu-item.active,
+.menu-item:hover{
+    background:#05005C;
+    color:white;
 }
 
-/* ======= FOUND ITEM PAGE CONTAINER ======= */
-.report-container {
-    width: 900px;
-    margin: 60px auto;
-    background: rgba(5, 0, 92, 0.85);
-    padding: 40px;
-    border-radius: 25px;
-    color: white;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+/* ========================================================= */
+/* ==================== MAIN CONTENT ======================= */
+/* ========================================================= */
+.main-content{
+    margin-left:270px;
+    padding:40px 60px;
+    width:calc(100% - 270px);
 }
 
-.report-title {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 25px;
-    color: white;
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
 }
 
-/* GRID LAYOUT */
-.report-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
+.top-bar h1{
+    font-size:32px;
+    font-weight:700;
+    color:#05005C;
 }
 
-/* Upload Box */
-.upload-box {
-    width: 100%;
-    height: 250px;
-    border: 3px dashed white;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    cursor: pointer;
-    text-align: center;
-    background: rgba(255,255,255,0.1);
+.top-bar img{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    border:3px solid #05005C;
 }
 
-.upload-box:hover {
-    background: rgba(255,255,255,0.2);
+/* CENTER ONLY THE FORM CARD */
+.report-wrapper{
+    width:100%;
+    max-width:850px;
+    margin:0 auto;
+    margin-top:20px;
 }
 
-.upload-box img {
-    width: 70px;
-    opacity: 0.9;
+.report-card{
+    background:white;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 6px 16px rgba(0,0,0,0.08);
 }
 
-.upload-box p {
-    margin-top: 10px;
-    font-size: 14px;
+/* STEP INDICATOR */
+.step-indicator{
+    display:flex;
+    gap:18px;
+    margin-bottom:30px;
 }
 
-/* Input Fields */
-label {
-    font-size: 14px;
-    margin-bottom: 5px;
-    display: block;
+.step-circle{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#E6E9FF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    color:#05005C;
+    transition:0.3s;
 }
 
-input, select {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    font-size: 15px;
+.step-circle.active{
+    background:#05005C;
+    color:white;
 }
 
-input:focus, select:focus {
-    outline: 3px solid #7ea5ff;
+/* UPLOAD */
+.upload-area{
+    border:3px dashed #c5c8ff;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    background:#F9FAFF;
+    cursor:pointer;
+    transition:0.3s;
 }
 
-/* Report Button */
-.report-btn {
-    width: 100%;
-    padding: 15px;
-    background: white;
-    color: #05005C;
-    border: none;
-    border-radius: 10px;
-    font-size: 18px;
-    margin-top: 20px;
-    font-weight: 700;
-    cursor: pointer;
+.upload-area:hover{
+    background:#f0f2ff;
 }
 
-.report-btn:hover {
-    background: #dfe3ff;
+.upload-area img{
+    width:80px;
+    opacity:0.8;
 }
 
-/* Responsive */
-@media (max-width: 800px) {
-    .report-grid {
-        grid-template-columns: 1fr;
-    }
+.preview-box{
+    display:none;
+    text-align:center;
 }
+
+.preview-box img{
+    width:60%;
+    border-radius:15px;
+    margin-top:20px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.15);
+}
+
+/* INPUTS */
+input, select{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1.5px solid #cfd3ff;
+    margin-bottom:18px;
+    font-size:15px;
+}
+
+/* BUTTONS */
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:25px;
+}
+
+.buttons button{
+    flex:1;
+    margin:0 5px;
+}
+
+.next-btn, .back-btn, .submit-btn{
+    padding:14px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.next-btn{
+    background:#05005C;
+    color:white;
+}
+
+.back-btn{
+    background:#D8DBF8;
+    color:#05005C;
+}
+
+.submit-btn{
+    background:#00B562;
+    color:white;
+}
+
+.hidden{
+    display:none;
+}
+
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header>
-    <div class="logo">
-        <img src="LOGOT.png" alt="TrackBack Logo">
-        <h2>TrackBack</h2>
-    </div>
-
-    <div class="nav">
-        <a href="index.html">HOME</a>
-        <a href="#">ABOUT US</a>
-        <a href="#">CONTACT US</a>
-    </div>
-</header>
-
-<!-- REPORT FOUND ITEM -->
-<div class="report-container">
-    <div class="report-title">← Report Found Item</div>
-
-    <div class="report-grid">
-
-        <!-- Upload Box -->
-        <div>
-            <label>Upload Item Photo</label>
-            <div class="upload-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png" alt = "icon">
-                <p>Tap to add photo<br><small>Clear photo helps identification</small></p>
-            </div>
+<!-- ========================================================= -->
+<!-- ========================= SIDEBAR ======================== -->
+<!-- ========================================================= -->
+<div class="sidebar">
+    <div>
+        <div class="logo-section">
+            <img src="logo_TB.png">
+            <h2>TrackBack</h2>
         </div>
 
-        <!-- Right Side Inputs -->
-        <div>
-            <label>Category *</label>
-            <label for="category">Category *</label>
-<select id="category" name="category" required>
-    <option value="" disabled selected>Select Category</option>
-    <option value="id_cards">ID / Cards</option>
-    <option value="electronics">Electronics</option>
-    <option value="clothing">Clothing</option>
-    <option value="bags">Bags</option>
-    <option value="accessories">Accessories</option>
-    <option value="others">Others</option>
-</select>
-
-            <label>Enter Item Description *</label>
-            <input type="text" placeholder="Describe the item you found">
-
-            <label>Where did you find it? *</label>
-            <input type="text" placeholder="Enter location">
-
- <label for="dateLost">Date Lost *</label>
-<input type="date" id="dateLost" name="date_lost" required>
-
-            <label>Your Contacts (optional)</label>
-            <input type="text" placeholder="Phone, email, etc.">
+        <div class="menu">
+            <div class="menu-item">🏠 Dashboard</div>
+            <div class="menu-item">📦 My Lost Items</div>
+            <div class="menu-item">📤 Report Lost Item</div>
+            <div class="menu-item active">📥 Report Found Item</div>
+            <div class="menu-item">🔔 Notifications</div>
+            <div class="menu-item">⚙️ Settings</div>
+            <div class="menu-item">🚪 Logout</div>
         </div>
     </div>
-
-    <button class="report-btn">REPORT</button>
 </div>
+
+<!-- ========================================================= -->
+<!-- ====================== MAIN CONTENT ===================== -->
+<!-- ========================================================= -->
+<div class="main-content">
+
+    <div class="top-bar">
+        <h1>Report Found Item</h1>
+        <img src="profilePic.jpg">
+    </div>
+
+    <div class="report-wrapper">
+        <div class="report-card">
+
+            <!-- STEP INDICATOR -->
+            <div class="step-indicator">
+                <div class="step-circle active" id="step1Circle">1</div>
+                <div class="step-circle" id="step2Circle">2</div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div id="step1">
+
+                <label class="step-label">Upload Photo of the Found Item</label>
+
+                <div class="upload-area" id="uploadArea">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png">
+                    <p>Click or drag image here<br><small>(Clear photo helps confirm ownership)</small></p>
+                </div>
+
+                <input type="file" id="uploadInput" accept="image/*" style="display:none;">
+
+                <div class="preview-box" id="previewBox">
+                    <img id="previewImg">
+                    <button class="remove-btn" id="removeImg">Remove</button>
+                </div>
+
+                <div class="buttons" style="justify-content:flex-end;">
+                    <button class="next-btn" id="toStep2">Next</button>
+                </div>
+
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="step2" class="hidden">
+
+                <label>Category *</label>
+                <select required>
+                    <option disabled selected>Select Category</option>
+                    <option>ID / Cards</option>
+                    <option>Electronics</option>
+                    <option>Clothing</option>
+                    <option>Bags</option>
+                    <option>Accessories</option>
+                    <option>Others</option>
+                </select>
+
+                <label>Description of Found Item *</label>
+                <input type="text" placeholder="Describe the item you found" required>
+
+                <label>Where did you find it? *</label>
+                <input type="text" placeholder="Enter exact location" required>
+
+                <label>Date Found *</label>
+                <input type="date" required>
+
+                <label>Where can the owner claim it? *</label>
+                <input type="text" placeholder="Example: CTU Argao Campus Guard House" required>
+
+                <label>Your Contact (optional)</label>
+                <input type="text" placeholder="Phone, email, etc.">
+
+                <div class="buttons">
+                    <button class="back-btn" id="backToStep1">Back</button>
+                    <button class="submit-btn">Submit Report</button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- ======================= SCRIPT ========================== -->
+<!-- ========================================================= -->
+<script>
+
+// STEP SWITCHING
+const step1 = document.getElementById("step1");
+const step2 = document.getElementById("step2");
+const step1Circle = document.getElementById("step1Circle");
+const step2Circle = document.getElementById("step2Circle");
+
+document.getElementById("toStep2").onclick = () => {
+    step1.classList.add("hidden");
+    step2.classList.remove("hidden");
+    step1Circle.classList.remove("active");
+    step2Circle.classList.add("active");
+};
+
+document.getElementById("backToStep1").onclick = () => {
+    step2.classList.add("hidden");
+    step1.classList.remove("hidden");
+    step2Circle.classList.remove("active");
+    step1Circle.classList.add("active");
+};
+
+// IMAGE UPLOAD FUNCTIONALITY
+const uploadArea = document.getElementById("uploadArea");
+const uploadInput = document.getElementById("uploadInput");
+const previewBox = document.getElementById("previewBox");
+const previewImg = document.getElementById("previewImg");
+const removeImg = document.getElementById("removeImg");
+
+uploadArea.onclick = () => uploadInput.click();
+
+uploadInput.addEventListener("change", () => {
+    const file = uploadInput.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = () => {
+            previewImg.src = reader.result;
+            previewBox.style.display = "block";
+            uploadArea.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+removeImg.onclick = () => {
+    uploadInput.value = "";
+    previewBox.style.display = "none";
+    uploadArea.style.display = "block";
+};
+
+</script>
 
 </body>
 </html>
