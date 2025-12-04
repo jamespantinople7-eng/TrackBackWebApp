@@ -6,6 +6,7 @@
 <title>TrackBack – Login</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
 *{
@@ -352,17 +353,6 @@ nav a.active{
 
 </div>
 
-<script>
-function toggleMenu(){
-  document.getElementById("navMenu").classList.toggle("open");
-}
-
-function togglePass(){
-  const pass = document.getElementById("password");
-  pass.type = pass.type === "password" ? "text" : "password";
-}
-</script>
-
 <script type="module">
 import { loginUser } from "../Controllers/Auth/login.js";
 
@@ -373,28 +363,41 @@ document.querySelector("form").addEventListener("submit", async function (e) {
   const password = document.getElementById("password").value;
 
   if (!emailOrUsername || !password) {
-    alert("Please fill all fields.");
+    Swal.fire({
+      title: "Incomplete Fields",
+      text: "Please fill all fields before logging in.",
+      icon: "warning"
+    });
     return;
   }
 
   const credentials = {
-    Email: emailOrUsername, // backend uses Email field
+    Email: emailOrUsername,
     Password: password
   };
 
   const result = await loginUser(credentials);
 
   if (!result.success) {
-    alert(result.message);
+    Swal.fire({
+      title: "Login Failed",
+      text: result.message,
+      icon: "error"
+    });
     return;
   }
 
-  alert("Login successful!");
+  Swal.fire({
+    title: "Login Successful!",
+    text: "Redirecting to your dashboard...",
+    icon: "success"
+  }).then(() => {
+    window.location.href = "dashboard.html";
+  });
 
-  // redirect to dashboard or home page
-  window.location.href = "dashboard.html"; 
 });
 </script>
+
 
 
 </body>

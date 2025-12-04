@@ -6,6 +6,7 @@
 <title>TrackBack — Report Found Item</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
 
@@ -337,7 +338,8 @@ function goTo(page) {
 
                 <div class="buttons">
                     <button class="back-btn" id="backToStep1">Back</button>
-                    <button class="submit-btn">Submit Report</button>
+                    <button class="submit-btn" id="submitReport">Submit Report</button>
+
                 </div>
 
             </div>
@@ -432,6 +434,16 @@ removeImg.onclick = () => {
     previewBox.style.display = "none";
     uploadArea.style.display = "block";
 };
+document.getElementById("submitReport").onclick = (e) => {
+    e.preventDefault(); 
+
+    Swal.fire({
+        title: "Good job!",
+        text: "You clicked the button!",
+        icon: "success"
+    });
+};
+
 </script>
 </body>
 </html>
