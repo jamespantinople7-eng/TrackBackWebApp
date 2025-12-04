@@ -24,7 +24,7 @@
 body{
   background:var(--gray-bg);
   min-height:100vh;
-  padding-top:90px;
+  padding-top:120px;
 }
 
 /* ───────────────────────────────────────────────
@@ -90,7 +90,7 @@ nav a.active{
 }
 
 /* ───────────────────────────────────────────────
-   PROFILE LAYOUT (Modern Dashboard Style)
+   PROFILE LAYOUT
 ─────────────────────────────────────────────── */
 .profile-wrapper{
   display:grid;
@@ -98,13 +98,14 @@ nav a.active{
   gap:24px;
 }
 
-/* ───────────────────── LEFT CARD ───────────────────── */
+/* ─────────── LEFT CARD ─────────── */
 .profile-card{
   background:white;
   border-radius:var(--radius);
   padding:24px;
   box-shadow:0 4px 12px rgba(0,0,0,0.08);
   text-align:center;
+  height: 650px;
 }
 
 .profile-card .avatar{
@@ -150,6 +151,7 @@ nav a.active{
   margin-top:14px;
   color:var(--muted);
   font-size:14px;
+  text-align: left;
 }
 
 .contact-list a{
@@ -158,25 +160,29 @@ nav a.active{
   text-decoration:none;
 }
 
-/* Edit button */
-.edit-profile{
-  margin-top:18px;
-  background:white;
-  border:2px solid var(--brand);
-  padding:10px 20px;
-  color:var(--brand);
-  border-radius:10px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
+.edit-profile {
+  margin-top: 18px;
+  background: white;
+  border: 2px solid var(--brand);
+  padding: 10px 20px;
+  color: var(--brand);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+
+  /* LEFT ALIGN */
+  display: block;
+  margin-left: 0;
 }
+
 
 .edit-profile:hover{
   background:var(--brand);
   color:white;
 }
 
-/* ───────────────────── RIGHT SIDE CONTENT ───────────────────── */
+/* ─────────── RIGHT SIDE ─────────── */
 .right-side .card{
   background:white;
   border-radius:var(--radius);
@@ -185,7 +191,6 @@ nav a.active{
   margin-bottom:20px;
 }
 
-/* Stats */
 .stats-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -219,81 +224,212 @@ nav a.active{
   margin-top:4px;
 }
 
-/* Hero Points */
-.hero{
-  margin-top:18px;
-  background:#f7f8ff;
-  border-radius:14px;
-  padding:18px;
-  border:1px solid #e3e4f3;
+/* HERO POINTS */
+.hero-points-container{
+  background:#ffffff;
+  padding:25px;
+  border-radius:20px;
+  width:100%;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  margin-top:20px;
 }
 
-.hero-title{
-  font-weight:800;
-  font-size:18px;
+.badge-level-info{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.badge-icon img{
+  width:110px;
+}
+
+.level-details h3{
+  font-size:20px;
+  font-weight:600;
   color:var(--brand);
 }
 
-.hero-sub{
-  font-size:13px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.progress-wrap{
-  background:#eaefff;
-  height:14px;
-  border-radius:999px;
-  margin-top:12px;
-}
-
-.progress-bar{
-  background:var(--accent);
-  height:100%;
-  width:0%;
-  border-radius:999px;
-  transition:width 0.6s;
-}
-
-.btn-primary{
-  margin-top:14px;
-  background:var(--brand);
-  color:white;
-  border:none;
-  padding:10px 18px;
-  border-radius:10px;
-  cursor:pointer;
+.level-details h2{
+  font-size:24px;
   font-weight:700;
+  margin:8px 0;
+  color:var(--brand);
 }
 
-.badges{
-  margin-top:14px;
-  display:flex;
-  gap:10px;
+.progress-bar-new{
+  width:260px;
+  height:12px;
+  background:#e5e5e5;
+  border-radius:10px;
+  overflow:hidden;
 }
 
-/* Recent Activity / Achievements Row */
+.progress-fill-new{
+  height:100%;
+  background:#05005C;
+}
+
+.progress-text-new{
+  font-size:14px;
+  color:#555;
+  margin-top:6px;
+}
+
 .two-grid{
   display:grid;
-  grid-template-columns:1fr 260px;
-  gap:20px;
+  grid-template-columns:1fr 300px;
+  gap:24px;
 }
 
-.achievements, .reputation{
+/* ACHIEVEMENTS */
+.achievements{
   background:white;
   border-radius:var(--radius);
-  padding:18px;
+  padding:20px;
   box-shadow:0 4px 12px rgba(0,0,0,0.1);
-  margin-top:20px;
   text-align:center;
+  height: 310px;
+
 }
 
-.medal{
-  font-size:24px;
+.ach-title{
+  color:var(--brand);
+  font-weight:700;
+  margin-bottom:14px;
 }
+
+.badge-list{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.badge-item{
+  width:70px;
+  height:70px;
+  background:#f3f4ff;
+  border:1px solid #d9dcf8;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.badge-item img{
+  width:55px;
+  object-fit:contain;
+}
+
+/* ACTIVITY FEED */
+.activity-card h3{
+  color:var(--brand);
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.activity-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.activity-item{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:#f7f8ff;
+  border-radius:12px;
+  padding:12px;
+  border:1px solid #ececff;
+  transition:.2s;
+}
+
+.activity-item:hover{
+  transform:translateX(4px);
+}
+
+.activity-text{
+  font-size:14px;
+  color:var(--brand);
+  font-weight:600;
+}
+
+.activity-time{
+  font-size:12px;
+  color:var(--muted);
+}
+    
+/* MODAL 
+#editModal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+#editModal .modal-box{
+  background:white;
+  padding:24px;
+  width:420px;
+  border-radius:16px;
+} */
+
+
+/* MODAL FIXES */
+#editModal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:2000;
+}
+
+#editModal .modal-box{
+  background:white;
+  padding:24px;
+  width:420px;
+  border-radius:16px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+#editModal label{
+  font-weight:600;
+  color:#05005C;
+  font-size:14px;
+  margin-top:10px;
+  display:block;
+}
+
+#editModal input, 
+#editModal textarea{
+  width:100%;
+  padding:10px;
+  margin-top:4px;
+  border:1px solid #c7c9dd;
+  border-radius:10px;
+  font-size:14px;
+  outline:none;
+}
+
+#editModal textarea{
+  resize:none;
+  height:80px;
+}
+
+
 
 </style>
 </head>
+
 <body>
 
 <header>
@@ -303,9 +439,7 @@ nav a.active{
   </div>
 
   <nav>
-    <a href="LandingPage.html">Home</a>
-    <a href="UserDashboard.html">Dashboard</a>
-    <a href="#" class="active">Profile</a>
+    <a href="Dashboard.html" class="active">Home</a>
   </nav>
 </header>
 
@@ -321,108 +455,244 @@ nav a.active{
       </div>
 
       <div class="name" id="name">John Doe</div>
-      <div class="role">💠 Helper</div>
+      <div class="role">💠Top Rescuer</div>
       <div class="quote">“Honesty is the best policy”</div>
 
       <div class="contact-list">
-        📧 <a href="mailto:mamitestnickol@gmail.com" id="email">mamitestnickol@gmail.com</a><br>
+        📧 <a href="#" id="email">mamitestnickol@gmail.com</a><br>
         📅 <span id="bday">January 11, 2005</span>
       </div>
 
-      <button class="edit-profile">✏ Edit Profile</button>
+      <button class="edit-profile">✏️ Edit Profile</button>
     </div>
 
     <!-- RIGHT SIDE -->
     <div class="right-side">
 
-      <!-- Stats Card -->
       <div class="card">
         <div class="stats-grid">
-          <div class="stat">
-            <div class="label">Items Found</div>
-            <div class="value">5</div>
-          </div>
+          <div class="stat"><div class="label">Items Found</div><div class="value">5</div></div>
+          <div class="stat"><div class="label">Items Returned</div><div class="value">3</div></div>
+          <div class="stat"><div class="label">Reports Submitted</div><div class="value">8</div></div>
+        </div>
 
-          <div class="stat">
-            <div class="label">Items Returned</div>
-            <div class="value">3</div>
-          </div>
+        <!-- HERO POINTS -->
+        <div class="hero-points-container">
+          <div class="badge-level-info">
 
-          <div class="stat">
-            <div class="label">Reports Submitted</div>
-            <div class="value">8</div>
+            <div class="badge-icon">
+              <img src="L3_TopRescuerer_badge.jpg" alt="Badge">
+            </div>
+
+            <div class="level-details">
+              <h3>Your Badge & Level</h3>
+              <h2>Level 3 — Top Rescuer</h2>
+
+              <div class="progress-bar-new">
+                <div class="progress-fill-new" style="width:45%"></div>
+              </div>
+
+              <p class="progress-text-new">45% to Level 4</p>
+            </div>
+
           </div>
         </div>
 
-        <!-- Hero Points -->
-        <div class="hero">
-          <div class="hero-title">Hero Points</div>
-          <div class="hero-sub">Keep helping others to gain points</div>
-
-          <div class="progress-wrap">
-            <div class="progress-bar" id="heroProgress"></div>
-          </div>
-
-          <button class="btn-primary">View Tasks to Earn Points</button>
-
-          <div class="badges">
-            <div class="medal">🥇</div>
-            <div class="medal">🥈</div>
-            <div class="medal">🥉</div>
-          </div>
-        </div>
       </div>
 
-      <!-- Activity + Achievements -->
       <div class="two-grid">
 
-        <div class="card">
-          <h3 style="color:var(--brand);font-weight:800;">Recent Activity</h3>
-          <p style="margin-top:10px;color:var(--muted);line-height:1.6;">
-            • Returned a wallet • 2 days ago<br>
-            • Reported iPad Air lost • 4 days ago<br>
-            • Found School ID at Canteen • 6 days ago
-          </p>
+        <div class="card activity-card">
+          <h3>Recent Activity</h3>
+
+          <div class="activity-list">
+
+            <div class="activity-item">
+              <div class="activity-icon">💼</div>
+              <div>
+                <div class="activity-text">Returned a wallet</div>
+                <div class="activity-time">2 days ago</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">📱</div>
+              <div>
+                <div class="activity-text">Reported iPad Air lost</div>
+                <div class="activity-time">4 days ago</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">🆔</div>
+              <div>
+                <div class="activity-text">Found School ID at Canteen</div>
+                <div class="activity-time">6 days ago</div>
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <div>
-          <div class="achievements">
-            <h3 style="color:var(--brand);font-weight:700;">Achievements</h3>
-            <div style="margin-top:10px;font-size:24px">🏅 🏵️ 🎖️</div>
-          </div>
-
-          <div class="reputation">
-            <h3 style="color:var(--brand);font-weight:700;">Reputation</h3>
-            <div style="font-size:20px;margin-top:6px;color:var(--brand);font-weight:800;">4.8 / 5</div>
-            <div style="color:var(--muted);font-size:13px;margin-top:4px;">Based on user feedback</div>
-          </div>
+        <div class="achievements">
+          <h3 class="ach-title">Achievements</h3>
+          <div class="badge-list" id="badgeList"></div>
         </div>
 
       </div>
 
     </div>
+
   </div>
 
 </div>
 
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
-  const bar=document.getElementById("heroProgress");
-  setTimeout(()=>{ bar.style.width="50%"; },300);
-});
-</script>
-<script type="module">
-    import { profilePath, name, email, bday, formatBday } from "../utils/user.js";
-    const profilePathDisplay = document.querySelector("#profilePath")
-    const nameDisplay = document.querySelector("#name")
-    const emailDisplay = document.querySelector("#email")
-    const bdayDisplay = document.querySelector("#bday")
+<!-- MODAL -->
+<div id="editModal">
+  <div class="modal-box">
 
-    profilePath != null ? profilePathDisplay.src = profilePath : profilePathDisplay.src = "../../uploads/default.png"
-    name != null ? nameDisplay.innerHTML = name : nameDisplay.innerHTML = "John Doe"
-    email != null ? emailDisplay.innerText = email : emailDisplay.innerText = "johndoe@gmail.com"
-    email != null ? emailDisplay.href = email : emailDisplay.href = "johndoe@gmail.com"
-    bday != null ? bdayDisplay.innerText = formatBday(bday) : bdayDisplay.innerText = "January 11, 2005"
+    <h2 style="color:#05005C; margin-bottom:12px;">Edit Profile</h2>
+
+    <div style="text-align:center; margin-bottom:14px;">
+      <img id="editPreview" src="../../uploads/default.png" 
+           style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #05005C;">
+      <br>
+      <input type="file" id="editPic" accept="image/*" style="margin-top:10px;">
+    </div>
+
+    <label>Name</label>
+    <input type="text" id="editName">
+
+    <label>Email</label>
+    <input type="email" id="editEmail">
+
+    <label>Birthday</label>
+    <input type="date" id="editBday">
+
+    <label>Bio</label>
+    <textarea id="editBio"></textarea>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+      <button id="closeModal" style="padding:10px 16px; border:none; background:#ccc; border-radius:8px; cursor:pointer;">Cancel</button>
+
+      <button id="saveProfile" style="padding:10px 16px; border:none; background:#05005C; color:white; border-radius:8px; font-weight:700; cursor:pointer;">Save</button>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+/* LOAD SAVED DATA */
+let savedPic = localStorage.getItem("profilePath");
+let savedName = localStorage.getItem("name");
+let savedEmail = localStorage.getItem("email");
+let savedBday = localStorage.getItem("bday");
+let savedBio = localStorage.getItem("bio");
+
+const profilePathDisplay = document.querySelector("#profilePath");
+const nameDisplay = document.querySelector("#name");
+const emailDisplay = document.querySelector("#email");
+const bdayDisplay = document.querySelector("#bday");
+const quoteDisplay = document.querySelector(".quote");
+
+profilePathDisplay.src = savedPic ?? "../../uploads/default.png";
+nameDisplay.innerText = savedName ?? "John Doe";
+emailDisplay.innerText = savedEmail ?? "johndoe@gmail.com";
+emailDisplay.href = "mailto:" + (savedEmail ?? "johndoe@gmail.com");
+
+bdayDisplay.innerText = savedBday 
+  ? new Date(savedBday).toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"})
+  : "January 11, 2005";
+
+quoteDisplay.innerText = savedBio ?? "“Honesty is the best policy”";
+
+/* EDIT PROFILE */
+const editBtn = document.querySelector(".edit-profile");
+const editModal = document.querySelector("#editModal");
+const closeModal = document.querySelector("#closeModal");
+
+const editName = document.querySelector("#editName");
+const editEmail = document.querySelector("#editEmail");
+const editBday = document.querySelector("#editBday");
+const editPic = document.querySelector("#editPic");
+const editPreview = document.querySelector("#editPreview");
+const editBio = document.querySelector("#editBio");
+
+const saveBtn = document.querySelector("#saveProfile");
+
+editBtn.onclick = () => {
+  editModal.style.display = "flex";
+  editName.value = nameDisplay.innerText;
+  editEmail.value = emailDisplay.innerText;
+  editBday.value = savedBday ?? "";
+  editPreview.src = profilePathDisplay.src;
+  editBio.value = savedBio ?? "";
+};
+
+closeModal.onclick = () => editModal.style.display = "none";
+window.onclick = e => { if(e.target === editModal) editModal.style.display = "none"; }
+
+editPic.onchange = () => {
+  const file = editPic.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => editPreview.src = e.target.result;
+  reader.readAsDataURL(file);
+};
+
+saveBtn.onclick = () => {
+  const newName = editName.value.trim();
+  const newEmail = editEmail.value.trim();
+  const newBday = editBday.value;
+  const newPic = editPreview.src;
+  const newBio = editBio.value.trim();
+
+  nameDisplay.innerText = newName;
+  emailDisplay.innerText = newEmail;
+  emailDisplay.href = "mailto:" + newEmail;
+  quoteDisplay.innerText = newBio;
+
+  bdayDisplay.innerText = new Date(newBday).toLocaleDateString(
+    "en-US", {year:"numeric", month:"long", day:"numeric"}
+  );
+
+  profilePathDisplay.src = newPic;
+
+  localStorage.setItem("profilePath", newPic);
+  localStorage.setItem("name", newName);
+  localStorage.setItem("email", newEmail);
+  localStorage.setItem("bday", newBday);
+  localStorage.setItem("bio", newBio);
+
+  editModal.style.display = "none";
+};
+
+
+/* ACHIEVEMENTS */
+const allBadges = [
+  "L1_helper_badge.jpg",
+  "L2_Finder_badge.jpg",
+  "L3_TopRescuerer_badge.jpg",
+  "L4_champion_badge.jpg",
+  "L5_trackbackChampion_badge.jpg"
+];
+
+let userLevel = 3; 
+const badgeList = document.getElementById("badgeList");
+
+for (let i = 0; i < userLevel; i++) {
+  const badge = document.createElement("div");
+  badge.className = "badge-item";
+
+  const img = document.createElement("img");
+  img.src = allBadges[i];
+  img.alt = "Badge " + (i + 1);
+
+  badge.appendChild(img);
+  badgeList.appendChild(badge);
+}
 </script>
+
 </body>
 </html>

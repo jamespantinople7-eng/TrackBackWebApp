@@ -1,80 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TrackBack – Sign Up</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
-*{
+/* ---------------- GLOBAL ---------------- */
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
 
-body{
+
+body {
   background: #e9edf7;
 }
 
-header{
+/* ---------------- HEADER ---------------- */
+header {
   width: 100%;
-  padding: 18px 50px;
-  background: white;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-  position: fixed;
+  align-items: center;
+  height: 70px;       
+  padding: 20px 40px;  
+  background: white;
+  border-bottom: 1px solid #ddd;
+  
+  position: fixed;   /* FIXED NAVBAR */
   top: 0;
   left: 0;
-  z-index: 10;
+  z-index: 1000;
 }
 
-.logo{
+.logo {
+  height: 100px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.logo img{
-  height: 40px;
+.logo img {
+  margin-top: 5px;
+  height: 60px;
+  width: auto;
 }
 
-.logo h2{
+
+.logo h2 {
   font-size: 22px;
   font-weight: 700;
   color: #05005C;
 }
-
-nav{
-  display: flex;
-  gap: 30px;
+.logo-box img {
+  width: 70%;
+  margin: 0 auto;
 }
 
-nav a{
-  text-decoration: none;
-  font-weight: 600;
+.logo-box p {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 700;
   color: #05005C;
-  font-size: 15px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: .2s;
+  letter-spacing: 1px;
 }
 
-nav a:hover{
+nav {
+  display: flex;
+  gap: 40px;
+}
+/* NAV UNDERLINE HOVER + ACTIVE */
+.nav a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  position: relative;
+}
+
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
   background: #05005C;
-  color: white;
+  transition: width 0.25s ease;
+  border-radius: 2px;
 }
 
-nav a.active{
+.nav a.active::after,
+.nav a:hover::after {
+  content: "";
+  width: 100%;
+  height: 3px;
   background: #05005C;
-  color: white;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  border-radius: 2px;
 }
 
-.hamburger{
+
+nav a:hover,
+nav a.active {
+  background: transparent;
+  color: #05005C;
+
+}
+
+.hamburger {
   width: 28px;
   height: 20px;
   display: none;
@@ -83,15 +125,16 @@ nav a.active{
   cursor: pointer;
 }
 
-.hamburger span{
+.hamburger span {
   display: block;
   height: 4px;
   background: #05005C;
   border-radius: 10px;
 }
 
+/* ---------------- RESPONSIVE ---------------- */
 @media(max-width:850px){
-  nav{
+  nav {
     position: absolute;
     top: 75px;
     right: 20px;
@@ -103,24 +146,22 @@ nav a.active{
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     border-radius: 10px;
   }
-  nav.open{ display: flex; }
-  .hamburger{ display: flex; }
+  nav.open { display: flex; }
+
+  .hamburger { display: flex; }
 }
 
-.signup-wrapper{
+/* ---------------- SIGNUP WRAPPER ---------------- */
+.signup-wrapper {
   width: 100%;
-  margin-top: 125px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: 73px;
   padding: 20px;
-
+  display: flex;
+  justify-content: center;
 }
 
-.signup-container{
+.signup-container {
   width: 900px;
-  margin-top: 5px;
-  margin-bottom: 60px;
   background: white;
   border-radius: 20px;
   overflow: hidden;
@@ -129,19 +170,20 @@ nav a.active{
   box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
 
-.left-panel{
+/* ---------------- LEFT PANEL ---------------- */
+.left-panel {
   background: url("BackgroundTB.jpg") center/cover no-repeat;
   position: relative;
 }
 
-.left-panel::after{
+.left-panel::after {
   content: "";
   position: absolute;
   inset: 0;
   background: rgba(5,0,92,0.55);
 }
 
-.left-content{
+.left-content {
   position: absolute;
   z-index: 2;
   color: white;
@@ -152,52 +194,57 @@ nav a.active{
   width: 80%;
 }
 
-.left-content img{
+.left-content img {
   height: 80px;
   margin-bottom: 20px;
 }
 
-.left-content h2{
+.left-content h2 {
   font-size: 30px;
   font-weight: 700;
 }
 
-.left-content p{
+.left-content p {
   margin-top: 10px;
   font-size: 15px;
 }
 
-.right-panel{
+/* ---------------- RIGHT PANEL ---------------- */
+.right-panel {
   padding: 50px 45px;
 }
 
-.top-link{
+.right-panel h1 {
+  margin: 25px 0 20px 122px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #05005C;
+}
+
+.top-link {
   text-align: right;
   font-size: 14px;
   margin-right: 127px;
 }
 
-.top-link a{
+.top-link a {
   color: #05005C;
-  text-decoration: none;
   font-weight: 600;
+  text-decoration: none;
 }
 
-.right-panel h1{
-  margin-top: 25px;
-  margin-bottom: 20px;
-  font-size: 32px;
-  font-weight: 700;
-  color: #05005C;
-  margin-left: 122px;
+.top-link a:hover {
+  border-bottom: 3px solid #05005C;
+  padding-bottom: 2px;
 }
 
-.input-group{
+/* ---------------- INPUTS ---------------- */
+.input-group {
   position: relative;
   margin-bottom: 15px;
 }
 
-.input-group input{
+.input-group input {
   width: 100%;
   padding: 14px 50px;
   border-radius: 10px;
@@ -206,7 +253,7 @@ nav a.active{
   font-size: 15px;
 }
 
-.input-group i{
+.input-group i {
   position: absolute;
   top: 50%;
   left: 15px;
@@ -215,7 +262,38 @@ nav a.active{
   color: #05005C;
 }
 
-.signup-btn{
+/* Date Input Fixes */
+input[type="date"] {
+  color: #05005C !important;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: #05005C !important;
+}
+
+input[type="date"]:not(:focus):invalid::-webkit-datetime-edit {
+  color: #757575 !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 15px;
+  cursor: pointer;
+}
+
+/* Eye Icon */
+.eye-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: #05005C;
+}
+
+/* ---------------- BUTTON ---------------- */
+.signup-btn {
   width: 100%;
   padding: 14px;
   background: #05005C;
@@ -224,37 +302,8 @@ nav a.active{
   color: white;
   font-size: 17px;
   font-weight: 700;
-  margin-top: 10px;
   cursor: pointer;
-}
-/* Make the text color of the date input match other inputs */
-input[type="date"] {
-  color: #05005C !important;
-}
-
-/* Fix for WebKit browsers (Chrome, Edge, Safari) */
-input[type="date"]::-webkit-datetime-edit {
-  color: #05005C !important;
-}
-
-/* Optional: placeholder-like faded color before selecting a date */
-input[type="date"]:not(:focus):invalid::-webkit-datetime-edit {
-  color: #757575 !important; /* You can change this */
-}
-/* Move the calendar icon to the far right */
-input[type="date"]::-webkit-calendar-picker-indicator {
-  position: absolute;
-  right: 15px;       /* adjust this value to move it more left/right */
-  cursor: pointer;
-}
-nav a:hover {
-  background: #0a0a95;
-  color: white;
-}
-
-nav a.active {
-  background: #0a0a95;
-  color: white;
+  margin-top: 20px;
 }
 
 .signup-btn:hover {
@@ -266,16 +315,20 @@ nav a.active {
 
 <body>
 
+<!-- ---------------- HEADER ---------------- -->
+<!-- HEADER -->
 <header>
   <div class="logo">
-    <img src="logo_TB.png" alt="">
+    <a href="LandingPage.html">
+      <img src="logo_TB.png" alt="logo">
+    </a>
     <h2>TrackBack</h2>
   </div>
 
-  <nav id="navMenu">
-    <a href="LandingPage.html#home">Home</a>
-    <a href="LandingPage.html#about">About</a>
-    <a href="LandingPage.html#contact">Contact</a>
+  <nav class="nav">
+    <a href="LandingPage.html#home">HOME</a>
+    <a href="LandingPage.html#about">ABOUT US</a>
+    <a href="LandingPage.html#contact">CONTACT</a>
   </nav>
 
   <div class="hamburger" onclick="toggleMenu()">
@@ -283,19 +336,25 @@ nav a.active {
   </div>
 </header>
 
+
+
+
+
+<!-- ---------------- SIGNUP FORM ---------------- -->
 <div class="signup-wrapper">
   <div class="signup-container">
 
+    <!-- LEFT -->
     <div class="left-panel">
       <div class="left-content">
-        <img src="white_logo.png" alt = "logo">
+        <img src="white_logo.png" alt="White Logo" />
         <h2>Create Your Account</h2>
         <p>Join TrackBack and start reporting lost and found items.</p>
       </div>
     </div>
 
+    <!-- RIGHT -->
     <div class="right-panel">
-
       <h1>Sign Up</h1>
 
       <form id="signupForm">
@@ -303,24 +362,31 @@ nav a.active {
         <div class="input-group"><i>👤</i><input type="text" id="lastName" placeholder="Last Name" required></div>
         <div class="input-group"><i>📧</i><input type="email" id="email" placeholder="Email Address" required></div>
         <div class="input-group"><i>🎂</i><input type="date" id="birthDate" required></div>
-        <div class="input-group"><i>🔒</i><input type="password" id="password" placeholder="Password" required></div>
-        <div class="input-group"><i>🔒</i><input type="password" id="confirmPass" placeholder="Confirm Password" required></div>
 
-        <p class="top-link">Already have an account? <a href="LogInPage.html">Log in</a></p>
+        <div class="input-group">
+          <i>🔒</i>
+          <input type="password" id="password" placeholder="Password" required>
+          <span class="eye-icon" onclick="togglePassword('password', this)">👁️</span>
+        </div>
 
+        <div class="input-group">
+          <i>🔒</i>
+          <input type="password" id="confirmPass" placeholder="Confirm Password" required>
+          <span class="eye-icon" onclick="togglePassword('confirmPass', this)">👁️</span>
+        </div>
+
+        <p class="top-link">
+          Already have an account? <a href="LogInPage.html">Log in</a>
+        </p>
 
         <button class="signup-btn">Create Account</button>
       </form>
+
     </div>
   </div>
 </div>
 
-<!-- <script>
-function toggleMenu(){
-  document.getElementById("navMenu").classList.toggle("open");
-}
-</script> -->
-
+<!-- ---------------- SCRIPT ---------------- -->
 <script type="module">
 import { registerUser } from "../Controllers/Auth/register.js";
 
@@ -332,16 +398,14 @@ document.getElementById("signupForm").addEventListener("submit", async function 
   e.preventDefault();
 
   const formData = {
-    FirstName: document.getElementById("firstName").value.trim(),
-    LastName: document.getElementById("lastName").value.trim(),
-    Email: document.getElementById("email").value.trim(),
-    BirthDate: document.getElementById("birthDate").value.trim(),
-    Password: document.getElementById("password").value
+    FirstName: firstName.value.trim(),
+    LastName: lastName.value.trim(),
+    Email: email.value.trim(),
+    BirthDate: birthDate.value.trim(),
+    Password: password.value
   };
 
-  const confirmPass = document.getElementById("confirmPass").value;
-
-  if (formData.Password !== confirmPass) {
+  if (password.value !== confirmPass.value) {
     Swal.fire({
       title: "Password Mismatch",
       text: "Passwords do not match!",
@@ -369,9 +433,74 @@ document.getElementById("signupForm").addEventListener("submit", async function 
     window.location.href = "LogInPage.html";
   });
 });
+
+window.togglePassword = function (fieldId, iconElement) {
+  const input = document.getElementById(fieldId);
+
+  if (input.type === "password") {
+    input.type = "text";
+    iconElement.textContent = "🙈";
+  } else {
+    input.type = "password";
+    iconElement.textContent = "👁️";
+  }
+};
 </script>
+<script>
+// --- MOBILE MENU ---
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("open");
+}
+
+// Close mobile menu when selecting a link
+document.querySelectorAll("#navMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navMenu").classList.remove("open");
+  });
+});
+
+// --- ACTIVE NAV LINK BASED ON CURRENT PAGE / HASH ---
+function setActiveLink() {
+  const navLinks = document.querySelectorAll("#navMenu a");
+  const currentURL = window.location.href;
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (currentURL.includes(link.getAttribute("href"))) {
+      link.classList.add("active");
+    }
+  });
+}
+
+setActiveLink();
 
 
+</script>
+<script>
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav a");
+
+function activateNav() {
+  let scrollY = window.scrollY + 200;
+
+  sections.forEach(section => {
+    if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+      navLinks.forEach(link => link.classList.remove("active"));
+
+      let activeLink = document.querySelector(`nav a[href*=${section.id}]`);
+      if (activeLink) activeLink.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", activateNav);
+</script>
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("mobile-nav");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+</script>
 
 </body>
 </html>
