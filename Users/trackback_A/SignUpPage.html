@@ -109,11 +109,12 @@ nav a.active{
 
 .signup-wrapper{
   width: 100%;
-  margin-top: 130px;
+  margin-top: 125px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+
 }
 
 .signup-container{
@@ -173,6 +174,7 @@ nav a.active{
 .top-link{
   text-align: right;
   font-size: 14px;
+  margin-right: 127px;
 }
 
 .top-link a{
@@ -187,6 +189,7 @@ nav a.active{
   font-size: 32px;
   font-weight: 700;
   color: #05005C;
+  margin-left: 122px;
 }
 
 .input-group{
@@ -224,6 +227,27 @@ nav a.active{
   margin-top: 10px;
   cursor: pointer;
 }
+/* Make the text color of the date input match other inputs */
+input[type="date"] {
+  color: #05005C !important;
+}
+
+/* Fix for WebKit browsers (Chrome, Edge, Safari) */
+input[type="date"]::-webkit-datetime-edit {
+  color: #05005C !important;
+}
+
+/* Optional: placeholder-like faded color before selecting a date */
+input[type="date"]:not(:focus):invalid::-webkit-datetime-edit {
+  color: #757575 !important; /* You can change this */
+}
+/* Move the calendar icon to the far right */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 15px;       /* adjust this value to move it more left/right */
+  cursor: pointer;
+}
+
 </style>
 </head>
 
