@@ -6,7 +6,7 @@
 <title>TrackBack — Claim Request</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
 
 /* ========================================================= */
@@ -248,7 +248,7 @@ input, select{
 }
 
 .request-btn:hover{
-    background:#0a0080;
+    background:#0a0a95;
 }
 
 </style>
@@ -261,20 +261,21 @@ input, select{
 
 <div class="sidebar">
     <div>
-        <div class="logo-section">
-            <img src="logo_TB.png">
-            <h2>TrackBack</h2>
-        </div>
+<div class="logo-section">
+    <a href="Dashboard.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <img src="logo_TB.png">
+        <h2 style="color:#05005C;">TrackBack</h2>
+    </a>
+</div>
 
         <div class="menu">
-            <div class="menu-item">🏠 Dashboard</div>
-            <div class="menu-item">📦 My Lost Items</div>
-            <div class="menu-item">📤 Report Lost Item</div>
-            <div class="menu-item">📥 Report Found Item</div>
-            <div class="menu-item active">📨 Claim Request</div>
-            <div class="menu-item">🔔 Notifications</div>
-            <div class="menu-item">⚙️ Settings</div>
-            <div class="menu-item">🚪 Logout</div>
+            <div class="menu-item " onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
+            <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
+            <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
+            <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+            <div class="menu-item" onclick="goTo('Notifications.html')">🔔 Approval</div>
+            <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
+            <div class="menu-item" onclick="logoutBtn()">🚪 Logout</div>
         </div>
     </div>
 </div>
@@ -316,7 +317,8 @@ input, select{
             <!-- FORM -->
             <label>Category *</label>
             <select required>
-                <option disabled selected>Select Category</option>
+                <option value="" disabled selected>Select Category</option>
+
                 <option>ID / Cards</option>
                 <option>Electronics</option>
                 <option>Clothing</option>
@@ -345,19 +347,23 @@ input, select{
 </div>
 
 <script>
+// ===============================
+// IMAGE UPLOAD PREVIEW LOGIC
+// ===============================
 
-/* UPLOAD LOGIC */
 const uploadArea = document.getElementById("uploadArea");
 const uploadInput = document.getElementById("uploadInput");
 const previewBox = document.getElementById("previewBox");
 const previewImg = document.getElementById("previewImg");
 const removeImg = document.getElementById("removeImg");
 
+// Click triggers file upload
 uploadArea.onclick = () => uploadInput.click();
 
+// When an image is selected
 uploadInput.addEventListener("change", () => {
     const file = uploadInput.files[0];
-    if(file){
+    if (file) {
         const reader = new FileReader();
         reader.onload = () => {
             previewImg.src = reader.result;
@@ -368,12 +374,88 @@ uploadInput.addEventListener("change", () => {
     }
 });
 
+// Remove image
 removeImg.onclick = () => {
     uploadInput.value = "";
     previewBox.style.display = "none";
     uploadArea.style.display = "block";
 };
+</script>
 
+
+
+<script>
+// ===============================
+// FORM VALIDATION + SUBMIT LOGIC
+// ===============================
+
+const requestBtn = document.querySelector(".request-btn");
+
+// Inputs
+const category   = document.querySelector("select");
+const description = document.querySelector("input[placeholder='Describe the item you lost']");
+const locationLost = document.querySelector("input[placeholder='Enter location']");
+const dateLost   = document.querySelector("input[type='date']");
+
+// Helper: Show error alert
+function showError(msg) {
+    Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: msg
+    });
+}
+
+requestBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    // VALIDATION
+    if (!category.value || category.value === "") {
+        return showError("Please select a category!");
+    }
+
+    if (!description.value.trim()) {
+        return showError("Please enter a description!");
+    }
+
+    if (!locationLost.value.trim()) {
+        return showError("Please enter the location where you lost it!");
+    }
+
+    if (!dateLost.value) {
+        return showError("Please select the date you lost the item!");
+    }
+
+    // SUCCESS
+    Swal.fire({
+        title: "Good job!",
+        text: "Your claim request has been submitted!",
+        icon: "success"
+    });
+});
+</script>
+<script>
+function goTo(url) {
+    window.location.href = url;
+}
+
+function logoutBtn() {
+    // Optional: Show a confirmation before logging out
+    Swal.fire({
+        title: 'Logout?',
+        text: "Are you sure you want to logout?",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#05005C',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, logout'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Redirect to login page or homepage
+            window.location.href = 'Login.html';
+        }
+    });
+}
 </script>
 
 </body>
