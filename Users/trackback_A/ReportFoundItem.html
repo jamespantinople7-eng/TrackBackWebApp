@@ -435,10 +435,10 @@ removeImg.onclick = () => {
 </script> -->
 <script type="module">
 import { reportFoundItem } from "../Controllers/Lost And Found Functions/FoundItems.js";
-// If you get an error about the import path, rename the folder to remove spaces
-// or use "Lost%20And%20Found%20Functions" in the path.
 
-// STEP SWITCHING
+// =============================
+// STEP SWITCHING LOGIC (ADD THIS!)
+// =============================
 const step1 = document.getElementById("step1");
 const step2 = document.getElementById("step2");
 const step1Circle = document.getElementById("step1Circle");
@@ -458,18 +458,19 @@ document.getElementById("backToStep1").onclick = () => {
   step1Circle.classList.add("active");
 };
 
+// =============================
 // IMAGE UPLOAD FUNCTIONALITY
+// =============================
 const uploadArea = document.getElementById("uploadArea");
 const uploadInput = document.getElementById("uploadInput");
 const previewBox = document.getElementById("previewBox");
 const previewImg = document.getElementById("previewImg");
 const removeImg = document.getElementById("removeImg");
 
-// Show preview
 function handleFile(file) {
   if (!file) return;
   if (!file.type.startsWith("image/")) {
-    alert("Please upload an image file.");
+    Swal.fire("Invalid file", "Please upload an image file.", "error");
     return;
   }
 
@@ -482,16 +483,13 @@ function handleFile(file) {
   reader.readAsDataURL(file);
 }
 
-// Click → open picker
 uploadArea.onclick = () => uploadInput.click();
 
-// Normal file select
 uploadInput.addEventListener("change", () => {
   const file = uploadInput.files[0];
   handleFile(file);
 });
 
-// Drag & drop
 uploadArea.addEventListener("dragover", (e) => {
   e.preventDefault();
   e.stopPropagation();
@@ -510,18 +508,19 @@ uploadArea.addEventListener("drop", (e) => {
   uploadArea.classList.remove("dragover");
 
   const file = e.dataTransfer.files[0];
-  uploadInput.files = e.dataTransfer.files; // so we can read it on submit
+  uploadInput.files = e.dataTransfer.files;
   handleFile(file);
 });
 
-// Remove image
 removeImg.onclick = () => {
   uploadInput.value = "";
   previewBox.style.display = "none";
   uploadArea.style.display = "block";
 };
 
-// SUBMIT FOUND ITEM
+// =============================
+// SUBMIT LOGIC
+// =============================
 document.getElementById("submitFound").addEventListener("click", async (e) => {
   e.preventDefault();
 
@@ -533,30 +532,31 @@ document.getElementById("submitFound").addEventListener("click", async (e) => {
   const claimLocation = document.getElementById("claimLocation").value.trim();
   const file = uploadInput.files[0];
 
-  if (!category || !description || !locationFound) {
-    alert("Please fill in all required fields.");
+  if (!category || !description || !locationFound || !dateFound || !claimLocation) {
+    Swal.fire("Missing Info", "Please fill in all required fields.", "warning");
     return;
   }
 
   const payload = {
-    file,                     // actual image file → "photo" in FormData
+    file,
     CategoryID: category,
     Description: description,
     LocationFound: locationFound,
-    ContactInfo: contactInfo || "",
-    DateFound: dateFound || "",
-    ClaimLocation: claimLocation || "",
+    ContactInfo: contactInfo,
+    DateFound: dateFound,
+    ClaimLocation: claimLocation,
   };
 
   const result = await reportFoundItem(payload);
 
   if (!result.success) {
-    alert(result.message || "Failed to submit report.");
+    Swal.fire("Submission Failed", result.message || "An error occurred.", "error");
     return;
   }
 
-  alert("Found item reported successfully!");
-  window.location.href = "../Lost And Found Functions/MyLostItem.html";
+  Swal.fire("Success!", "Found item reported successfully!", "success").then(() => {
+    window.location.href = "../Lost And Found Functions/MyLostItem.html";
+  });
 });
 </script>
 
