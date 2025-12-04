@@ -512,14 +512,7 @@ body {
   }); 
 
 
-  /* ---------- Delete modal ---------- */
-  const modal = document.getElementById('modalBackdrop');
-  document.getElementById('deleteBtn').addEventListener('click', function(){ modal.style.display = 'flex'; });
-  document.getElementById('cancelDelete').addEventListener('click', function(){ modal.style.display = 'none'; });
-  document.getElementById('confirmDelete').addEventListener('click', function(){
-    modal.style.display = 'none';
-    alert('Account deleted (demo). In real app, perform server call and redirect).');
-  });
+
 
 </script>
 
@@ -548,6 +541,52 @@ document.getElementById('logoutBtn').addEventListener('click', function(){
             }).then(() => {
                 // Redirect after alert closes
                 window.location.href = 'LandingPage.html';
+            });
+        }
+    });
+});
+/* ---------- Export Data Confirmation ---------- */
+document.getElementById('exportBtn').addEventListener('click', function() {
+    Swal.fire({
+        title: 'Export your data?',
+        text: 'This will download a copy of your account data.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, export',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true
+    }).then((result) => {
+        if(result.isConfirmed){
+            Swal.fire({
+                title: 'Exported data successfully!',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+    });
+});
+
+/* ---------- Delete Account Confirmation ---------- */
+document.getElementById('deleteBtn').addEventListener('click', function() {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'This will permanently delete your account.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete it',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true
+    }).then((result) => {
+        if(result.isConfirmed){
+            Swal.fire({
+                title: 'Account deleted successfully!',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                // Optionally redirect user
+                // window.location.href = 'LandingPage.html';
             });
         }
     });
