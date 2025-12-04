@@ -6,10 +6,32 @@ const Notifications = sequelize.define("Notifications", {
     type: DataTypes.STRING(50),
     primaryKey: true,
   },
-  UserID: DataTypes.STRING(50),
-  Message: DataTypes.TEXT,
-  IsRead: DataTypes.TINYINT,
-  CreatedAt: DataTypes.DATE,
+  UserID: {
+    type: DataTypes.STRING(50),
+    allowNull: false,
+  },
+  Message: {
+    type: DataTypes.TEXT,
+    allowNull: false,
+  },
+
+  // 🔹 separate read flags
+  IsReadUser: {
+    type: DataTypes.TINYINT,       // or DataTypes.BOOLEAN if you prefer
+    allowNull: false,
+    defaultValue: 0,               // 0 = unread, 1 = read
+  },
+  IsReadAdmin: {
+    type: DataTypes.TINYINT,
+    allowNull: false,
+    defaultValue: 0,
+  },
+
+  CreatedAt: {
+    type: DataTypes.DATE,
+    allowNull: false,
+    defaultValue: DataTypes.NOW,
+  },
 }, {
   tableName: "notifications",
   timestamps: false,

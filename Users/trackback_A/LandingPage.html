@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TrackBack</title>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 
 <style>
@@ -21,19 +21,22 @@ body {
   overflow-x: hidden;
 }
     /* HEADER */
-    header {
+header {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 70px;       
-  padding: 40px;     
+  padding: 20px 40px;  
   background: white;
   border-bottom: 1px solid #ddd;
-  position: sticky;
+  
+  position: fixed;   /* FIXED NAVBAR */
   top: 0;
-  z-index: 10;
+  left: 0;
+  z-index: 1000;
 }
+
 
 .logo {
   height: 100px; 
@@ -60,14 +63,18 @@ body {
   display: flex;
   gap: 40px;
 }
-
+.nav a:hover {
+  color: #05005C;                /* ADD */
+}
 .nav a {
   text-decoration: none;
   color: #000;
   font-weight: 600;
   position: relative;
 }
-
+.nav a.active {
+  color: #05005C;                /* optional: active link stays colored */
+}
 .nav a.active::after,
 .nav a:hover::after {
   content: "";
@@ -77,6 +84,17 @@ body {
   position: absolute;
   left: 0;
   bottom: -5px;
+  border-radius: 2px;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #05005C;
+  transition: width 0.25s ease;
   border-radius: 2px;
 }
 
@@ -636,6 +654,9 @@ html {
   width: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
 
 </style>
@@ -645,28 +666,34 @@ html {
 
 <!-- HEADER -->
 <header>
-  <div class="logo">
+<div class="logo">
+  <a href="LandingPage.html">
     <img src="logo_TB.png" alt="logo">
-    <h2>TrackBack</h2>
-  </div>
+  </a>
+  <h2>TrackBack</h2>
+</div>
+
 
   <nav class="nav">
-    <a href="#">HOME</a>
-    <a href="#about">ABOUT US</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
+  <a href="#" class="nav-link">HOME</a>
+  <a href="#about" class="nav-link">ABOUT US</a>
+  <a href="#contact" class="nav-link">CONTACT US</a>
+</nav>
 
   <div class="hamburger" onclick="toggleMenu()">
     <span></span><span></span><span></span>
   </div>
 </header>
 
+<<<<<<< HEAD
 <!-- MOBILE MENU -->
 <div class="mobile-nav" id="mobile-nav">
-  <a href="#">HOME</a>
-  <a href="#about">ABOUT US</a>
-  <a href="#contact">CONTACT</a>
+  <a href="#" class="nav-link">HOME</a>
+  <a href="#about" class="nav-link">ABOUT US</a>
+  <a href="#contact" class="nav-link">CONTACT US </a>
 </div>
+=======
+>>>>>>> 24de961977497abb4b08c904da06e8f041701efa
 
 <!-- HERO SECTION -->
 <section class="hero">
@@ -961,6 +988,148 @@ function toggleMenu() {
   document.getElementById("mobile-nav").classList.toggle("show");
 }
 </script>
+<script>
+<<<<<<< HEAD
+// Update active nav link based on scroll
+document.addEventListener('DOMContentLoaded', () => {
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav a');
+  const sections = document.querySelectorAll('section[id]');
 
+  // Function to remove active class from all links
+  function removeActiveClasses() {
+    navLinks.forEach(link => link.classList.remove('active'));
+  }
+
+  // Function to add active class based on scroll position
+  function addActiveClassOnScroll() {
+    let currentSection = '';
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100; // offset for sticky header
+      const sectionHeight = section.clientHeight;
+      if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+        currentSection = section.getAttribute('id');
+      }
+    });
+
+    // Special case: if scrolled near top → "HOME" is active
+    if (window.pageYOffset < 200) {
+      removeActiveClasses();
+      document.querySelector('.nav-link[href="#"]').classList.add('active');
+      document.querySelector('.mobile-nav a[href="#"]').classList.add('active');
+      return;
+    }
+
+    removeActiveClasses();
+    if (currentSection) {
+      document.querySelector(`.nav-link[href="#${currentSection}"]`)?.classList.add('active');
+      document.querySelector(`.mobile-nav a[href="#${currentSection}"]`)?.classList.add('active');
+    }
+  }
+
+  // Listen for scroll
+  window.addEventListener('scroll', addActiveClassOnScroll);
+
+  // Trigger once on load
+  addActiveClassOnScroll();
+
+  // Also update on click (for smooth scroll behavior)
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      setTimeout(addActiveClassOnScroll, 300); // wait for scroll to finish
+    });
+=======
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById("mobile-nav").classList.toggle("show");
+}
+
+// CLOSE MOBILE MENU WHEN LINK IS CLICKED
+document.querySelectorAll(".mobile-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mobile-nav").classList.remove("show");
+  });
+});
+
+// ACTIVE NAVBAR ON SCROLL
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll("header nav a, .mobile-nav a");
+
+function activateNav() {
+  let current = "";
+
+  sections.forEach(section => {
+    const top = section.offsetTop - 130; // adjust based on header height
+    const height = section.clientHeight;
+
+    if (scrollY >= top && scrollY < top + height) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+
+    if (current && link.getAttribute("href") === `#${current}`) {
+      link.classList.add("active");
+    }
+
+    // Special case: HOME (top of page)
+    if (scrollY < 300 && link.getAttribute("href") === "#") {
+      link.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", activateNav);
+activateNav();
+</script>
+
+<script>
+// FORM VALIDATION + SWEETALERT
+const contactForm = document.getElementById('contactForm');
+
+contactForm.addEventListener('submit', function(e) {
+  e.preventDefault(); // Prevent actual form submission
+
+  // Get form fields
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  // Simple validation
+  if (!name || !email || !subject || !message) {
+    Swal.fire({
+      title: 'Oops!',
+      text: 'Please fill in all the fields.',
+      icon: 'error'
+    });
+    return;
+  }
+
+  // Email format validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    Swal.fire({
+      title: 'Invalid Email',
+      text: 'Please enter a valid email address.',
+      icon: 'error'
+    });
+    return;
+  }
+
+  // Success alert
+  Swal.fire({
+    title: 'Good job!',
+    text: 'Your message has been sent!',
+    icon: 'success'
+  }).then(() => {
+    // Optional: clear form after submission
+    contactForm.reset();
+>>>>>>> 24de961977497abb4b08c904da06e8f041701efa
+  });
+});
+</script>
 </body>
 </html>
