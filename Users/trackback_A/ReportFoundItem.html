@@ -218,15 +218,24 @@ input, select{
     background:#05005C;
     color:white;
 }
-
+.next-btn:hover{
+    background: #0a0a95;
+}
 .back-btn{
     background:#D8DBF8;
     color:#05005C;
 }
-
+.back-btn:hover{
+    background: #05005C;
+    color: white;
+}
 .submit-btn{
-    background:#00B562;
+    background:#05005C;
     color:white;
+}
+
+.submit-btn:hover{
+    background: #0a0a95;
 }
 
 .hidden{
@@ -243,9 +252,11 @@ input, select{
 <div class="sidebar">
     <div>
         <div class="logo-section">
-            <img src="logo_TB.png">
-            <h2>TrackBack</h2>
-        </div>
+    <a href="Dashboard.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <img src="logo_TB.png">
+        <h2 style="color:#05005C;">TrackBack</h2>
+    </a>
+</div>
 
         <div class="menu">
             <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
