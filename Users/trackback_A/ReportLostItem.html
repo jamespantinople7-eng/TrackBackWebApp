@@ -1,109 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrackBack — Report Lost Item</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrackBack — User Dashboard</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* ========================================================= */
-/* ======================= GLOBAL ========================== */
-/* ========================================================= */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Poppins", sans-serif;
+/* ---------- GLOBAL ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
 }
 
-body{
-    background:#f5f7ff;
-    display:flex;
+body {
+    background: #f3f6fb;
+    display: flex;
 }
 
-/* ========================================================= */
-/* ======================= SIDEBAR ========================= */
-/* ========================================================= */
-.sidebar{
-    width:270px;
-    background:white;
-    height:100vh;
-    padding:30px 20px;
-    border-right:1px solid #e4e7f0;
-    position:fixed;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    height: 100vh;
+    border-right: 1px solid #ddd;
+    padding: 25px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
 }
 
-.logo-section{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding-left:10px;
+.sidebar .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
 }
 
-.logo-section img{
-    width:45px;
+.sidebar .logo-section img {
+    width: 42px;
 }
 
-.logo-section h2{
-    font-size:22px;
-    color:#05005C;
-    font-weight:700;
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
 }
 
-.menu{
-    margin-top:40px;
+.menu {
+    margin-top: 10px;
 }
 
-.menu-item{
-    padding:14px 18px;
-    font-size:15px;
-    border-radius:12px;
-    margin-bottom:8px;
-    cursor:pointer;
-    font-weight:500;
-    color:#333;
+.menu-item {
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #05005C;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
-.menu-item.active,
-.menu-item:hover{
-    background:#05005C;
-    color:white;
+.menu-item:hover {
+    background: #05005C;
+    color: #ffffff;
 }
 
-/* ========================================================= */
-/* ==================== MAIN CONTENT ======================= */
-/* ========================================================= */
-.main-content{
-    margin-left:270px;
-    padding:40px 60px;
-    width:calc(100% - 270px);
+.menu-item.active {
+    background: #05005C;
+    color: white;
 }
 
-.top-bar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:35px;
+/* ---------- MAIN CONTENT ---------- */
+.main {
+    margin-left: 260px;
+    padding: 25px 35px;
+    width: calc(100% - 260px);
 }
 
-.top-bar h1{
-    font-size:32px;
-    font-weight:700;
-    color:#05005C;
+/* TOP BAR (EXACT FROM DASHBOARD) */
+.top-bar {
+    font-size: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    width: 100%;
+    padding-right: 15.5px; /* prevent it from stretching too far */
 }
 
-.top-bar img{
-    width:52px;
-    height:52px;
-    border-radius:50%;
-    border:3px solid #05005C;
+.top-bar h2 {
+    color: #05005C;
+}
+
+/* PROFILE BUTTON (EXACT FROM DASHBOARD) */
+.profile-btn img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #05005C;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px; /* space between notif and profile */
+}
+
+.notification-btn {
+    background: none;
+    border: none;
+    font-size: 26px; /* smaller bell */
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+}
+
+#notifCount {
+    font-size: 10px !important; /* smaller number */
+    background: red;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 8px;
+    position: absolute;
+    top: -6px;
+    right: -10px;
+}
+/* MODAL BACKDROP */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+/* MODAL BOX */
+.modal-content {
+    position: relative;
+    background: #ffffff;
+    width: 350px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 0.2s ease;
+}
+
+
+/* TITLE */
+.modal-content h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #05005C;
+    font-weight: 700;
+}
+
+/* NOTIFICATION LIST */
+.notif-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.notif-list li {
+    background: #f3f6ff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border-left: 4px solid #05005C;
+}
+
+/* CLOSE BUTTON */
+.close-modal {
+    width: 100%;
+    padding: 10px;
+    background: #05005C;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    background: #1a1a75;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* FILTER BUTTONS */
+.notif-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #05005C;
+    background: white;
+    color: #05005C;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filter-btn.active {
+    background: #05005C;
+    color: white;
+}
+
+/* UNREAD highlight */
+.unread {
+    border-left-color: #ff4b4b !important;
+    background: #fff5f5 !important;
+}
+.close-x {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #05005C;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.close-x:hover {
+    color: #1a1a75;
+}
+.notif-list li {
+    background: #f3f6ff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border-left: 4px solid #05005C;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Timestamp */
+.notif-time {
+    display: block;
+    font-size: 12px;
+    color: #6b6b6b;
+    margin-top: 3px;
+}
+
+/* READ (blue highlight) */
+.read {
+    background: #eef2ff !important;
+    border-left-color: #05005C !important;
+    color: #05005C;
+}
+
+.notification.read {
+    background-color: #ececec !important;
+    opacity: 0.6;
 }
 
 /* CENTER ONLY THE FORM CARD */
@@ -227,30 +398,32 @@ input, select{
 .hidden{
     display:none;
 }
+.topbar-spacer {
+    height: 60px; /* same height as Dashboard search bar */
+}
+
+
 
 </style>
 </head>
+
 <body>
 
-<!-- ========================================================= -->
-<!-- ========================= SIDEBAR ======================== -->
-<!-- ========================================================= -->
+<!-- SIDEBAR -->
 <div class="sidebar">
-    <div>
-        <div class="logo-section">
-            <img src="logo_TB.png">
-            <h2>TrackBack</h2>
-        </div>
+    <div class="logo-section"> 
+        <img src="logo_TB.png" />
+        <h2>TrackBack</h2>
+    </div>
 
-        <div class="menu">
-            <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
-            <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
-            <div class="menu-item active" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
-            <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
-            <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
-            <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
-            <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
-        </div>
+    <div class="menu">
+        <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
+        <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
+        <div class="menu-item active" onclick="goTo('RLI.html')">📤 Report Lost Item</div>
+        <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+        <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
+        <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
+        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
     </div>
 </div>
 
@@ -260,18 +433,20 @@ function goTo(page) {
 }
 </script>
 
-<!-- ========================================================= -->
-<!-- ====================== MAIN CONTENT ===================== -->
-<!-- ========================================================= -->
-<div class="main-content">
-
+<!-- MAIN CONTENT -->
 <div class="main">
 
     <div class="top-bar">
-        <h2>Report Lost Item</h2>
+        <h2>My Lost Items</h2>
 
-        <div class="profile-btn" onclick="goTo('profile.html')">
-            <img src="profilePic.jpg" id="profilePath">
+        <div class="top-right">
+            <button class="notification-btn" onclick="toggleNotifications()">
+                🔔 <span id="notifCount" style="margin-left:6px;">3</span>
+            </button>
+
+            <div class="profile-btn" onclick="goTo('profile.html')">
+                <img src="profilePic.jpg" id="profilePath">
+            </div>
         </div>
     </div>
 
@@ -344,69 +519,308 @@ function goTo(page) {
         </div>
     </div>
 
+    <!-- 🔔 NOTIFICATION MODAL -->
+    <div id="notifModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="toggleNotifications()">×</span>
+            <h3>Notifications</h3>
+
+            <!-- FILTER BUTTONS -->
+            <div class="notif-filter">
+                <button class="filter-btn active" onclick="filterNotifs('all')">All</button>
+                <button class="filter-btn" onclick="filterNotifs('unread')">Unread</button>
+            </div>
+
+            <!-- NOTIFICATION LIST -->
+            <ul class="notif-list" id="notifList">
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    New item you reported is now approved.
+                    <span class="notif-time">5 mins ago</span>
+                </li>
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    Someone wants to claim your found item.
+                    <span class="notif-time">1 hr ago</span>
+                </li>
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    Your profile update earned 5 points!
+                    <span class="notif-time">Yesterday</span>
+                </li>
+
+                <li id="noUnreadMsg" style="display: none; text-align: center; padding: 12px; color: #666; font-style: italic;">
+                    📭 No unread notifications
+                </li>
+            </ul> 
+        </div>
+    </div>
+
+        </div>
+    </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- ======================= SCRIPT ========================== -->
-<!-- ========================================================= -->
+<script type="module">
+    import { profilePath } from "../utils/user.js";
+    const profilePathDisplay = document.querySelector("#profilePath")
+
+    profilePath != null ? profilePathDisplay.src = profilePath : profilePathDisplay.src = "../../uploads/default.png"
+</script>
+
 <script>
 
-// STEP SWITCHING
-const step1 = document.getElementById("step1");
-const step2 = document.getElementById("step2");
-const step1Circle = document.getElementById("step1Circle");
-const step2Circle = document.getElementById("step2Circle");
+    // STEP SWITCHING
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step1Circle = document.getElementById("step1Circle");
+    const step2Circle = document.getElementById("step2Circle");
 
-document.getElementById("toStep2").onclick = () => {
-    step1.classList.add("hidden");
-    step2.classList.remove("hidden");
-    step1Circle.classList.remove("active");
-    step2Circle.classList.add("active");
-};
+    document.getElementById("toStep2").onclick = () => {
+        step1.classList.add("hidden");
+        step2.classList.remove("hidden");
+        step1Circle.classList.remove("active");
+        step2Circle.classList.add("active");
+    };
 
-document.getElementById("backToStep1").onclick = () => {
-    step2.classList.add("hidden");
-    step1.classList.remove("hidden");
-    step2Circle.classList.remove("active");
-    step1Circle.classList.add("active");
-};
+    document.getElementById("backToStep1").onclick = () => {
+        step2.classList.add("hidden");
+        step1.classList.remove("hidden");
+        step2Circle.classList.remove("active");
+        step1Circle.classList.add("active");
+    };
 
-// IMAGE UPLOAD FUNCTIONALITY
-const uploadArea = document.getElementById("uploadArea");
-const uploadInput = document.getElementById("uploadInput");
-const previewBox = document.getElementById("previewBox");
-const previewImg = document.getElementById("previewImg");
-const removeImg = document.getElementById("removeImg");
+    // IMAGE UPLOAD FUNCTIONALITY
+    const uploadArea = document.getElementById("uploadArea");
+    const uploadInput = document.getElementById("uploadInput");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const removeImg = document.getElementById("removeImg");
 
-uploadArea.onclick = () => uploadInput.click();
+    uploadArea.onclick = () => uploadInput.click();
 
-uploadInput.addEventListener("change", () => {
-    const file = uploadInput.files[0];
-    if(file){
-        const reader = new FileReader();
-        reader.onload = () => {
-            previewImg.src = reader.result;
-            previewBox.style.display = "block";
-            uploadArea.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-    }
-});
-
-removeImg.onclick = () => {
-    uploadInput.value = "";
-    previewBox.style.display = "none";
-    uploadArea.style.display = "block";
-};
-document.getElementById("submitLostReport").onclick = (e) => {
-    e.preventDefault(); // prevents default form submission
-
-    Swal.fire({
-        title: "Reported Successfully",
-        icon: "success"
+    uploadInput.addEventListener("change", () => {
+        const file = uploadInput.files[0];
+        if(file){
+            const reader = new FileReader();
+            reader.onload = () => {
+                previewImg.src = reader.result;
+                previewBox.style.display = "block";
+                uploadArea.style.display = "none";
+            };
+            reader.readAsDataURL(file);
+        }
     });
-};
 
+    removeImg.onclick = () => {
+        uploadInput.value = "";
+        previewBox.style.display = "none";
+        uploadArea.style.display = "block";
+    };
+    document.getElementById("submitLostReport").onclick = (e) => {
+        e.preventDefault(); // prevents default form submission
+
+        Swal.fire({
+            title: "Reported Successfully",
+            icon: "success"
+        });
+    };
+
+</script>
+
+<!-- STATIC NOTIFICATIONS SCRIPT -->
+<script>
+    function toggleNotifications() {
+        document.getElementById("notifModal").style.display = "flex";
+    }
+
+    function closeNotifModal() {
+        document.getElementById("notifModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside the box
+    window.onclick = function(e) {
+        const modal = document.getElementById("notifModal");
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    function showAll() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelectorAll(".unread").forEach(item => item.style.display = "block");
+        document.querySelector(".filter-btn:nth-child(1)").classList.add("active");
+        
+        document.querySelectorAll("#notifList li").forEach(item => {
+            item.style.display = "block";
+        });
+    }
+
+    function showUnread() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelector(".filter-btn:nth-child(2)").classList.add("active");
+
+        document.querySelectorAll("#notifList li").forEach(item => {
+            item.style.display = item.classList.contains("unread") ? "block" : "none";
+        });
+    }
+</script>
+
+<script>
+    function toggleNotifications() {
+        const modal = document.getElementById("notifModal");
+        modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+    }
+
+    // Close on background click
+    window.onclick = function(event) {
+        const modal = document.getElementById("notifModal");
+        if (event.target === modal) modal.style.display = "none";
+    };
+
+    function markAsRead(element) {
+        element.classList.remove("unread");
+        element.classList.add("read");
+
+        updateNotifCount();
+    }
+
+    function updateNotifCount() {
+        const unreadItems = document.querySelectorAll(".notif.unread").length;
+        const countDisplay = document.getElementById("notifCount");
+        const noUnreadMsg = document.getElementById("noUnreadMsg");
+
+        // Update badge count
+        if (unreadItems === 0) {
+            countDisplay.style.display = "none";
+            noUnreadMsg.style.display = "block"; // Show "No unread" when filtering unread
+        } else {
+            countDisplay.textContent = unreadItems;
+            countDisplay.style.display = "inline-block";
+            noUnreadMsg.style.display = "none";
+        }
+
+        // Also hide "No unread" if "All" filter is active (optional polish)
+        const activeFilter = document.querySelector(".filter-btn.active").textContent.trim();
+        if (activeFilter === "All") {
+            noUnreadMsg.style.display = "none";
+        }
+    }
+
+    function filterNotifs(type) {
+        const allNotifs = document.querySelectorAll(".notif");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const noUnreadMsg = document.getElementById("noUnreadMsg");
+
+        // Reset buttons
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        if (type === "all") {
+            filterButtons[0].classList.add("active");
+            allNotifs.forEach(n => n.style.display = "block");
+            noUnreadMsg.style.display = "none"; // hide in "All"
+        } else if (type === "unread") {
+            filterButtons[1].classList.add("active");
+            
+            const unreadCount = Array.from(allNotifs).filter(n => n.classList.contains("unread")).length;
+            
+            allNotifs.forEach(n => {
+                n.style.display = n.classList.contains("unread") ? "block" : "none";
+            });
+
+            // Show/hide "No unread" message
+            noUnreadMsg.style.display = unreadCount === 0 ? "block" : "none";
+        }
+    }
+</script>
+
+<script>
+    function markAsRead(item) {
+        if (item.classList.contains("unread")) {
+            item.classList.remove("unread");
+            item.classList.add("read");
+
+            // update count
+            let count = document.getElementById("notifCount");
+            let newCount = parseInt(count.innerText) - 1;
+            count.innerText = newCount;
+
+            if (newCount <= 0) {
+                count.style.display = "none";
+            }
+        }
+
+        // If "Unread" filter active, hide read items
+        if (document.querySelector(".filter-btn:nth-child(2)").classList.contains("active")) {
+            item.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    function updateUnreadStatus() {
+    const allNotif = document.querySelectorAll(".notif-list li");
+    const unreadNotif = document.querySelectorAll(".notif-list li.unread");
+    const noUnreadMsg = document.getElementById("noUnreadMsg");
+    const notifCount = document.getElementById("notifCount");
+
+        // Update bell count
+        notifCount.innerText = unreadNotif.length;
+
+        if (unreadNotif.length === 0) {
+            noUnreadMsg.style.display = "block";
+        } else {
+            noUnreadMsg.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const notifBtn = document.getElementById("notifBtn");
+    const notificationsDropdown = document.getElementById("notificationsDropdown");
+    const notifCounter = document.getElementById("notifCounter");
+    const notificationsContainer = document.getElementById("notificationsContainer");
+    const noNotifMessage = document.getElementById("noNotif");
+
+        // Toggle dropdown
+        notifBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            notificationsDropdown.classList.toggle("show");
+        });
+
+        // Hide dropdown if clicking outside
+        document.addEventListener("click", function (e) {
+            if (!notificationsDropdown.contains(e.target)) {
+                notificationsDropdown.classList.remove("show");
+            }
+        });
+
+        // Mark notification as Read on click
+        notificationsContainer.addEventListener("click", function (e) {
+            const notif = e.target.closest(".notification");
+            if (!notif || notif.classList.contains("read")) return;
+
+            notif.classList.add("read"); // Mark as read
+            updateUnreadCounter();
+        });
+
+        function updateUnreadCounter() {
+            const unread = notificationsContainer.querySelectorAll(".notification:not(.read)").length;
+
+            if (unread > 0) {
+                notifCounter.textContent = unread;
+                notifCounter.style.display = "flex";
+                noNotifMessage.style.display = "none";
+            } else {
+                notifCounter.style.display = "none";
+                noNotifMessage.style.display = "block";
+            }
+        }
+
+        updateUnreadCounter(); // Run once on page load
+    });
 </script>
 
 </body>
