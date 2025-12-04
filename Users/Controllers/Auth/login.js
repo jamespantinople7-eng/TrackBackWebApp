@@ -22,7 +22,7 @@ export async function loginUser(credentials) {
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(user));
 
-    return { success: true, data };
+    return { success: true, token, user };
   } catch (err) {
     return { success: false, message: err.message };
   }

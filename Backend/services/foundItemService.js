@@ -11,12 +11,18 @@ module.exports = {
       Description: data.Description,
       LocationFound: data.LocationFound,
       ContactInfo: data.ContactInfo,
-      Status: "Pending",
+      Status: "Admin Approval",
       DateReported: new Date()
     });
   },
 
   async getUserItems(userID) {
     return await FoundItems.findAll({ where: { UserID: userID } });
-  }
+  },
+
+  async getAllItems() {
+    return await FoundItems.findAll({
+      order: [["DateReported", "DESC"]], // newest first (optional)
+    });
+  },
 };

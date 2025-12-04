@@ -1,452 +1,951 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrackBack — Admin Dashboard</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-/* --------------------------- BASE (from your provided CSS) --------------------------- */
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
-body { background: #f3f6fb; color: #222; }
+  <style>
+    /* --------------------------- BASE (from your provided CSS) --------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
 
-/* HEADER */
-.dashboard-header { width: 100%; background: #ffffff; border-bottom: 1px solid #ddd; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
-.header-left { display: flex; align-items: center; gap: 12px; }
-.header-logo { width: 42px; }
-.dashboard-header h2 { font-size: 20px; font-weight: 700; color: #05005C; }
-.header-right { display:flex; align-items:center; gap:12px; }
-.header-right img { width: 44px; height:44px; border-radius:50%; }
+    body {
+      background: #f3f6fb;
+      color: #222;
+    }
 
-/* LAYOUT */
-.container { display: grid; grid-template-columns: 260px 1fr 340px; gap: 20px; padding: 20px 28px; }
-.sidebar { background: #ffffff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 8px rgba(0,0,0,0.06); height: calc(100vh - 96px); position: sticky; top:72px; overflow:auto; }
-.main { min-height: 60vh; }
-.rightcol { background: #ffffff; border-radius:14px; padding:18px; box-shadow: 0 4px 8px rgba(0,0,0,0.06); height: calc(100vh - 96px); position: sticky; top:72px; overflow:auto; }
+    /* HEADER */
+    .dashboard-header {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #ddd;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
 
-/* SIDEBAR */
-.nav-item { padding: 12px 10px; border-radius: 10px; display:flex; gap:10px; align-items:center; cursor:pointer; font-weight:700; color:#05005C; margin-bottom:8px; }
-.nav-item:hover, .nav-item.active { background:#05005C; color:#fff; }
-.small-muted { font-size:12px; color:#666; margin-top:6px; }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-/* SEARCH BAR (top of main) */
-.search-container { width: 100%; padding: 10px 0; }
-.search-container input { width:100%; padding:12px 16px; border-radius: 999px; border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); font-size: 14px; }
+    .header-logo {
+      width: 42px;
+    }
 
-/* OVERVIEW CARDS */
-.overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; }
-.card { background:#ffffff; padding:14px; border-radius:12px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
-.card h4 { font-size:13px; color:#666; margin-bottom:8px; }
-.card h2 { font-size:22px; color:#05005C; }
+    .dashboard-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #05005C;
+    }
 
-/* TREND / CHART PLACEHOLDER */
-.chart { margin-top: 16px; background: linear-gradient(180deg,#ffffff,#fbfdff); border-radius:12px; padding:16px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); min-height:160px; display:flex; align-items:center; justify-content:center; color:#95a1bc; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-/* TABLES & LISTS */
-.table { width:100%; border-collapse: collapse; margin-top:12px; }
-.table th, .table td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; font-size:13px; }
-.table th { font-weight:700; color:#05005C; }
-.action-btn { padding:8px 10px; border-radius:8px; border:none; cursor:pointer; font-weight:700; }
-.btn-primary { background:#05005C; color:white; }
-.btn-ghost { background:transparent; border:1px solid #ddd; }
-.status-pill { padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px; display:inline-block; }
-.status-new { background:#fff4e6; color:#a86b00; border:1px solid #ffd8a8; }
-.status-verified { background:#e9ffe9; color:#2e8b2e; border:1px solid #baf1bd; }
-.status-claimed { background:#e6f0ff; color:#1a2b75; border:1px solid #cbd8ff; }
+    .header-right img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
 
-/* PANELS inside main */
-.panel { background:#ffffff; padding:14px; border-radius:12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-top: 16px; }
-.panel h3 { font-size:16px; color:#05005C; margin-bottom:10px; }
+    /* LAYOUT */
+    .container {
+      display: grid;
+      grid-template-columns: 260px 1fr 340px;
+      gap: 20px;
+      padding: 20px 28px;
+    }
 
-/* QUICK STATS on right */
-.recent-item { display:flex; gap:10px; padding:8px 0; align-items:center; border-bottom:1px dashed #eee; }
-.recent-item:last-child { border-bottom:none; }
-.recent-item img { width:48px; height:48px; object-fit:cover; border-radius:8px; }
+    .sidebar {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+      height: calc(100vh - 96px);
+      position: sticky;
+      top: 72px;
+      overflow: auto;
+    }
 
-/* RESPONSIVE */
-@media (max-width: 1100px) { .container { grid-template-columns: 1fr; padding: 16px; } .rightcol { position:relative; height:auto; } .sidebar { position:relative; height:auto; } .overview { grid-template-columns: repeat(2,1fr); } }
+    .main {
+      min-height: 60vh;
+    }
 
-/* small helpers */
-.row { display:flex; gap:12px; align-items:center; }
-.space-between { display:flex; justify-content:space-between; align-items:center; }
-.muted { color:#666; font-size:13px; }
-.p-sm { padding:6px 8px; font-size:13px; }
+    .rightcol {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+      height: calc(100vh - 96px);
+      position: sticky;
+      top: 72px;
+      overflow: auto;
+    }
 
-/* tiny modal (for profile/settings) */
-.modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); z-index:80; }
-.modal.open { display:flex; }
-.modal .box { background:white; border-radius:12px; padding:18px; width:720px; max-width:95%; }
+    /* SIDEBAR */
+    .nav-item {
+      padding: 12px 10px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: #05005C;
+      margin-bottom: 8px;
+    }
 
-/* footer */
-.footer { text-align:center; color:#999; padding:18px; font-size:13px; }
+    .nav-item:hover,
+    .nav-item.active {
+      background: #05005C;
+      color: #fff;
+    }
 
-</style>
+    .small-muted {
+      font-size: 12px;
+      color: #666;
+      margin-top: 6px;
+    }
+
+    /* SEARCH BAR (top of main) */
+    .search-container {
+      width: 100%;
+      padding: 10px 0;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      font-size: 14px;
+    }
+
+    /* OVERVIEW CARDS */
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h4 {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      color: #05005C;
+    }
+
+    /* TREND / CHART PLACEHOLDER */
+    .chart {
+      margin-top: 16px;
+      background: linear-gradient(180deg, #ffffff, #fbfdff);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #95a1bc;
+    }
+
+    /* TABLES & LISTS */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .table th,
+    .table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    .table th {
+      font-weight: 700;
+      color: #05005C;
+    }
+
+    .action-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: #05005C;
+      color: white;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #ddd;
+    }
+
+    .status-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .status-new {
+      background: #fff4e6;
+      color: #a86b00;
+      border: 1px solid #ffd8a8;
+    }
+
+    .status-verified {
+      background: #e9ffe9;
+      color: #2e8b2e;
+      border: 1px solid #baf1bd;
+    }
+
+    .status-claimed {
+      background: #e6f0ff;
+      color: #1a2b75;
+      border: 1px solid #cbd8ff;
+    }
+
+    /* PANELS inside main */
+    .panel {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      margin-top: 16px;
+    }
+
+    .panel h3 {
+      font-size: 16px;
+      color: #05005C;
+      margin-bottom: 10px;
+    }
+
+    /* QUICK STATS on right */
+    .recent-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      align-items: center;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .recent-item:last-child {
+      border-bottom: none;
+    }
+
+    .recent-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .rightcol {
+        position: relative;
+        height: auto;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+
+      .overview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* small helpers */
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .space-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .p-sm {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    /* tiny modal (for profile/settings) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 80;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal .box {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      width: 720px;
+      max-width: 95%;
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      color: #999;
+      padding: 18px;
+      font-size: 13px;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- HEADER -->
-<header class="dashboard-header">
-  <div class="header-left">
-    <img src="logo_TB.png" class="header-logo" alt="logo">
-    <h2>TrackBack — Admin</h2>
-    <div class="small-muted">Campus Lost & Found Monitoring</div>
-  </div>
-
-  <div class="header-right">
-    <div style="position:relative;">
-      <button class="action-btn btn-ghost p-sm" onclick="toggleNotifications()">🔔 <span id="notifCount" style="margin-left:6px;">3</span></button>
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <img src="logo_TB.png" class="header-logo" alt="logo">
+      <h2>TrackBack — Admin</h2>
     </div>
-    <img src="profile.png" alt="admin" onclick="openProfile()">
-  </div>
-</header>
 
-<div class="container">
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="nav-item active" onclick="showSection('overview')">🏠 Overview</div>
-    <div class="nav-item" onclick="showSection('users')">👥 User Management</div>
-    <div class="nav-item" onclick="showSection('found')">🔎 Found Items</div>
-    <div class="nav-item" onclick="showSection('lost')">📍 Lost Items</div>
-    <div class="nav-item" onclick="showSection('matching')">🔗 Matching Center</div>
-    <div class="nav-item" onclick="showSection('claims')">📄 Claims</div>
-    <div class="nav-item" onclick="showSection('archive')">🗄️ Archive</div>
-    <div class="nav-item" onclick="showSection('notifications')">🔔 Notifications</div>
-    <div class="nav-item" onclick="showSection('logs')">📜 Activity Logs</div>
-    <div class="nav-item" onclick="showSection('reports')">📊 Analytics & Reports</div>
-    <div class="nav-item" onclick="showSection('settings')">⚙️ System Settings</div>
+    <div class="header-right">
+      <img src="profile.png" alt="admin" onclick="openProfile()">
+    </div>
+  </header>
 
-    <div style="margin-top:14px;"><button class="action-btn btn-primary p-sm" style="width:100%" onclick="openQuickReport()">+ Quick: Report Found</button></div>
+  <div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-item active" onclick="showSection('overview')">🏠 Overview</div>
+      <div class="nav-item" onclick="showSection('users')">👥 User Management</div>
+      <div class="nav-item" onclick="showSection('found')">🔎 Found Items</div>
+      <div class="nav-item" onclick="showSection('lost')">📍 Lost Items</div>
+      <div class="nav-item" onclick="showSection('matching')">🔗 Matching Center</div>
+      <div class="nav-item" onclick="showSection('claims')">📄 Claims</div>
+      <div class="nav-item" onclick="showSection('archive')">🗄️ Archive</div>
+      <div class="nav-item" onclick="showSection('notifications')">🔔 Notifications</div>
+      <div class="nav-item" onclick="showSection('logs')">📜 Activity Logs</div>
+    </aside>
 
-    <div class="small-muted" style="margin-top:16px;">Super Admin</div>
-    <div class="muted" style="font-size:13px;margin-top:8px;">Manage admins, DB backup & logs</div>
-  </aside>
+    <!-- MAIN -->
+    <main class="main">
 
-  <!-- MAIN -->
-  <main class="main">
+      <!-- SEARCH -->
+      <div class="search-container"><input placeholder="Search items, users, locations, IDs..." id="globalSearch"></div>
 
-    <!-- SEARCH -->
-    <div class="search-container"><input placeholder="Search items, users, locations, IDs..." id="globalSearch"></div>
-
-    <!-- OVERVIEW -->
-    <section id="overview-section" class="section">
-      <div class="overview">
-        <div class="card">
-          <h4>Total reported today</h4>
-          <h2 id="statToday">24</h2>
-          <div class="small-muted">(lost + found)</div>
+      <!-- OVERVIEW -->
+      <section id="overview-section" class="section">
+        <div class="overview">
+          <div class="card">
+            <h4>Total reported today</h4>
+            <h2 id="statToday">24</h2>
+            <div class="small-muted">(lost + found)</div>
+          </div>
+          <div class="card">
+            <h4>Pending claims</h4>
+            <h2 id="statPending">6</h2>
+            <div class="small-muted">Claims waiting admin review</div>
+          </div>
+          <div class="card">
+            <h4>Verified users</h4>
+            <h2 id="statVerified">1,234</h2>
+            <div class="small-muted">Students, staff, faculty</div>
+          </div>
+          <div class="card">
+            <h4>New reports (admin review)</h4>
+            <h2 id="statNewReports">8</h2>
+            <div class="small-muted">Recent submissions</div>
+          </div>
         </div>
-        <div class="card">
-          <h4>Pending claims</h4>
-          <h2 id="statPending">6</h2>
-          <div class="small-muted">Claims waiting admin review</div>
-        </div>
-        <div class="card">
-          <h4>Verified users</h4>
-          <h2 id="statVerified">1,234</h2>
-          <div class="small-muted">Students, staff, faculty</div>
-        </div>
-        <div class="card">
-          <h4>New reports (admin review)</h4>
-          <h2 id="statNewReports">8</h2>
-          <div class="small-muted">Recent submissions</div>
-        </div>
-      </div>
 
-      <div class="panel">
-        <h3>Trend: Lost items (last 30 days)</h3>
-        <div class="chart">[Trend graph placeholder — feedback requested: should this be per day / per week / per month?]</div>
-        <div style="display:flex; justify-content:flex-end; margin-top:8px;"><button class="action-btn btn-ghost p-sm" onclick="exportReport('csv')">Export CSV</button></div>
-      </div>
+        <div class="panel">
+          <h3>Trend: Lost items (last 30 days)</h3>
+          <div class="chart">[Trend graph placeholder — feedback requested: should this be per day / per week / per
+            month?]</div>
+          <div style="display:flex; justify-content:flex-end; margin-top:8px;"><button class="action-btn btn-ghost p-sm"
+              onclick="exportReport('csv')">Export CSV</button></div>
+        </div>
 
-      <div class="panel" style="display:flex; gap:16px;">
-        <div style="flex:2">
-          <h3>Latest lost & found reports</h3>
+        <div class="panel" style="display:flex; gap:16px;">
+          <div style="flex:2">
+            <h3>Latest lost & found reports</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="latestReports">
+                <tr>
+                  <td>School ID</td>
+                  <td>ID Cards</td>
+                  <td>Canteen</td>
+                  <td><span class="status-pill status-verified">Available</span></td>
+                  <td><button class="action-btn btn-primary p-sm" onclick="openClaim(1)">Claim</button> <button
+                      class="action-btn btn-ghost p-sm" onclick="editItem(1)">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>Smart Watch</td>
+                  <td>Electronics</td>
+                  <td>Library</td>
+                  <td><span class="status-pill status-new">New</span></td>
+                  <td><button class="action-btn btn-primary p-sm" onclick="openClaim(2)">Claim</button> <button
+                      class="action-btn btn-ghost p-sm" onclick="editItem(2)">Edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="flex:1">
+            <h3>Notifications</h3>
+            <div id="adminOverviewNotifications" style="margin-top:8px;">
+              <!-- latest notifications (max 3) rendered via JS -->
+            </div>
+          </div>
+
+      </section>
+
+      <!-- USERS SECTION -->
+      <section id="users-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>User Management</h3>
+
           <table class="table">
-            <thead><tr><th>Item</th><th>Category</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="latestReports">
+            <thead>
               <tr>
-                <td>School ID</td>
-                <td>ID Cards</td>
-                <td>Canteen</td>
-                <td><span class="status-pill status-verified">Available</span></td>
-                <td><button class="action-btn btn-primary p-sm" onclick="openClaim(1)">Claim</button> <button class="action-btn btn-ghost p-sm" onclick="editItem(1)">Edit</button></td>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
               </tr>
+            </thead>
+            <tbody>
               <tr>
-                <td>Smart Watch</td>
+                <td>John Doe</td>
+                <td>j.doe@campus.edu</td>
+                <td>Student</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </section>
+
+      <!-- FOUND ITEMS -->
+      <section id="found-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Found Item Management</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Reporter</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="foundItemsTableBody">
+              <!-- dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LOST ITEMS -->
+      <section id="lost-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Lost Item Reports</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Owner</th>
+                <th>Category</th>
+                <th>Matched</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>iPhone 12</td>
+                <td>A. Student</td>
                 <td>Electronics</td>
-                <td>Library</td>
-                <td><span class="status-pill status-new">New</span></td>
-                <td><button class="action-btn btn-primary p-sm" onclick="openClaim(2)">Claim</button> <button class="action-btn btn-ghost p-sm" onclick="editItem(2)">Edit</button></td>
+                <td>No</td>
+                <td>btn archive</td>
+                <!-- <td><button class="action-btn btn-primary p-sm" onclick="manualMatch(201)">Manual Match</button></td> -->
               </tr>
             </tbody>
           </table>
         </div>
+      </section>
 
-        <div style="flex:1">
-          <h3>Notifications</h3>
-          <div style="margin-top:8px;">
-            <div class="recent-item"><div style="flex:1"><b>Match detected</b><div class="muted">Possible match between #103 and #127</div></div><div class="muted">2m</div></div>
-            <div class="recent-item"><div style="flex:1"><b>New claim</b><div class="muted">Claim request for School ID</div></div><div class="muted">10m</div></div>
-            <div class="recent-item"><div style="flex:1"><b>New user signup</b><div class="muted">Student (j.doe@campus.edu)</div></div><div class="muted">1h</div></div>
+      <!-- MATCHING -->
+      <section id="matching-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Item Matching</h3>
+          <div class="small-muted">Automated matches appear here. Admin can confirm or reject.</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Found Item</th>
+                <th>Found Item Image</th>
+                <th>Lost Item</th>
+                <th>Lost Item Image</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#127 — School ID</td>
+                <td><a href="" target="_blank">View Found Item Image</a></td>
+                <td>#103 — School ID (lost)</td>
+                <td><a href="" target="_blank">View Lost Item Image</a></td>
+                <td><button class="action-btn btn-primary p-sm" onclick="confirmMatch(127,103)">Confirm</button> <button
+                    class="action-btn btn-ghost p-sm" onclick="rejectMatch(127,103)">Reject</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CLAIMS -->
+      <section id="claims-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Claims Management</h3>
+          <div class="small-muted">Check proof of ownership before approving.</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Claimant</th>
+                <th>Proof</th>
+                <th>Requested</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>School ID</td>
+                <td>J. Student</td>
+                <td>ID Photo</td>
+                <td>2025-11-30 14:12</td>
+                <td><button class="action-btn btn-primary p-sm" onclick="approveClaim(301)">Approve</button> <button
+                    class="action-btn btn-ghost p-sm" onclick="denyClaim(301)">Reject</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ARCHIVE -->
+      <section id="archive-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Archive</h3>
+          <div class="small-muted">Items older than the configured auto-archive duration are moved here.</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Archived On</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Old Wallet</td>
+                <td>2025-09-15</td>
+                <td>Wallets</td>
+                <td><button class="action-btn btn-ghost p-sm" onclick="restoreItem(401)">Restore</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="notifications-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Notifications Center</h3>
+          <div class="small-muted">All alerts: matches, claims, suspicious flags.</div>
+
+          <div id="adminNotificationsList" style="margin-top:10px;">
+            <!-- full notifications list rendered via JS -->
           </div>
+        </div>
+      </section>
+
+      <!-- LOGS -->
+      <section id="logs-section" class="section" style="display:none">
+        <div class="panel">
+          <h3>Activity Logs</h3>
+          <div class="small-muted">Admin actions, logins, item status changes are recorded here.</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Actor</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025-11-29 09:12</td>
+                <td>admin01</td>
+                <td>Approved item #127</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <div class="footer">TrackBack Admin • Built for campus transparency</div>
+    </main>
+
+    <!-- RIGHT COLUMN: quick stats, filters, shortcuts -->
+    <aside class="rightcol">
+      <h3>Quick Actions</h3>
+      <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;"><button class="action-btn btn-primary p-sm"
+          onclick="showSection('found')">Review Found</button><button class="action-btn btn-primary p-sm"
+          onclick="showSection('claims')">Pending Claims</button></div>
+
+      <div class="panel">
+        <h3>Item Status Tracker</h3>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-direction:column;">
+          <div class="muted">Newly Reported <div class="small-muted">(click to filter)</div>
+          </div>
+          <div class="muted">Pending Verification</div>
+          <div class="muted">Verified</div>
+          <div class="muted">For Claiming</div>
+          <div class="muted">Claimed</div>
+          <div class="muted">Archived</div>
         </div>
       </div>
 
-    </section>
+    </aside>
+  </div>
 
-    <!-- USERS SECTION -->
-    <section id="users-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>User Management</h3>
-        <div style="display:flex; gap:10px; margin-bottom:8px;"><input id="userSearch" placeholder="Search users by name, campus, role" style="flex:1; padding:10px; border-radius:8px; border:1px solid #eee;"> <button class="action-btn btn-primary p-sm" onclick="createUser()">+ Add User</button></div>
-
-        <table class="table">
-          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>John Doe</td>
-              <td>j.doe@campus.edu</td>
-              <td>Student</td>
-              <td><span class="status-pill status-verified">Verified</span></td>
-              <td>
-                <button class="action-btn p-sm btn-ghost" onclick="resetPassword('j.doe')">Reset PW</button>
-                <button class="action-btn p-sm btn-ghost" onclick="toggleUser('j.doe')">Disable</button>
-                <button class="action-btn p-sm btn-primary" onclick="openProfileOf('j.doe')">View</button>
-              </td>
-            </tr>
-            <!-- more rows here -->
-          </tbody>
-        </table>
-
-      </div>
-
-      <div class="panel">
-        <h3>Admin Controls (Super Admin)</h3>
-        <div class="small-muted">Manage admins, view server logs, database backup</div>
-        <div style="display:flex; gap:8px; margin-top:8px;"><button class="action-btn btn-ghost p-sm" onclick="downloadLogs()">Download Logs</button><button class="action-btn btn-primary p-sm" onclick="backupDB()">Run DB Backup</button></div>
-      </div>
-    </section>
-
-    <!-- FOUND ITEMS -->
-    <section id="found-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Found Item Management</h3>
-        <table class="table">
-          <thead><tr><th>Item</th><th>Reporter</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Blue Umbrella</td>
-              <td>Jane Admin</td>
-              <td>Accessories</td>
-              <td><span class="status-pill status-new">New</span></td>
-              <td><button class="action-btn btn-primary p-sm" onclick="approveReport(101)">Approve</button> <button class="action-btn btn-ghost p-sm" onclick="rejectReport(101)">Reject</button> <button class="action-btn p-sm btn-ghost" onclick="editItem(101)">Edit</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- LOST ITEMS -->
-    <section id="lost-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Lost Item Reports</h3>
-        <table class="table">
-          <thead><tr><th>Item</th><th>Owner</th><th>Category</th><th>Matched</th><th>Actions</th></tr></thead>
-          <tbody>
-            <tr><td>iPhone 12</td><td>A. Student</td><td>Electronics</td><td>No</td><td><button class="action-btn btn-primary p-sm" onclick="manualMatch(201)">Manual Match</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- MATCHING -->
-    <section id="matching-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Item Matching</h3>
-        <div class="small-muted">Automated matches appear here. Admin can confirm or reject.</div>
-        <table class="table">
-          <thead><tr><th>Found Item</th><th>Lost Item</th><th>Score</th><th>Actions</th></tr></thead>
-          <tbody>
-            <tr><td>#127 — School ID</td><td>#103 — School ID (lost)</td><td>87%</td><td><button class="action-btn btn-primary p-sm" onclick="confirmMatch(127,103)">Confirm</button> <button class="action-btn btn-ghost p-sm" onclick="rejectMatch(127,103)">Reject</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- CLAIMS -->
-    <section id="claims-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Claims Management</h3>
-        <div class="small-muted">Check proof of ownership before approving.</div>
-        <table class="table">
-          <thead><tr><th>Item</th><th>Claimant</th><th>Proof</th><th>Requested</th><th>Actions</th></tr></thead>
-          <tbody>
-            <tr><td>School ID</td><td>J. Student</td><td>ID Photo</td><td>2025-11-30 14:12</td><td><button class="action-btn btn-primary p-sm" onclick="approveClaim(301)">Approve</button> <button class="action-btn btn-ghost p-sm" onclick="denyClaim(301)">Deny</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ARCHIVE -->
-    <section id="archive-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Archive</h3>
-        <div class="small-muted">Items older than the configured auto-archive duration are moved here.</div>
-        <table class="table">
-          <thead><tr><th>Item</th><th>Archived On</th><th>Category</th><th>Actions</th></tr></thead>
-          <tbody>
-            <tr><td>Old Wallet</td><td>2025-09-15</td><td>Wallets</td><td><button class="action-btn btn-ghost p-sm" onclick="restoreItem(401)">Restore</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- NOTIFICATIONS -->
-    <section id="notifications-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Notifications Center</h3>
-        <div class="small-muted">All alerts: matches, claims, suspicious flags.</div>
-        <div style="margin-top:10px;">
-          <div class="recent-item"><div style="flex:1"><b>Matched item #127</b><div class="muted">Notified both parties</div></div><div class="muted">5m</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LOGS -->
-    <section id="logs-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Activity Logs</h3>
-        <div class="small-muted">Admin actions, logins, item status changes are recorded here.</div>
-        <table class="table">
-          <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
-          <tbody>
-            <tr><td>2025-11-29 09:12</td><td>admin01</td><td>Approved item #127</td><td>Marked as Verified</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- REPORTS/ANALYTICS -->
-    <section id="reports-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>Analytics & Reports</h3>
-        <div class="muted">Most common categories, location heatmap & downloadable reports.</div>
-        <div class="chart" style="margin-top:12px">[Heatmap / charts placeholder — ask if you want PDF/CSV export scheduled]</div>
-        <div style="display:flex; gap:8px; margin-top:8px;"><button class="action-btn btn-primary p-sm" onclick="exportReport('pdf')">Download PDF</button><button class="action-btn btn-ghost p-sm" onclick="exportReport('csv')">Download CSV</button></div>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section id="settings-section" class="section" style="display:none">
-      <div class="panel">
-        <h3>System Settings</h3>
-        <div style="display:grid; gap:8px; grid-template-columns: 1fr 1fr;">
-          <div>
-            <label class="small-muted">Auto-archive after (days)</label>
-            <input type="number" value="60" style="width:100%; padding:8px; border-radius:8px; border:1px solid #eee; margin-top:6px;">
-          </div>
-          <div>
-            <label class="small-muted">Notification template</label>
-            <input style="width:100%; padding:8px; border-radius:8px; border:1px solid #eee; margin-top:6px;" value="We've found a potential match for your lost item: {{item}}.">
-          </div>
-        </div>
-
-        <div style="margin-top:12px;"><button class="action-btn btn-primary p-sm" onclick="saveSettings()">Save Settings</button></div>
-      </div>
-
-      <div class="panel">
-        <h3>Security & DB (Super Admin)</h3>
-        <div class="small-muted">Manage DB backups, encryption & API keys</div>
-        <div style="display:flex; gap:8px; margin-top:8px;"><button class="action-btn btn-ghost p-sm" onclick="downloadLogs()">View Logs</button><button class="action-btn btn-primary p-sm" onclick="backupDB()">Backup DB</button></div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <div class="footer">TrackBack Admin • Built for campus transparency</div>
-  </main>
-
-  <!-- RIGHT COLUMN: quick stats, filters, shortcuts -->
-  <aside class="rightcol">
-    <h3>Quick Actions</h3>
-    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;"><button class="action-btn btn-primary p-sm" onclick="showSection('found')">Review Found</button><button class="action-btn btn-primary p-sm" onclick="showSection('claims')">Pending Claims</button></div>
-
-    <div class="panel">
-      <h3>Recent Activity</h3>
-      <div class="recent-item"><img src="BackgroundTB.jpg" alt = "backg"><div style="flex:1"><b>School ID</b><div class="muted">Available — Canteen</div></div></div>
-      <div class="recent-item"><img src="BackgroundTB.jpg" alt = "backg"><div style="flex:1"><b>Smart Watch</b><div class="muted">New — Library</div></div></div>
+  <!-- SIMPLE MODAL MARKUP (profile / confirm) -->
+  <div id="modal" class="modal">
+    <div class="box">
+      <h3 id="modalTitle">Profile</h3>
+      <div id="modalBody">Modal content</div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;"><button onclick="closeModal()"
+          class="action-btn btn-ghost p-sm">Close</button></div>
     </div>
+  </div>
 
-    <div class="panel">
-      <h3>Item Status Tracker</h3>
-      <div style="display:flex; gap:8px; margin-top:8px; flex-direction:column;">
-        <div class="muted">Newly Reported <div class="small-muted">(click to filter)</div></div>
-        <div class="muted">Pending Verification</div>
-        <div class="muted">Verified</div>
-        <div class="muted">For Claiming</div>
-        <div class="muted">Claimed</div>
-        <div class="muted">Archived</div>
-      </div>
-    </div>
+  <script>
+    // Basic single-file behaviours to let you preview interactions. Replace with real API calls.
+    function showSection(key) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+      document.getElementById(key + '-section').style.display = '';
+      // highlight nav
+      Array.from(document.querySelectorAll('.nav-item')).find(n => n.textContent.toLowerCase().includes(key.replace(/-/g, ' ')))?.classList.add('active');
+    }
 
-  </aside>
-</div>
+    // map ids used in menu to section ids
+    const mapping = { 'overview': 'overview', 'users': 'users', 'found': 'found', 'lost': 'lost', 'matching': 'matching', 'claims': 'claims', 'archive': 'archive', 'notifications': 'notifications', 'logs': 'logs', 'reports': 'reports', 'settings': 'settings' };
 
-<!-- SIMPLE MODAL MARKUP (profile / confirm) -->
-<div id="modal" class="modal"><div class="box"><h3 id="modalTitle">Profile</h3><div id="modalBody">Modal content</div><div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;"><button onclick="closeModal()" class="action-btn btn-ghost p-sm">Close</button></div></div></div>
+    // better nav highlighting (simple)
+    document.querySelectorAll('.nav-item').forEach(item => item.addEventListener('click', (e) => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+    }));
 
-<script>
-// Basic single-file behaviours to let you preview interactions. Replace with real API calls.
-function showSection(key){
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
-  document.getElementById(key + '-section').style.display = '';
-  // highlight nav
-  Array.from(document.querySelectorAll('.nav-item')).find(n => n.textContent.toLowerCase().includes(key.replace(/-/g,' ')))?.classList.add('active');
-}
+    function openProfile() { openModal('Profile', '<p><b>Admin Name:</b> Admin User</p><p><b>Email:</b> admin@campus.edu</p><p><button class="action-btn btn-primary p-sm" onclick="changePassword()">Change Password</button></p>'); }
+    function openQuickReport() { openModal('Report Found Item', '<p>Quick form placeholder for reporting a found item (admin shortcut)</p>'); }
+    function openClaim(id) { openModal('Claim Details', '<p>Claim details for item #' + id + '</p>'); }
+    function editItem(id) { openModal('Edit Item', '<p>Edit form placeholder for item #' + id + '</p>'); }
+    function approveReport(id) { alert('Approved report ' + id); }
+    function rejectReport(id) { alert('Rejected ' + id); }
+    function manualMatch(id) { alert('Manual match started for ' + id); }
+    function confirmMatch(a, b) { alert('Confirmed match: ' + a + ' ↔ ' + b); }
+    function rejectMatch(a, b) { alert('Rejected match: ' + a + ' ↔ ' + b); }
+    function approveClaim(id) { alert('Claim ' + id + ' approved.'); }
+    function denyClaim(id) { alert('Claim ' + id + ' denied.'); }
+    function restoreItem(id) { alert('Restored item ' + id); }
+    function backupDB() { alert('DB backup started (simulate).'); }
+    function downloadLogs() { alert('Downloading logs...'); }
+    function saveSettings() { alert('Settings saved.'); }
+    function resetPassword(user) { alert('Password reset link sent to ' + user); }
+    function toggleUser(user) { alert('Toggled user: ' + user); }
+    function createUser() { openModal('Create User', '<p>Create user form placeholder</p>'); }
 
-// map ids used in menu to section ids
-const mapping = { 'overview':'overview', 'users':'users', 'found':'found', 'lost':'lost', 'matching':'matching', 'claims':'claims', 'archive':'archive', 'notifications':'notifications', 'logs':'logs', 'reports':'reports', 'settings':'settings' };
+    function openModal(title, html) { document.getElementById('modalTitle').innerText = title; document.getElementById('modalBody').innerHTML = html; document.getElementById('modal').classList.add('open'); }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    function changePassword() { alert('Change password flow (open password form)'); }
+    function exportReport(type) { alert('Exporting ' + type); }
+    function openProfileOf(u) { openModal('User Profile', '<p>Profile for ' + u + '</p>'); }
 
-// better nav highlighting (simple)
-document.querySelectorAll('.nav-item').forEach(item => item.addEventListener('click', (e)=>{
-  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
-  e.currentTarget.classList.add('active');
-}));
+    // small helper for notifications
+    function toggleNotifications() { openModal('Notifications', '<p>All notifications placeholder</p>'); }
 
-function openProfile(){ openModal('Profile','<p><b>Admin Name:</b> Admin User</p><p><b>Email:</b> admin@campus.edu</p><p><button class="action-btn btn-primary p-sm" onclick="changePassword()">Change Password</button></p>'); }
-function openQuickReport(){ openModal('Report Found Item','<p>Quick form placeholder for reporting a found item (admin shortcut)</p>'); }
-function openClaim(id){ openModal('Claim Details','<p>Claim details for item #' + id + '</p>'); }
-function editItem(id){ openModal('Edit Item','<p>Edit form placeholder for item #' + id + '</p>'); }
-function approveReport(id){ alert('Approved report ' + id); }
-function rejectReport(id){ alert('Rejected ' + id); }
-function manualMatch(id){ alert('Manual match started for ' + id); }
-function confirmMatch(a,b){ alert('Confirmed match: ' + a + ' ↔ ' + b); }
-function rejectMatch(a,b){ alert('Rejected match: ' + a + ' ↔ ' + b); }
-function approveClaim(id){ alert('Claim ' + id + ' approved.'); }
-function denyClaim(id){ alert('Claim ' + id + ' denied.'); }
-function restoreItem(id){ alert('Restored item ' + id); }
-function backupDB(){ alert('DB backup started (simulate).'); }
-function downloadLogs(){ alert('Downloading logs...'); }
-function saveSettings(){ alert('Settings saved.'); }
-function resetPassword(user){ alert('Password reset link sent to ' + user); }
-function toggleUser(user){ alert('Toggled user: ' + user); }
-function createUser(){ openModal('Create User','<p>Create user form placeholder</p>'); }
+    // default show overview
+    showSection('overview');
+  </script>
 
-function openModal(title, html){ document.getElementById('modalTitle').innerText = title; document.getElementById('modalBody').innerHTML = html; document.getElementById('modal').classList.add('open'); }
-function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-function changePassword(){ alert('Change password flow (open password form)'); }
-function exportReport(type){ alert('Exporting ' + type); }
-function openProfileOf(u){ openModal('User Profile','<p>Profile for ' + u + '</p>'); }
 
-// small helper for notifications
-function toggleNotifications(){ openModal('Notifications','<p>All notifications placeholder</p>'); }
+<script type="module">
+  import { getAdminNotifications, markNotificationReadAdmin } from "./Controllers/Notifications.js";
+  import { getAllFoundItems } from "./Controllers/Lost And Found Functions/FoundItems.js";
 
-// default show overview
-showSection('overview');
+  // Helper: "time ago" formatting
+  function timeAgo(dateStr) {
+    if (!dateStr) return "";
+    const date = new Date(dateStr);
+    if (isNaN(date)) return "";
+
+    const diffMs = Date.now() - date.getTime();
+    const diffMin = Math.floor(diffMs / 60000);
+    if (diffMin < 1) return "just now";
+    if (diffMin < 60) return diffMin + " min" + (diffMin === 1 ? "" : "s") + " ago";
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return diffHr + " hr" + (diffHr === 1 ? "" : "s") + " ago";
+    const diffDay = Math.floor(diffHr / 24);
+    return diffDay + " day" + (diffDay === 1 ? "" : "s") + " ago";
+  }
+
+  // ---------------- NOTIFICATIONS ----------------
+
+  function renderAdminNotifications(notifications) {
+    const overviewContainer = document.getElementById("adminOverviewNotifications");
+    const listContainer = document.getElementById("adminNotificationsList");
+    if (!overviewContainer || !listContainer) return;
+
+    if (!notifications.length) {
+      overviewContainer.innerHTML = "<div class='muted'>No notifications yet.</div>";
+      listContainer.innerHTML = "<div class='muted'>No notifications yet.</div>";
+      return;
+    }
+
+    // SMALL OVERVIEW (top 3)
+    const latest = notifications.slice(0, 3);
+    overviewContainer.innerHTML = latest
+      .map((n) => {
+        const t = timeAgo(n.CreatedAt);
+        const isRead = n.IsReadAdmin === 1 || n.IsReadAdmin === true;
+        const title = n.Message?.split(".")[0] || "Notification";
+        return `
+          <div class="recent-item">
+            <div style="flex:1">
+              <b>${isRead ? "" : "[NEW] "}${title}</b>
+              <div class="muted">${n.Message || ""}</div>
+            </div>
+            <div class="muted">${t}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // FULL LIST (Notifications Center)
+    listContainer.innerHTML = notifications
+      .map((n) => {
+        const t = timeAgo(n.CreatedAt);
+        const isRead = n.IsReadAdmin === 1 || n.IsReadAdmin === true;
+        return `
+          <div class="recent-item" data-notification-id="${n.NotificationID}">
+            <div style="flex:1">
+              <b>${n.Message || "Notification"}</b>
+              <div class="muted">${t}</div>
+            </div>
+            <button
+              class="action-btn btn-ghost p-sm mark-read-btn"
+              ${isRead ? "disabled" : ""}
+            >
+              ${isRead ? "Read" : "Mark as read"}
+            </button>
+          </div>
+        `;
+      })
+      .join("");
+
+    // Click handler for "Mark as read"
+    listContainer.onclick = async (e) => {
+      const btn = e.target.closest(".mark-read-btn");
+      if (!btn) return;
+      const itemRow = btn.closest(".recent-item");
+      const id = itemRow?.dataset.notificationId;
+      if (!id) return;
+
+      try {
+        await markNotificationReadAdmin(id);
+        await loadNotifications(); // reload list after marking
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Failed to mark notification as read");
+      }
+    };
+  }
+
+  async function loadNotifications() {
+    try {
+      const result = await getAdminNotifications();
+      // result is notifications array if you return success(res, notifications)
+      const notifications = result.data || result; // supports both shapes
+      renderAdminNotifications(Array.isArray(notifications) ? notifications : []);
+    } catch (err) {
+      console.error(err);
+      const overviewContainer = document.getElementById("adminOverviewNotifications");
+      const listContainer = document.getElementById("adminNotificationsList");
+      if (overviewContainer) {
+        overviewContainer.innerHTML = `<div class="muted">${err.message}</div>`;
+      }
+      if (listContainer) {
+        listContainer.innerHTML = `<div class="muted">${err.message}</div>`;
+      }
+    }
+  }
+
+  // ---------------- FOUND ITEMS / NEW REPORTS ----------------
+
+  const CATEGORY_MAP = {
+    "1": "ID Cards",
+    "2": "Wallets / Bags",
+    "3": "Electronics",
+    "4": "Clothing",
+    "5": "Documents",
+    "6": "Personal",
+  };
+
+  function renderFoundItems(items) {
+    const tbody = document.getElementById("foundItemsTableBody");
+    if (!tbody) return;
+
+    if (!items.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="muted">No found items yet.</td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = items
+      .map((item) => {
+        const categoryName = CATEGORY_MAP[String(item.CategoryID)] || "Other";
+        const status = item.Status || "Unknown";
+
+        // choose status pill style
+        let statusClass = "status-verified"; // default
+        if (status === "Admin Approval" || status === "New") statusClass = "status-new";
+        if (status === "Claimed") statusClass = "status-claimed";
+
+        return `
+          <tr>
+            <td>${item.Description || "Found item"}</td>
+            <td>${item.UserID || "Unknown reporter"}</td>
+            <td>${categoryName}</td>
+            <td><span class="status-pill ${statusClass}">${status}</span></td>
+            <td>
+              <!-- you can replace these with real actions -->
+              <button class="action-btn btn-ghost p-sm" onclick="editItem('${item.ItemID}')">Edit</button>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  async function loadFoundItemsAndStats() {
+    try {
+      const result = await getAllFoundItems();
+      const items = result.data?.data || result.data || result || [];
+      const list = Array.isArray(items) ? items : [];
+
+      // New reports = Status === "Admin Approval"
+      const newReports = list.filter((i) => i.Status === "Admin Approval").length;
+      const statNewReports = document.getElementById("statNewReports");
+      if (statNewReports) {
+        statNewReports.textContent = newReports;
+      }
+
+      renderFoundItems(list);
+    } catch (err) {
+      console.error(err);
+      const tbody = document.getElementById("foundItemsTableBody");
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="muted">${err.message || "Failed to load found items."}</td>
+          </tr>
+        `;
+      }
+    }
+  }
+
+  // ---------------- INIT ----------------
+
+  loadNotifications();
+  loadFoundItemsAndStats();
+
+  // (optional) refresh notifications every 30s:
+  // setInterval(loadNotifications, 30000);
 </script>
 
 </body>
+
 </html>

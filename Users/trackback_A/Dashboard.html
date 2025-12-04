@@ -1,750 +1,740 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TrackBack — User Dashboard</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrackBack — User Dashboard</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-<style>
-/* ---------- GLOBAL ---------- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
-}
+    <style>
+        /* ---------- GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
 
-body {
-    background: #f3f6fb;
-    display: flex;
-}
+        body {
+            background: #f3f6fb;
+            display: flex;
+        }
 
-/* ---------- SIDEBAR ---------- */
-.sidebar {
-    width: 260px;
-    background: #ffffff;
-    height: 100vh;
-    border-right: 1px solid #ddd;
-    padding: 25px 20px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    overflow-y: auto;
-}
+        /* ---------- SIDEBAR ---------- */
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            height: 100vh;
+            border-right: 1px solid #ddd;
+            padding: 25px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
 
-.sidebar .logo-section {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 35px;
-}
+        .sidebar .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
 
-.sidebar .logo-section img {
-    width: 42px;
-}
+        .sidebar .logo-section img {
+            width: 42px;
+        }
 
-.sidebar h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #05005C;
-}
+        .sidebar h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #05005C;
+        }
 
-.menu {
-    margin-top: 10px;
-}
+        .menu {
+            margin-top: 10px;
+        }
 
-.menu-item {
-    padding: 14px 15px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #05005C;
-    margin-bottom: 5px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
+        .menu-item {
+            padding: 14px 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #05005C;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
 
-.menu-item:hover {
-    background: #05005C;
-    color: #ffffff;
-}
+        .menu-item:hover {
+            background: #05005C;
+            color: #ffffff;
+        }
 
-.menu-item.active {
-    background: #05005C;
-    color: white;
-}
+        .menu-item.active {
+            background: #05005C;
+            color: white;
+        }
 
-/* ---------- MAIN CONTENT ---------- */
-.main {
-    margin-left: 260px;
-    padding: 25px 35px;
-    width: calc(100% - 260px);
-}
+        /* ---------- MAIN CONTENT ---------- */
+        .main {
+            margin-left: 260px;
+            padding: 25px 35px;
+            width: calc(100% - 260px);
+        }
 
-/* TOP BAR */
-.top-bar {
-    font-size: 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
+        /* TOP BAR */
+        .top-bar {
+            font-size: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
 
-.profile-btn img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    cursor: pointer;
-    border: 2px solid #05005C;
-}
+        .profile-btn img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #05005C;
+        }
 
-.search-bar input {
-    width: 100%;
-    padding: 15px 20px;
-    border-radius: 35px;
-    border: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    font-size: 16px;
-    outline: none;
-    margin-bottom: 25px;
-}
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 35px;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 25px;
+        }
 
-/* DASHBOARD GRID */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
+        /* DASHBOARD GRID */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
 
-/* LEFT & RIGHT COLUMNS */
-.left-column,
-.right-column {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
+        /* LEFT & RIGHT COLUMNS */
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
-/* UNIVERSAL BOX STYLE */
-.gamification-box,
-.recent-activity-box {
-    background: #fff;
-    padding: 20px;
-    border-radius: 14px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
-    width: 100%;
-}
+        /* UNIVERSAL BOX STYLE */
+        .gamification-box,
+        .recent-activity-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+            width: 100%;
+        }
 
-/* -------- BADGE DISPLAY -------- */
-.improved-badge {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    width: 100%;
-}
+        /* -------- BADGE DISPLAY -------- */
+        .improved-badge {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+        }
 
-.badge-icon img {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-}
+        .badge-icon img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
 
-.badge-details {
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
-}
+        .badge-details {
+            flex: 1;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-.level-info {
-    font-size: 20px;
-    font-weight: 700;
-    color: #00003A; /* dark navy like your sample */
-}
+        .level-info {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00003A;
+            /* dark navy like your sample */
+        }
 
-/* Progress bar */
-.progress-bar {
-    width: 100%;
-    background: #e6e6e6;
-    height: 10px;
-    border-radius: 8px;
-    margin: 8px 0;
-}
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            background: #e6e6e6;
+            height: 10px;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
 
-.progress {
-    height: 100%;
-    background: #05005C;
-    border-radius: 8px;
-}
+        .progress {
+            height: 100%;
+            background: #05005C;
+            border-radius: 8px;
+        }
 
-/* Percentage label */
-.progress-label {
-    font-size: 13px;
-    color: #6f6f6f;
-    margin-top: -2px;
-}
+        /* Percentage label */
+        .progress-label {
+            font-size: 13px;
+            color: #6f6f6f;
+            margin-top: -2px;
+        }
 
-/* RECENT ACTIVITY – MATCH GAMIFICATION BOX */
-.recent-activity-box {
-    background: #fff;
-    padding: 20px;
-    border-radius: 14px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
-    width: 100%;
-    color: #000;
-    text-align: left;
-}
+        /* RECENT ACTIVITY – MATCH GAMIFICATION BOX */
+        .recent-activity-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+            width: 100%;
+            color: #000;
+            text-align: left;
+        }
 
-.recent-activity-box h3 {
-    margin-bottom: 12px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #05005C;
-}
-
-
-/* GRID OF CARDS */
-.activity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 20px !important;   /* smaller gap between boxes */
-}
-
-/* INNER CARDS (white + border) */
-.activity-card {
-    background: #f8f9ff;
-    padding: 18px;
-    border-radius: 14px;
-    text-align: center;
-    border: 1px solid #d9dff5;
-    transition: transform 0.2s;
-}
-
-.activity-card:hover {
-    transform: scale(1.03);
-}
-
-.activity-number {
-    font-size: 28px;
-    font-weight: 700;
-    color: #003c8f;
-}
-
-.activity-label {
-    font-size: 14px;
-    margin-top: 6px;
-    color: #333;
-}
+        .recent-activity-box h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #05005C;
+        }
 
 
-/* -------- RESPONSIVE FIX -------- */
-@media (max-width: 900px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-}
+        /* GRID OF CARDS */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px !important;
+            /* smaller gap between boxes */
+        }
 
-/* ---------- TASK LIST ---------- */
-.task-item {
-    background: #f7f9ff;
-    padding: 12px 15px;
-    border-radius: 12px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-}
+        /* INNER CARDS (white + border) */
+        .activity-card {
+            background: #f8f9ff;
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #d9dff5;
+            transition: transform 0.2s;
+        }
 
-.task-item span {
-    font-size: 14px;
-    font-weight: 600;
-    color: #05005C;
-}
+        .activity-card:hover {
+            transform: scale(1.03);
+        }
 
-.task-btn {
-    background: #05005C;
-    color: white;
-    padding: 6px 14px;
-    border-radius: 12px;
-    border: none;
-    font-size: 12px;
-    cursor: pointer;
-}
+        .activity-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #003c8f;
+        }
 
-/* ---------- CATEGORY BOX ---------- */
-.category-box {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 18px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    margin-top: 30px;
-}
+        .activity-label {
+            font-size: 14px;
+            margin-top: 6px;
+            color: #333;
+        }
 
-.category-box h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #05005C;
-    margin-bottom: 15px;
-}
 
-.category-list {
-    display: flex;
-    justify-content: center;
-    gap: 70px;
-    flex-wrap: wrap;
-    padding: 10px 0;
-}
+        /* -------- RESPONSIVE FIX -------- */
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
-.category-item {
-    width: 120px;
-    height: 120px;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.10);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    transition: 0.2s;
-    text-align: center;
-}
+        /* ---------- TASK LIST ---------- */
+        .task-item {
+            background: #f7f9ff;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
 
-.category-item svg {
-    width: 42px;
-    height: 42px;
-}
+        .task-item span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #05005C;
+        }
 
-.category-item span {
-    font-size: 14px;
-    font-weight: 600;
-    color: #05005C;
-}
+        .task-btn {
+            background: #05005C;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+        }
 
-.category-item:hover {
-    background: #05005C;
-    transform: translateY(-4px);
-}
+        /* ---------- CATEGORY BOX ---------- */
+        .category-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
 
-.category-item:hover span,
-.category-item:hover svg {
-    color: white;
-    fill: white;
-}
+        .category-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #05005C;
+            margin-bottom: 15px;
+        }
 
-/* ---------- LATEST ITEMS CARDS ---------- */
-.latest {
-    margin-top: 30px;
-}
+        .category-list {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
 
-.latest h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #05005C;
-    margin-bottom: 15px;
-}
+        .category-item {
+            width: 120px;
+            height: 120px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
 
-.card-container {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
+        .category-item svg {
+            width: 42px;
+            height: 42px;
+        }
 
-.item-card {
-    width: 260px;
-    background: #ffffff;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
-    transition: 0.3s ease;
-    position: relative;
-}
+        .category-item span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #05005C;
+        }
 
-.item-card:hover {
-    transform: translateY(-5px);
-}
+        .category-item:hover {
+            background: #05005C;
+            transform: translateY(-4px);
+        }
 
-.item-image img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-}
+        .category-item:hover span,
+        .category-item:hover svg {
+            color: white;
+            fill: white;
+        }
 
-.available-tag {
-    background: #ddffe4;
-    color: #1d8a3b;
-    padding: 5px 12px;
-    font-size: 12px;
-    border-radius: 12px;
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-weight: 700;
-    border: 1px solid #32c957;
-}
+        /* ---------- LATEST ITEMS CARDS ---------- */
+        .latest {
+            margin-top: 30px;
+        }
 
-.item-content {
-    padding: 15px 18px;
-}
+        .latest h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #05005C;
+            margin-bottom: 15px;
+        }
 
-.item-content h4 {
-    color: #05005C;
-    font-size: 17px;
-    margin-bottom: 5px;
-}
+        .card-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
 
-.item-content p {
-    font-size: 13px;
-    color: #555;
-    margin: 3px 0;
-}
+        .item-card {
+            width: 260px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+            transition: 0.3s ease;
+            position: relative;
+        }
 
-.claim-btn {
-    width: 100%;
-    padding: 12px;
-    background: #05005C;
-    color: white;
-    border: none;
-    font-weight: 600;
-    font-size: 14px;
-    border-radius: 0 0 20px 20px;
-    cursor: pointer;
-}
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
 
-.claim-btn:hover {
-    background: #1a1a75;
-}
+        .item-image img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
 
-</style>
+        .available-tag {
+            background: #ddffe4;
+            color: #1d8a3b;
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 12px;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-weight: 700;
+            border: 1px solid #32c957;
+        }
+
+        .item-content {
+            padding: 15px 18px;
+        }
+
+        .item-content h4 {
+            color: #05005C;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .item-content p {
+            font-size: 13px;
+            color: #555;
+            margin: 3px 0;
+        }
+
+        .claim-btn {
+            width: 100%;
+            padding: 12px;
+            background: #05005C;
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 0 0 20px 20px;
+            cursor: pointer;
+        }
+
+        .claim-btn:hover {
+            background: #1a1a75;
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- SIDEBAR -->
-<div class="sidebar">
-    <div class="logo-section"> 
-        <img src="logo_TB.png" />
-        <h2>TrackBack</h2>
-    </div>
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="logo_TB.png" />
+            <h2>TrackBack</h2>
+        </div>
 
-    <div class="menu">
-        <div class="menu-item active" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
-        <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
-        <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
-        <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
-        <div class="menu-item" onclick="goTo('Notifications.html')">🔔 Notifications</div>
-        <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
-        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
-    </div>
-</div>
-
-
-
-<script>
-function goTo(page) {
-    window.location.href = page;
-}
-</script>
-
-<!-- MAIN CONTENT -->
-<div class="main">
-
-    <div class="top-bar">
-        <h2>Dashboard</h2>
-        <div class="profile-btn"  onclick="goTo('profile.html')">
-            <img src="" id="profilePath">
+        <div class="menu">
+            <div class="menu-item active" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
+            <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
+            <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
+            <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+            <div class="menu-item" onclick="goTo('Notifications.html')">🔔 Notifications</div>
+            <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
+            <div class="menu-item" onclick="logoutBtn()">🚪 Logout</div>
         </div>
     </div>
 
-    <div class="search-bar">
-        <input type="text" placeholder="Search lost items...">
-    </div>
+    <script>
+        function goTo(page) {
+            window.location.href = page;
+        }
+    </script>
 
-    <!-- DASHBOARD GRID -->
-    <div class="dashboard-grid">
+    <!-- MAIN CONTENT -->
+    <div class="main">
 
-        <!-- LEFT COLUMN -->
-        <div class="left-column">
+        <div class="top-bar">
+            <h2>Dashboard</h2>
+            <div class="profile-btn" onclick="goTo('profile.html')">
+                <img src="" id="profilePath">
+            </div>
+        </div>
 
-            <!-- BADGE BOX -->
-            <div class="gamification-box">
-                <h3>Your Badge & Level</h3>
+        <div class="search-bar">
+            <input type="text" placeholder="Search lost items...">
+        </div>
 
-                <div class="badge-display improved-badge">
-                    <div class="badge-icon">
-                        <img src="TopRescuerBadge.jpg" alt="Badge Icon">
-                    </div>
+        <!-- DASHBOARD GRID -->
+        <div class="dashboard-grid">
 
-                    <div class="badge-details">
-                        <div class="level-info">Level 3 — Explorer</div>
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
 
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 45%;"></div>
+                <!-- BADGE BOX -->
+                <div class="gamification-box">
+                    <h3>Your Badge & Level</h3>
+
+                    <div class="badge-display improved-badge">
+                        <div class="badge-icon">
+                            <img src="TopRescuerBadge.jpg" alt="Badge Icon">
                         </div>
 
-                        <p class="progress-label">45% to Level 4</p>
+                        <div class="badge-details">
+                            <div class="level-info">Level 3 — Explorer</div>
+
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%;"></div>
+                            </div>
+
+                            <p class="progress-label">45% to Level 4</p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- RECENT ACTIVITY -->
-            <div class="recent-activity-box">
-                <h3>Recent Activity</h3>
+                <!-- RECENT ACTIVITY -->
+                <div class="recent-activity-box">
+                    <h3>Recent Activity</h3>
 
-                <div class="activity-grid">
-                    <div class="activity-card">
-                        <div class="activity-number">12</div>
-                        <div class="activity-label">Items found<br>today</div>
+                    <div class="activity-grid">
+                        <div class="activity-card">
+                            <div class="activity-number">12</div>
+                            <div class="activity-label">Items found<br>today</div>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-number">4</div>
+                            <div class="activity-label">Items claimed<br>today</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- END LEFT COLUMN -->
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+                <!-- TASKS -->
+                <div class="gamification-box">
+                    <h3>Tasks to Earn Points</h3>
+
+                    <div class="task-item">
+                        <span>Report a lost item (+20 pts)</span>
+                        <button class="task-btn">Do Task</button>
                     </div>
 
-                    <div class="activity-card">
-                        <div class="activity-number">4</div>
-                        <div class="activity-label">Items claimed<br>today</div>
+                    <div class="task-item">
+                        <span>View 5 items (+10 pts)</span>
+                        <button class="task-btn">Do Task</button>
                     </div>
+
+                    <div class="task-item">
+                        <span>Update your profile (+5 pts)</span>
+                        <button class="task-btn">Do Task</button>
+                    </div>
+
+                    <div class="task-item">
+                        <span>Share a found item post (+15 pts)</span>
+                        <button class="task-btn">Do Task</button>
+                    </div>
+
+                    <div class="task-item">
+                        <span>Verify your email (+10 pts)</span>
+                        <button class="task-btn">Do Task</button>
+                    </div>
+
                 </div>
+            </div> <!-- END RIGHT COLUMN -->
+
+        </div> <!-- END GRID -->
+
+        <!-- CATEGORIES -->
+        <div class="category-box">
+            <h3>Browse by Category</h3>
+
+            <div class="category-list">
+
+                <!-- ID Cards -->
+                <div class="category-item" onclick="window.location.href='../Categories/IDCards.html'"
+                    style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 
+                    1.1.9 2 2 2h16c1.1 0 2-.9 
+                    2-2V6c0-1.1-.9-2-2-2zm-9 4h2v2h-2V8zm7 
+                    10H6v-1c0-1.66 3.33-2.5 5-2.5s5 
+                    .84 5 2.5v1zm0-6H6V6h12v6z" />
+                    </svg>
+                    <span>ID Cards</span>
+                </div>
+
+                <!-- Wallet / Bags -->
+                <div class="category-item" onclick="window.location.href='../Categories/wallets_bags.html'"
+                    style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                        <path d="M21 7H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 
+                            2h18a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm0 
+                            2v2H3V9h18zm-4 5a1 1 0 1 1 0-2 
+                            1 1 0 0 1 0 2z" />
+                    </svg>
+                    <span>Wallets / Bags</span>
+                </div>
+
+                <!-- Electronics -->
+                <div class="category-item" onclick="window.location.href='../Categories/Electronics.html'"
+                    style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                        <path d="M7 4h10a2 2 0 012 2v12a2 2 
+                    0 01-2 2H7a2 2 0 01-2-2V6a2 2 
+                    0 012-2zm5 15a1 1 0 100-2 1 1 
+                    0 000 2z" />
+                    </svg>
+                    <span>Electronics</span>
+                </div>
+
+                <!-- Keys -->
+                <div class="category-item" onclick="window.location.href='../Categories/Keys.html'"
+                    style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                        <path d="M16.5 4l-2.5 2h-4L7.5 
+                    4 4 6l2 5v9c0 .55.45 1 1 
+                    1h10c.55 0 1-.45 
+                    1-1v-9l2-5-3.5-2z" />
+                    </svg>
+                    <span>Keys</span>
+                </div>
+
+                <!-- Documents -->
+                <div class="category-item" onclick="window.location.href='../Categories/Documents.html'"
+                    style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 
+                            2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 
+                            2.5L18.5 9H14V4.5zM8 13h8v2H8v-2zm0 
+                            4h8v2H8v-2z" />
+                    </svg>
+                    <span>Documents</span>
+                </div>
+
+                <!-- Personal -->
+                <div class="category-item" onclick="window.location.href='../Categories/Personal.html'"
+                    style="cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
+                        <path d="M12 2a5 5 0 110 10 5 5 0 
+                    010-10zm0 12c-4.42 0-8 2.24-8 
+                    5v1h16v-1c0-2.76-3.58-5-8-5z" />
+                    </svg>
+                    <span>Personal</span>
+                </div>
+
             </div>
-
-        </div> <!-- END LEFT COLUMN -->
-
-
-        <!-- RIGHT COLUMN -->
-        <div class="right-column">
-
-            <!-- TASKS -->
-            <div class="gamification-box">
-                <h3>Tasks to Earn Points</h3>
-
-                <div class="task-item">
-                    <span>Report a lost item (+20 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
-
-                <div class="task-item">
-                    <span>View 5 items (+10 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
-
-                <div class="task-item">
-                    <span>Update your profile (+5 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
-
-                <div class="task-item">
-                    <span>Share a found item post (+15 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
-
-                <div class="task-item">
-                    <span>Verify your email (+10 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
-
-            </div>
-
-        </div> <!-- END RIGHT COLUMN -->
-        
-    </div> <!-- END GRID -->
-
-<!-- CATEGORIES -->
-<div class="category-box">
-    <h3>Browse by Category</h3>
-
-    <div class="category-list">
-
-        <!-- ID Cards -->
-        <div class="category-item"  onclick="window.location.href='../Categories/IDCards.html'" style="cursor: pointer;">
-
-            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 
-                1.1.9 2 2 2h16c1.1 0 2-.9 
-                2-2V6c0-1.1-.9-2-2-2zm-9 4h2v2h-2V8zm7 
-                10H6v-1c0-1.66 3.33-2.5 5-2.5s5 
-                .84 5 2.5v1zm0-6H6V6h12v6z"/>
-            </svg>
-            <span>ID Cards</span>
         </div>
 
-        <!-- Wallet / Bags -->
-        <div class="category-item" onclick="window.location.href='../Categories/wallets_bags.html'" style="cursor: pointer;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                <path d="M21 7H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 
-                        2h18a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm0 
-                        2v2H3V9h18zm-4 5a1 1 0 1 1 0-2 
-                        1 1 0 0 1 0 2z"/>
-            </svg>
-            <span>Wallets / Bags</span>
+        <!-- LATEST LOST ITEMS (dynamic) -->
+        <div class="latest">
+            <h3>Latest Lost Reports</h3>
+            <div class="card-container" id="latestLostContainer">
+                <!-- dynamic cards will be injected here -->
+            </div>
         </div>
 
+    </div> <!-- end .main -->
 
-        <!-- Electronics -->
-        <div class="category-item" onclick="window.location.href='../Categories/Electronics.html'" style="cursor: pointer;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                <path d="M7 4h10a2 2 0 012 2v12a2 2 
-                0 01-2 2H7a2 2 0 01-2-2V6a2 2 
-                0 012-2zm5 15a1 1 0 100-2 1 1 
-                0 000 2z"/>
-            </svg>
-            <span>Electronics</span>
-        </div>
+    <script type="module">
+        import { profilePath } from "../utils/user.js";
+        import { getAllFoundItems } from "../Controllers/Lost And Found Functions/FoundItems.js";
+        import { baseURL } from "../Controllers/baseURL.js"; // adjust path if your baseURL.js is elsewhere
+        import { requireUserSession, logout } from "../utils/session.js";
 
-        <!-- Keys -->
-        <div class="category-item"onclick="window.location.href='../Categories/Keys.html'" style="cursor: pointer;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                <path d="M16.5 4l-2.5 2h-4L7.5 
-                4 4 6l2 5v9c0 .55.45 1 1 
-                1h10c.55 0 1-.45 
-                1-1v-9l2-5-3.5-2z"/>
-            </svg>
-            <span>Keys</span>
-        </div>
+        // Redirects away if not a normal user
+        requireUserSession();
 
-        <!-- Documents -->
-        <div class="category-item"onclick="window.location.href='../Categories/Documents.html'" style="cursor: pointer;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 
-                        2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 
-                        2.5L18.5 9H14V4.5zM8 13h8v2H8v-2zm0 
-                        4h8v2H8v-2z"/>
-            </svg>
-            <span>Documents</span>
-        </div>
-
-        <!-- Personal -->
-        <div class="category-item" onclick="window.location.href='../Categories/Personal.html'" style="cursor: pointer;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="#05005C" viewBox="0 0 24 24">
-                <path d="M12 2a5 5 0 110 10 5 5 0 
-                010-10zm0 12c-4.42 0-8 2.24-8 
-                5v1h16v-1c0-2.76-3.58-5-8-5z"/>
-            </svg>
-            <span>Personal</span>
-        </div>
-
-    </div>
-</div>
+        window.logoutBtn = function () {
+            if (confirm("Do you wish to continue?")) {
+                logout();                      // just clears token + user
+                window.location.href = "LogInPage.html"; // you control redirect
+            }
+        };
 
 
-    <!-- LATEST LOST ITEMS -->
-    <div class="latest">
-        <h3>Latest Lost Reports</h3>
+        // set profile picture
+        const profilePathDisplay = document.querySelector("#profilePath");
+        profilePathDisplay.src = profilePath ?? "../../uploads/default.png";
 
-        <div class="card-container">
+        // map CategoryID -> readable name
+        const CATEGORY_MAP = {
+            "1": "ID Cards",
+            "2": "Wallets / Bags",
+            "3": "Electronics",
+            "4": "Clothing",
+            "5": "Documents",
+            "6": "Personal",
+        };
 
-            <!-- Card 1 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
+        function formatTimeAgo(dateString) {
+            if (!dateString) return "";
+            const date = new Date(dateString);
+            if (isNaN(date)) return "";
+
+            const diffMs = Date.now() - date.getTime();
+            const diffMin = Math.floor(diffMs / 60000);
+            if (diffMin < 1) return "just now";
+            if (diffMin < 60) return `${diffMin} min${diffMin === 1 ? "" : "s"} ago`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `${diffHr} hr${diffHr === 1 ? "" : "s"} ago`;
+            const diffDay = Math.floor(diffHr / 24);
+            return `${diffDay} day${diffDay === 1 ? "" : "s"} ago`;
+        }
+
+        async function loadLatestItems() {
+            const container = document.getElementById("latestLostContainer");
+            container.innerHTML = "<p>Loading latest reports...</p>";
+
+            const result = await getAllFoundItems();
+
+            if (!result.success) {
+                container.innerHTML = `<p style="color:red;">${result.message || "Failed to load items."}</p>`;
+                return;
+            }
+
+            // depending on your success() response: { success:true, data: items }
+            const items = result.data.data || result.data;
+
+            if (!items || items.length === 0) {
+                container.innerHTML = "<p>No lost items reported yet.</p>";
+                return;
+            }
+
+            container.innerHTML = "";
+
+            const backendRoot = baseURL;
+
+            items.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "item-card";
+
+                const categoryName = CATEGORY_MAP[String(item.CategoryID)] || "Unknown";
+                const timeAgo = formatTimeAgo(item.DateReported);
+
+                // if PhotoPath is "/uploads/xxx", prepend backendRoot
+                const imgSrc = item.PhotoPath
+                    ? (item.PhotoPath.startsWith("http")
+                        ? item.PhotoPath
+                        : `${backendRoot}${item.PhotoPath}`)
+                    : "BackgroundTB.jpg";
+
+                card.innerHTML = `
+                <span class="available-tag">${item.Status || "Available"}</span>
+                <div class="item-image">
+                    <img src="${imgSrc}" alt="Found item">
+                </div>
                 <div class="item-content">
-                    <h4>School ID</h4>
-                    <p>Category: ID Cards</p>
-                    <p>📍 Canteen</p>
-                    <p>📅 4 hrs ago</p>
+                    <h4>${item.Description || "Lost Item"}</h4>
+                    <p>Category: ${categoryName}</p>
+                    <p>📍 ${item.LocationFound || "Unknown location"}</p>
+                    <p>📅 ${timeAgo}</p>
                 </div>
                 <button class="claim-btn">Claim Request</button>
-            </div>
+            `;
 
-            <!-- Card 2 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Smart Watch</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Library</p>
-                    <p>📅 2 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
+                container.appendChild(card);
+            });
+        }
 
-            <!-- Card 3 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Black Backpack</h4>
-                    <p>Category: Bags</p>
-                    <p>📍 Gym</p>
-                    <p>📅 1 hr ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Notebook</h4>
-                    <p>Category: Books</p>
-                    <p>📍 Room 201</p>
-                    <p>📅 30 mins ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Jacket</h4>
-                    <p>Category: Clothing</p>
-                    <p>📍 Parking Area</p>
-                    <p>📅 5 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Calculator</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Science Building</p>
-                    <p>📅 3 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Cellphone</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Science Building</p>
-                    <p>📅 5 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 8 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Tablet</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Library</p>
-                    <p>📅 1 hr ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-
-
-
-
-        </div>
-    </div>
-</div>
-<script type="module">
-    import { profilePath } from "../utils/user.js";
-    const profilePathDisplay = document.querySelector("#profilePath")
-
-    profilePath != null ? profilePathDisplay.src = profilePath : profilePathDisplay.src = "../../uploads/default.png"
-</script>
+        loadLatestItems();
+    </script>
 </body>
+
 </html>
