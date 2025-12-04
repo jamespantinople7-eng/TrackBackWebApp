@@ -192,7 +192,7 @@ body {
   /* Optional: keep white text on hover */
   color: #fff;
 }
-  .btn.ghost{background:#fff;border:1px solid #e6e8f5;color:var(--accent)}
+  .btn.ghost{background:grayscale#fff;border:1px solid #e6e8f5;color:var(--accent)}
   .btn.warn{background:var(--danger);color:#fff}
 .btn.warn:hover {
   background: red;
@@ -539,7 +539,16 @@ document.getElementById('logoutBtn').addEventListener('click', function(){
         reverseButtons: true
     }).then((result) => {
         if(result.isConfirmed){
-            window.location.href = 'LandingPage.html'; // redirect to landing page
+            // Show a success alert first
+            Swal.fire({
+                title: 'Logged out successfully!',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                // Redirect after alert closes
+                window.location.href = 'LandingPage.html';
+            });
         }
     });
 });
