@@ -183,11 +183,10 @@
     </div>
 
     <nav class="nav" aria-label="Main navigation">
-      <div class="item">🏠 Dashboard</div>
+      <div class="item" onclick="goTo('../trackback_A/Dashboard.html')">🏠 Dashboard</div>
       <div class="item">📦 My Lost Items</div>
-      <div class="item">📤 Report Lost Item</div>
-      <div class="item">📥 Report Found Item</div>
-      <div class="item">📨 Claim Request</div>
+      <div class="item" onclick="goTo('../trackback_A/ReportLostItem.html')">📤 Report Lost Item</div>
+      <div class="item" onclick="goTo('../trackback_A/ReportFoundItem.html')">📥 Report Found Item</div>
       <div class="item">🔔 Notifications</div>
       <div class="item active">⚙️ Settings</div>
       <div class="item">🚪 Logout</div>
@@ -458,6 +457,12 @@
     alert('Account deleted (demo). In real app, perform server call and redirect).');
   });
 
+</script>
+
+<script>
+function goTo(page) {
+    window.location.href = page;
+}
 </script>
 
 </body>

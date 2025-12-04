@@ -317,16 +317,16 @@ nav a.active{
     <div class="profile-card">
 
       <div class="avatar">
-        <img src="profilepic.jpg">
+        <img src="../../uploads/default.png" id="profilePath">
       </div>
 
-      <div class="name">ASHLY NICLE MAMITES</div>
+      <div class="name" id="name">John Doe</div>
       <div class="role">💠 Helper</div>
       <div class="quote">“Honesty is the best policy”</div>
 
       <div class="contact-list">
-        📧 <a href="mailto:mamitestnickol@gmail.com">mamitestnickol@gmail.com</a><br>
-        📅 January 11, 2005
+        📧 <a href="mailto:mamitestnickol@gmail.com" id="email">mamitestnickol@gmail.com</a><br>
+        📅 <span id="bday">January 11, 2005</span>
       </div>
 
       <button class="edit-profile">✏ Edit Profile</button>
@@ -411,6 +411,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(()=>{ bar.style.width="50%"; },300);
 });
 </script>
+<script type="module">
+    import { profilePath, name, email, bday, formatBday } from "../utils/user.js";
+    const profilePathDisplay = document.querySelector("#profilePath")
+    const nameDisplay = document.querySelector("#name")
+    const emailDisplay = document.querySelector("#email")
+    const bdayDisplay = document.querySelector("#bday")
 
+    profilePath != null ? profilePathDisplay.src = profilePath : profilePathDisplay.src = "../../uploads/default.png"
+    name != null ? nameDisplay.innerHTML = name : nameDisplay.innerHTML = "John Doe"
+    email != null ? emailDisplay.innerText = email : emailDisplay.innerText = "johndoe@gmail.com"
+    email != null ? emailDisplay.href = email : emailDisplay.href = "johndoe@gmail.com"
+    bday != null ? bdayDisplay.innerText = formatBday(bday) : bdayDisplay.innerText = "January 11, 2005"
+</script>
 </body>
 </html>

@@ -12,6 +12,7 @@ const User = sequelize.define("User", {
   PasswordHash: DataTypes.STRING(255),
   BirthDate: DataTypes.DATE,
   Role: DataTypes.STRING(50),
+  ProfilePath: DataTypes.STRING(255),
 }, {
   tableName: "users",
   timestamps: false,
