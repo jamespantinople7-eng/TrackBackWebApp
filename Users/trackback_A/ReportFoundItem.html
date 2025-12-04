@@ -293,7 +293,7 @@ function goTo(page) {
                     <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png">
                     <p>Click or drag image here<br><small>(Clear photo helps confirm ownership)</small></p>
                 </div>
-
+                
                 <input type="file" id="uploadInput" accept="image/*" style="display:none;">
 
                 <div class="preview-box" id="previewBox">
@@ -310,39 +310,37 @@ function goTo(page) {
             <!-- STEP 2 -->
             <div id="step2" class="hidden">
 
-                <label>Category *</label>
-                <select required>
-                    <option disabled selected>Select Category</option>
-                    <option>ID / Cards</option>
-                    <option>Electronics</option>
-                    <option>Clothing</option>
-                    <option>Bags</option>
-                    <option>Accessories</option>
-                    <option>Personal</option>
-                </select>
+  <label>Category *</label>
+  <select id="category" required>
+      <option value="" disabled selected>Select Category</option>
+      <option value="1">ID / Cards</option>
+      <option value="3">Electronics</option>
+      <option value="4">Clothing</option>
+      <option value="2">Bags</option>
+      <option value="6">Personal</option>
+  </select>
 
-                <label>Description of Found Item *</label>
-                <input type="text" placeholder="Describe the item you found" required>
+  <label>Description of Found Item *</label>
+  <input id="description" type="text" placeholder="Describe the item you found" required>
 
-                <label>Where did you find it? *</label>
-                <input type="text" placeholder="Enter exact location" required>
+  <label>Where did you find it? *</label>
+  <input id="locationFound" type="text" placeholder="Enter exact location" required>
 
-                <label>Date Found *</label>
-                <input type="date" required>
+  <label>Date Found *</label>
+  <input id="dateFound" type="date" required>
 
-                <label>Where can the owner claim it? *</label>
-                <input type="text" placeholder="Example: CTU Argao Campus Guard House" required>
+  <label>Where can the owner claim it? *</label>
+  <input id="claimLocation" type="text" placeholder="Example: CTU Argao Campus Guard House" required>
 
-                <label>Your Contact (optional)</label>
-                <input type="text" placeholder="Phone, email, etc.">
+  <label>Your Contact (optional)</label>
+  <input id="contactInfo" type="text" placeholder="Phone, email, etc.">
 
-                <div class="buttons">
-                    <button class="back-btn" id="backToStep1">Back</button>
-                    <button class="submit-btn" id="submitReport">Submit Report</button>
+  <div class="buttons">
+      <button class="back-btn" id="backToStep1">Back</button>
+      <button class="submit-btn" id="submitFound">Submit Report</button>
+  </div>
 
-                </div>
-
-            </div>
+</div>
 
         </div>
     </div>
@@ -352,7 +350,7 @@ function goTo(page) {
 <!-- ========================================================= -->
 <!-- ======================= SCRIPT ========================== -->
 <!-- ========================================================= -->
-<script>
+<!-- <script>
 // STEP SWITCHING
 const step1 = document.getElementById("step1");
 const step2 = document.getElementById("step2");
@@ -434,16 +432,134 @@ removeImg.onclick = () => {
     previewBox.style.display = "none";
     uploadArea.style.display = "block";
 };
-document.getElementById("submitReport").onclick = (e) => {
-    e.preventDefault(); 
+</script> -->
+<script type="module">
+import { reportFoundItem } from "../Controllers/Lost And Found Functions/FoundItems.js";
+// If you get an error about the import path, rename the folder to remove spaces
+// or use "Lost%20And%20Found%20Functions" in the path.
 
-    Swal.fire({
-        title: "Reported Successfully",
-    
-        icon: "success"
-    });
+// STEP SWITCHING
+const step1 = document.getElementById("step1");
+const step2 = document.getElementById("step2");
+const step1Circle = document.getElementById("step1Circle");
+const step2Circle = document.getElementById("step2Circle");
+
+document.getElementById("toStep2").onclick = () => {
+  step1.classList.add("hidden");
+  step2.classList.remove("hidden");
+  step1Circle.classList.remove("active");
+  step2Circle.classList.add("active");
 };
 
+document.getElementById("backToStep1").onclick = () => {
+  step2.classList.add("hidden");
+  step1.classList.remove("hidden");
+  step2Circle.classList.remove("active");
+  step1Circle.classList.add("active");
+};
+
+// IMAGE UPLOAD FUNCTIONALITY
+const uploadArea = document.getElementById("uploadArea");
+const uploadInput = document.getElementById("uploadInput");
+const previewBox = document.getElementById("previewBox");
+const previewImg = document.getElementById("previewImg");
+const removeImg = document.getElementById("removeImg");
+
+// Show preview
+function handleFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please upload an image file.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    previewImg.src = reader.result;
+    previewBox.style.display = "block";
+    uploadArea.style.display = "none";
+  };
+  reader.readAsDataURL(file);
+}
+
+// Click → open picker
+uploadArea.onclick = () => uploadInput.click();
+
+// Normal file select
+uploadInput.addEventListener("change", () => {
+  const file = uploadInput.files[0];
+  handleFile(file);
+});
+
+// Drag & drop
+uploadArea.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  uploadArea.classList.add("dragover");
+});
+
+uploadArea.addEventListener("dragleave", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  uploadArea.classList.remove("dragover");
+
+  const file = e.dataTransfer.files[0];
+  uploadInput.files = e.dataTransfer.files; // so we can read it on submit
+  handleFile(file);
+});
+
+// Remove image
+removeImg.onclick = () => {
+  uploadInput.value = "";
+  previewBox.style.display = "none";
+  uploadArea.style.display = "block";
+};
+
+// SUBMIT FOUND ITEM
+document.getElementById("submitFound").addEventListener("click", async (e) => {
+  e.preventDefault();
+
+  const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value.trim();
+  const locationFound = document.getElementById("locationFound").value.trim();
+  const contactInfo = document.getElementById("contactInfo").value.trim();
+  const dateFound = document.getElementById("dateFound").value;
+  const claimLocation = document.getElementById("claimLocation").value.trim();
+  const file = uploadInput.files[0];
+
+  if (!category || !description || !locationFound) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const payload = {
+    file,                     // actual image file → "photo" in FormData
+    CategoryID: category,
+    Description: description,
+    LocationFound: locationFound,
+    ContactInfo: contactInfo || "",
+    DateFound: dateFound || "",
+    ClaimLocation: claimLocation || "",
+  };
+
+  const result = await reportFoundItem(payload);
+
+  if (!result.success) {
+    alert(result.message || "Failed to submit report.");
+    return;
+  }
+
+  alert("Found item reported successfully!");
+  window.location.href = "../Lost And Found Functions/MyLostItem.html";
+});
 </script>
+
+
 </body>
 </html>

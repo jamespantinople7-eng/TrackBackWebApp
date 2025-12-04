@@ -486,22 +486,32 @@ document.querySelector("form").addEventListener("submit", async function (e) {
 
   const result = await loginUser(credentials);
 
-  if (!result.success) {
-    Swal.fire({
-      title: "Login Failed",
-      text: result.message,
-      icon: "error"
-    });
-    return;
-  }
-
+if (!result.success) {
   Swal.fire({
-    title: "Login Successful!",
-    text: "Redirecting to your dashboard...",
-    icon: "success"
-  }).then(() => {
-    window.location.href = "dashboard.html";
+    title: "Login Failed",
+    text: result.message,
+    icon: "error"
   });
+  return;
+}
+
+const { user } = result; // we returned { success, token, user }
+
+Swal.fire({
+  title: "Login Successful!",
+  text: "Redirecting to your dashboard...",
+  icon: "success"
+}).then(() => {
+  if (user.Role === "Admin") {
+    // admin dashboard
+    window.location.href = "../../Admin/AdminDashboard.html";
+    // or relative: window.location.href = "../Admin/AdminDashboard.html";
+  } else {
+    // normal user dashboard
+    window.location.href = "dashboard.html";
+  }
+});
+
 
 });
 
