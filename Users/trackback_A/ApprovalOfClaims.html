@@ -59,7 +59,7 @@
   .topbar {
     display:flex;align-items:center;gap:18px;margin-bottom:18px;
   }
-  .back-btn{font-size:26px;color:var(--nav-blue);cursor:pointer}
+ 
   .page-title{font-size:30px;font-weight:700}
 
   /* approval wrapper */
@@ -104,7 +104,7 @@
   .btn{
     padding:8px 12px;border-radius:8px;border:0;font-weight:700;cursor:pointer;font-size:13px;
   }
-  .btn.cancel{background:#eef0ff;color:var(--nav-blue);border:1px solid rgba(5,0,92,0.06)}
+ 
   .btn.view{background:var(--nav-blue);color:#fff}
   .btn.approve{background:#dff3e7;color:var(--accent);border:1px solid rgba(36,179,84,0.08)}
   .btn.reject{background:#ffecec;color:var(--danger);border:1px solid rgba(214,49,49,0.06)}
@@ -142,6 +142,32 @@
     .modal-grid{grid-template-columns:1fr}
     .card-compare img{height:180px}
   }
+
+/* TOP BAR (EXACT FROM DASHBOARD) */
+.top-bar {
+    font-size: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.top-bar h2 {
+    color: #05005C;
+}
+
+/* PROFILE BUTTON (EXACT FROM DASHBOARD) */
+.profile-btn img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #05005C;
+}
+
+
+
+
 </style>
 </head>
 <body>
@@ -165,10 +191,13 @@
 
 <!-- MAIN -->
 <div class="main">
-  <div class="topbar">
-    <div class="back-btn" onclick="history.back()">←</div>
-    <div class="page-title">Approval</div>
-  </div>
+    <div class="top-bar">
+        <h2>Approval</h2>
+
+        <div class="profile-btn" onclick="goTo('profile.html')">
+            <img src="profilePic.jpg" id="profilePath">
+        </div>
+    </div>
 
   <div class="approval-wrapper">
     <div class="tabs">
@@ -344,12 +373,10 @@ function renderItemsFound(){
 /* -------------------------
    Utilities & small helpers
    ------------------------- */
-function statusIcon(s){
-  if(s==='pending') return '🕒';
-  if(s==='approved') return '✔';
-  if(s==='rejected') return '✖';
-  return '';
+function statusIcon(s) {
+  return "";
 }
+
 function caps(s){ return (s||'').toString().charAt(0).toUpperCase() + (s||'').toString().slice(1); }
 function escapeHtml(str){ return (''+str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
@@ -422,6 +449,15 @@ const modalGrid = document.getElementById('modal-grid');
 const modalActions = document.getElementById('modal-actions');
 const modalClose = document.getElementById('modal-close');
 
+
+
+
+
+
+
+
+
+
 function openModal(id){
   const rec = itemsIFound.find(x=>x.id===id);
   if(!rec) return;
@@ -480,6 +516,15 @@ function openModal(id){
   modalBackdrop.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
 }
+
+
+
+
+
+
+
+
+
 
 function closeModal(){
   modalBackdrop.style.display = 'none';
