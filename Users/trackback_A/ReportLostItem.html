@@ -6,6 +6,7 @@
 <title>TrackBack — Report Lost Item</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
 
@@ -329,7 +330,8 @@ function goTo(page) {
 
                 <div class="buttons">
                     <button class="back-btn" id="backToStep1">Back</button>
-                    <button class="submit-btn">Submit Report</button>
+                    <button class="submit-btn" id="submitLostReport">Submit Report</button>
+
                 </div>
 
             </div>
@@ -390,6 +392,14 @@ removeImg.onclick = () => {
     uploadInput.value = "";
     previewBox.style.display = "none";
     uploadArea.style.display = "block";
+};
+document.getElementById("submitLostReport").onclick = (e) => {
+    e.preventDefault(); // prevents default form submission
+
+    Swal.fire({
+        title: "Reported Successfully",
+        icon: "success"
+    });
 };
 
 </script>
