@@ -118,7 +118,7 @@ nav a.active{
 /* ===================== LOGIN WRAPPER ========================= */
 .login-wrapper{
   width: 100%;
-  margin-top: 130px; /* push down for navbar */
+  margin-top: 126px; /* push down for navbar */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -185,6 +185,8 @@ nav a.active{
 .top-link{
   text-align: right;
   font-size: 14px;
+  margin-top: 10px;
+  margin-right: 110px;
 }
 
 .top-link a{
@@ -199,6 +201,7 @@ nav a.active{
   font-size: 32px;
   font-weight: 700;
   color: #05005C;
+   margin-left:125px;
 }
 
 /* INPUTS */
@@ -271,6 +274,44 @@ nav a.active{
 .fb{ background: #3b5998; }
 .twitter{ background: #1da1f2; }
 
+.forgot-container {
+  width: 100%;
+  text-align: right;   /* right-align by default (same as before) */
+  margin-top: 5px;
+  margin-bottom: 10px;
+  margin-left: -220px;
+}
+.password-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.show-pass {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.forgot-link a {
+  font-size: 14px;
+  color: #05005C;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-link a:hover {
+  text-decoration: underline;
+}
+.login-btn:hover{
+  background: #0a0a95;
+}
+button:hover{
+  background: #0a0a95 !important;
+}
+
 </style>
 </head>
 
@@ -301,7 +342,7 @@ nav a.active{
 
     <div class="left-panel">
       <div class="left-content">
-        <img src="white_logo.png">
+        <img src="white_logo.png" alt = "logo">
         <h2>Welcome Back!</h2>
         <p>Log in and continue tracking lost and found items.</p>
       </div>
@@ -324,21 +365,22 @@ nav a.active{
           <input type="password" id="password" placeholder="Password" required>
         </div>
 
-        <div class="show-pass">
-          <div>
-            <input type="checkbox" onclick="togglePass()">
-            <label>Show Password</label>
-          </div>
-          <a href="ForgotPassword.html">Forgot Password?</a>
-        </div>
+<div class="password-options">
+  <div class="show-pass">
+    <input type="checkbox" onclick="togglePass()">
+    <label>Show Password</label>
+  </div>
 
-        <p class="top-link">
+  <div class="forgot-link">
+    <a href="ForgotPassword.html">Forgot Password?</a>
+  </div>
+</div>
+
+        <button class="login-btn">Log In</button>
+       <p class="top-link">
           Don't have an account?
           <a href="SignUpPage.html">Create one</a>
         </p>
-
-        <button class="login-btn">Log In</button>
-
         <div class="or">Or with</div>
 
         <div class="social-icons">
@@ -396,8 +438,14 @@ document.querySelector("form").addEventListener("submit", async function (e) {
   });
 
 });
-</script>
 
+</script>
+<script>
+function togglePass() {
+  const pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
 
 
 </body>
