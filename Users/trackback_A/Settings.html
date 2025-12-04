@@ -1,13 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>TrackBack — Settings</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrackBack — Template</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* ---------- GLOBAL ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    display: flex;
+}
+
+/* ---------- SIDEBAR (EXACT FROM DASHBOARD) ---------- */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    height: 100vh;
+    border-right: 1px solid #ddd;
+    padding: 25px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.sidebar .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.sidebar .logo-section img {
+    width: 42px;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
+}
+
+.menu {
+    margin-top: 10px;
+}
+
+.menu-item {
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #05005C;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background: #05005C;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    background: #05005C;
+    color: white;
+}
+
+.main {
+    margin-left: 260px;
+    padding: 25px 35px;
+    width: calc(100% - 260px);
+}
+
+/* TOP BAR (EXACT FROM DASHBOARD) */
+.top-bar {
+    font-size: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.top-bar h2 {
+    color: #05005C;
+}
+
+/* PROFILE BUTTON (EXACT FROM DASHBOARD) */
+.profile-btn img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #05005C;
+}
+
   :root{
     --accent:#05005C;         /* deep indigo used across app */
     --muted:#f5f7ff;         /* page background (matched to screenshot) */
@@ -29,60 +125,6 @@
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
   }
-
-  /* ---------- SIDEBAR ---------- */
-  .sidebar{
-    position:fixed;
-    left:0;top:0;
-    width:270px;
-    height:100vh;
-    background:#fff;
-    border-right:1px solid #e6e9f6;
-    padding:28px 18px;
-  }
-  .logo{
-    display:flex;
-    gap:12px;
-    align-items:center;
-    margin-bottom:28px;
-  }
-  .logo img{width:44px}
-  .logo h2{font-size:20px;color:var(--accent);font-weight:800}
-  .nav{margin-top:8px}
-  .nav .item{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:12px 14px;
-    border-radius:10px;
-    color:#333;
-    font-weight:600;
-    cursor:pointer;
-    margin-bottom:8px;
-  }
-  .nav .item.active, .nav .item:hover{
-    background:var(--accent); color:#fff;
-  }
-
-  /* ---------- MAIN ---------- */
-  .main{
-    margin-left:270px;
-    padding:36px 48px;
-    min-height:100vh;
-  }
-
-  .topbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:26px;
-  }
-  .topbar h1{font-size:34px;color:var(--accent);margin:0}
-  .topbar .profile{
-    width:54px;height:54px;border-radius:50%;
-    overflow:hidden;border:3px solid var(--accent);
-  }
-  .topbar .profile img{width:100%;height:100%;object-fit:cover}
 
   /* ---------- SETTINGS CARD (matches Report Lost Item card) ---------- */
   .card-wrap{display:flex;justify-content:center}
@@ -171,34 +213,39 @@
   body.dark input, body.dark select{background:#071026;color:#dfe6ff;border:1px solid rgba(255,255,255,0.04)}
   body.dark .sidebar{background:#060625;color:#fff}
   body.dark .logo h2{color:#fff}
+
 </style>
+
 </head>
 <body>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar" aria-label="Sidebar">
-    <div class="logo">
-      <img src="logo_TB.png" alt="logo">
-      <h2>TrackBack</h2>
+<!-- SIDEBAR (EXACT) -->
+<div class="sidebar">
+    <div class="logo-section"> 
+        <img src="logo_TB.png" />
+        <h2>TrackBack</h2>
     </div>
 
-    <nav class="nav" aria-label="Main navigation">
-      <div class="item" onclick="goTo('../trackback_A/Dashboard.html')">🏠 Dashboard</div>
-      <div class="item">📦 My Lost Items</div>
-      <div class="item" onclick="goTo('../trackback_A/ReportLostItem.html')">📤 Report Lost Item</div>
-      <div class="item" onclick="goTo('../trackback_A/ReportFoundItem.html')">📥 Report Found Item</div>
-      <div class="item">🔔 Notifications</div>
-      <div class="item active">⚙️ Settings</div>
-      <div class="item">🚪 Logout</div>
-    </nav>
-  </aside>
+    <div class="menu">
+        <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
+        <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
+        <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
+        <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+        <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
+        <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
+        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
+    </div>
+</div>
 
-  <!-- MAIN -->
-  <main class="main">
+<!-- MAIN WRAPPER -->
+<div class="main">
 
-    <div class="topbar">
-      <h1>Settings</h1>
-      <div class="profile"><img src="profilePic.jpg" alt="profile"></div>
+    <div class="top-bar">
+        <h2>Settings</h2>
+
+        <div class="profile-btn" onclick="goTo('profile.html')">
+            <img src="profilePic.jpg" id="profilePath">
+        </div>
     </div>
 
     <div class="card-wrap">
@@ -459,8 +506,10 @@
 
 </script>
 
+</div>
+
 <script>
-function goTo(page) {
+function goTo(page){
     window.location.href = page;
 }
 </script>
