@@ -21,19 +21,22 @@ body {
   overflow-x: hidden;
 }
     /* HEADER */
-    header {
+header {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 70px;       
-  padding: 40px;     
+  padding: 20px 40px;  
   background: white;
   border-bottom: 1px solid #ddd;
-  position: sticky;
+  
+  position: fixed;   /* FIXED NAVBAR */
   top: 0;
-  z-index: 10;
+  left: 0;
+  z-index: 1000;
 }
+
 
 .logo {
   height: 100px; 
@@ -60,14 +63,18 @@ body {
   display: flex;
   gap: 40px;
 }
-
+.nav a:hover {
+  color: #05005C;                /* ADD */
+}
 .nav a {
   text-decoration: none;
   color: #000;
   font-weight: 600;
   position: relative;
 }
-
+.nav a.active {
+  color: #05005C;                /* optional: active link stays colored */
+}
 .nav a.active::after,
 .nav a:hover::after {
   content: "";
@@ -77,6 +84,17 @@ body {
   position: absolute;
   left: 0;
   bottom: -5px;
+  border-radius: 2px;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #05005C;
+  transition: width 0.25s ease;
   border-radius: 2px;
 }
 
@@ -645,10 +663,13 @@ html {
 
 <!-- HEADER -->
 <header>
-  <div class="logo">
+<div class="logo">
+  <a href="LandingPage.html">
     <img src="logo_TB.png" alt="logo">
-    <h2>TrackBack</h2>
-  </div>
+  </a>
+  <h2>TrackBack</h2>
+</div>
+
 
   <nav class="nav">
     <a href="#">HOME</a>
@@ -661,12 +682,6 @@ html {
   </div>
 </header>
 
-<!-- MOBILE MENU -->
-<div class="mobile-nav" id="mobile-nav">
-  <a href="#">HOME</a>
-  <a href="#about">ABOUT US</a>
-  <a href="#contact">CONTACT</a>
-</div>
 
 <!-- HERO SECTION -->
 <section class="hero">
@@ -961,6 +976,53 @@ function toggleMenu() {
   document.getElementById("mobile-nav").classList.toggle("show");
 }
 </script>
+<script>
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById("mobile-nav").classList.toggle("show");
+}
+
+// CLOSE MOBILE MENU WHEN LINK IS CLICKED
+document.querySelectorAll(".mobile-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mobile-nav").classList.remove("show");
+  });
+});
+
+// ACTIVE NAVBAR ON SCROLL
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll("header nav a, .mobile-nav a");
+
+function activateNav() {
+  let current = "";
+
+  sections.forEach(section => {
+    const top = section.offsetTop - 130; // adjust based on header height
+    const height = section.clientHeight;
+
+    if (scrollY >= top && scrollY < top + height) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+
+    if (current && link.getAttribute("href") === `#${current}`) {
+      link.classList.add("active");
+    }
+
+    // Special case: HOME (top of page)
+    if (scrollY < 300 && link.getAttribute("href") === "#") {
+      link.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", activateNav);
+activateNav();
+</script>
+
 
 </body>
 </html>

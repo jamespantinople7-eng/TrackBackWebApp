@@ -21,63 +21,79 @@ body{
 }
 
 /* ===================== NAVBAR ========================= */
-header{
+/* ---------------- HEADER / NAVBAR (Copied from SignUp Page) ---------------- */
+header {
   width: 100%;
-  padding: 18px 50px;
-  background: white;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-  position: fixed;
+  align-items: center;
+  height: 70px;       
+  padding: 20px 40px;  
+  background: white;
+  border-bottom: 1px solid #ddd;
+  
+  position: fixed;   /* FIXED NAVBAR */
   top: 0;
   left: 0;
-  z-index: 10;
+  z-index: 1000;
 }
 
-.logo{
+
+.logo {
+  height: 100px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.logo img{
-  height: 40px;
+.logo img {
+  margin-top: 5px;
+  height: 60px;
+  width: auto;
 }
 
-.logo h2{
+.logo h2 {
   font-size: 22px;
   font-weight: 700;
   color: #05005C;
 }
 
-nav{
+nav {
   display: flex;
-  gap: 30px;
+  gap: 40px;
 }
 
-nav a{
+/* NAV UNDERLINE HOVER + ACTIVE */
+nav a {
   text-decoration: none;
+  color: #000;
   font-weight: 600;
-  color: #05005C;
-  font-size: 15px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: .2s;
+  position: relative;
 }
 
-nav a:hover{
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
   background: #05005C;
-  color: white;
+  transition: width 0.25s ease;
+  border-radius: 2px;
 }
 
-nav a.active{
+nav a.active::after,
+nav a:hover::after {
+  width: 100%;
+  height: 3px;
   background: #05005C;
-  color: white;
+  bottom: -5px;
 }
 
-/* Hamburger menu */
-.hamburger{
+
+/* Hamburger Menu */
+.hamburger {
   width: 28px;
   height: 20px;
   display: none;
@@ -86,16 +102,16 @@ nav a.active{
   cursor: pointer;
 }
 
-.hamburger span{
+.hamburger span {
   display: block;
   height: 4px;
   background: #05005C;
   border-radius: 10px;
 }
 
-/* Mobile menu */
+/* Responsive */
 @media(max-width:850px){
-  nav{
+  nav {
     position: absolute;
     top: 75px;
     right: 20px;
@@ -107,18 +123,15 @@ nav a.active{
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     border-radius: 10px;
   }
-  nav.open{
-    display: flex;
-  }
-  .hamburger{
-    display: flex;
-  }
+  nav.open { display: flex; }
+
+  .hamburger { display: flex; }
 }
 
 /* ===================== LOGIN WRAPPER ========================= */
 .login-wrapper{
   width: 100%;
-  margin-top: 126px; /* push down for navbar */
+  margin-top: 126.5px; /* push down for navbar */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,7 +199,7 @@ nav a.active{
   text-align: right;
   font-size: 14px;
   margin-top: 10px;
-  margin-right: 110px;
+  margin-right: 132px;
 }
 
 .top-link a{
@@ -304,6 +317,7 @@ nav a.active{
 
 .forgot-link a:hover {
   text-decoration: underline;
+  transition: width 0.3s ease;
 }
 .login-btn:hover{
   background: #0a0a95;
@@ -311,6 +325,52 @@ nav a.active{
 button:hover{
   background: #0a0a95 !important;
 }
+.top-link a:hover {
+  text-decoration: underline;
+
+}
+.top-link a:hover,
+.forgot-link a:hover {
+  text-decoration: none;       /* remove default thin underline */
+  border-bottom: 3px solid #05005C; /* thick underline */
+  padding-bottom: 2px;         /* spacing so it looks clean */
+}
+.eye-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  cursor: pointer;
+  color: #05005C;
+  user-select: none;
+}
+
+.eye-icon:hover {
+  opacity: 0.7;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+nav {
+  display: flex;
+  gap: 40px;
+}
+/* NAV UNDERLINE HOVER + ACTIVE */
+.nav a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  position: relative;
+}
+
+
+
 
 </style>
 </head>
@@ -320,14 +380,16 @@ button:hover{
 <!-- ================= NAVBAR ================= -->
 <header>
   <div class="logo">
-    <img src="logo_TB.png" alt="">
+    <a href="LandingPage.html">
+      <img src="logo_TB.png" alt="logo">
+    </a>
     <h2>TrackBack</h2>
   </div>
 
-  <nav id="navMenu">
-    <a href="LandingPage.html#home">Home</a>
-    <a href="LandingPage.html#about">About</a>
-    <a href="LandingPage.html#contact">Contact</a>
+  <nav class="nav">
+    <a href="LandingPage.html#home">HOME</a>
+    <a href="LandingPage.html#about">ABOUT US</a>
+    <a href="LandingPage.html#contact">CONTACT</a>
   </nav>
 
   <div class="hamburger" onclick="toggleMenu()">
@@ -363,12 +425,16 @@ button:hover{
         <div class="input-group">
           <i>🔒</i>
           <input type="password" id="password" placeholder="Password" required>
+          <span class="eye-icon" onclick="togglePass()">
+            👁️
+          </span>
         </div>
 
+
 <div class="password-options">
-  <div class="show-pass">
-    <input type="checkbox" onclick="togglePass()">
-    <label>Show Password</label>
+  <div class="remember-me">
+    <input type="checkbox" id="rememberMe">
+    <label for="rememberMe">Remember Me</label>
   </div>
 
   <div class="forgot-link">
@@ -376,17 +442,17 @@ button:hover{
   </div>
 </div>
 
+
         <button class="login-btn">Log In</button>
        <p class="top-link">
           Don't have an account?
-          <a href="SignUpPage.html">Create one</a>
+          <a href="SignUpPage.html">Sign Up</a>
         </p>
         <div class="or">Or with</div>
 
         <div class="social-icons">
           <div class="google">G</div>
           <div class="fb">f</div>
-          <div class="twitter">t</div>
         </div>
 
       </form>
@@ -446,7 +512,68 @@ function togglePass() {
   pass.type = pass.type === "password" ? "text" : "password";
 }
 </script>
+<script>
+function togglePass() {
+  const pass = document.getElementById("password");
+  const icon = document.querySelector(".eye-icon");
 
+  if (pass.type === "password") {
+    pass.type = "text";
+    icon.textContent = "🙈";   // change icon when showing password
+  } else {
+    pass.type = "password";
+    icon.textContent = "👁️";   // change back when hiding
+  }
+}
+// When page loads → check if email was saved
+window.addEventListener("DOMContentLoaded", () => {
+  const savedEmail = localStorage.getItem("rememberedEmail");
+
+  if (savedEmail) {
+    document.querySelector("input[type='text']").value = savedEmail;
+    document.getElementById("rememberMe").checked = true;
+  }
+});
+
+// During login → save or remove email
+document.querySelector("form").addEventListener("submit", function () {
+  const emailOrUsername = document.querySelector("input[type='text']").value.trim();
+  const remember = document.getElementById("rememberMe").checked;
+
+  if (remember) {
+    localStorage.setItem("rememberedEmail", emailOrUsername);
+  } else {
+    localStorage.removeItem("rememberedEmail");
+  }
+});
+</script>
+
+<script>
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav a");
+
+function activateNav() {
+  let scrollY = window.scrollY + 200;
+
+  sections.forEach(section => {
+    if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+      navLinks.forEach(link => link.classList.remove("active"));
+
+      let activeLink = document.querySelector(`nav a[href*=${section.id}]`);
+      if (activeLink) activeLink.classList.add("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", activateNav);
+</script>
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("open");
+}
+
+
+</script>
 
 </body>
 </html>
