@@ -6,7 +6,8 @@
 <title>TrackBack — User Dashboard</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+<!-- Add this inside <head> or before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
 /* ---------- GLOBAL ---------- */
 * {
@@ -489,38 +490,36 @@ function goTo(page) {
             </div>
 
             <!-- STEP 2 -->
-            <div id="step2" class="hidden">
-
+            <!-- STEP 2 -->
+                <div id="step2" class="hidden">
                 <label>Category *</label>
-                <select required>
+                <select id="category" required>
                     <option value="" disabled selected>Select Category</option>
-                    <option>ID / Cards</option>
-                    <option>Electronics</option>
-                    <option>Clothing</option>
-                    <option>Bags</option>
-                    <option>Accessories</option>
-                    <option>Others</option>
+                    <option value="1">ID / Cards</option>
+                    <option value="2">Electronics</option>
+                    <option value="3">Clothing</option>
+                    <option value="4">Bags</option>
+                    <option value="5">Accessories</option>
+                    <option value="6">Others</option>
                 </select>
 
                 <label>Item Description *</label>
-                <input type="text" placeholder="Describe the item you lost" required>
+                <input id="description" type="text" placeholder="Describe the item you lost" required>
 
                 <label>Where did you lose it? *</label>
-                <input type="text" placeholder="Enter location" required>
+                <input id="locationLost" type="text" placeholder="Enter location" required>
 
                 <label>Date Lost *</label>
-                <input type="date" required>
+                <input id="dateLost" type="date" required>
 
                 <label>Your Contact (optional)</label>
-                <input type="text" placeholder="Phone, email, etc.">
+                <input id="contactInfo" type="text" placeholder="Phone, email, etc.">
 
                 <div class="buttons">
                     <button class="back-btn" id="backToStep1">Back</button>
                     <button class="submit-btn" id="submitLostReport">Submit Report</button>
-
                 </div>
-
-            </div>
+                </div>
 
         </div>
     </div>
@@ -828,6 +827,52 @@ function goTo(page) {
         updateUnreadCounter(); // Run once on page load
     });
 </script>
+  
+<script>
+document.getElementById("submitLostReport").addEventListener("click", (e) => {
+  e.preventDefault();
 
+  // Get values
+  const category = document.getElementById("category")?.value;
+  const description = document.getElementById("description")?.value?.trim();
+  const locationLost = document.getElementById("locationLost")?.value?.trim();
+  const dateLost = document.getElementById("dateLost")?.value;
+  const contactInfo = document.getElementById("contactInfo")?.value?.trim();
+  const file = document.getElementById("uploadInput")?.files[0];
+
+  // Validate required fields
+  if (!category || !description || !locationLost || !dateLost) {
+    Swal.fire({
+      title: "Missing Information",
+      text: "Please fill in all required fields.",
+      icon: "warning",
+      confirmButtonText: "OK"
+    });
+    return;
+  }
+
+  // Validate image uploaded
+  if (!file) {
+    Swal.fire({
+      title: "No Photo Uploaded",
+      text: "Please upload a photo of your lost item.",
+      icon: "warning",
+      confirmButtonText: "OK"
+    });
+    return;
+  }
+
+  // ✅ All valid → Show success
+  Swal.fire({
+    title: "Report Submitted!",
+    text: "Your lost item report has been sent successfully.",
+    icon: "success",
+    confirmButtonText: "Great!"
+  }).then(() => {
+    // Optional: redirect to My Lost Items page
+    window.location.href = "../Lost And Found Functions/MyLostItem.html";
+  });
+});
+</script>
 </body>
 </html>
