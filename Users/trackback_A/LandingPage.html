@@ -636,6 +636,9 @@ html {
   width: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
 
 </style>
@@ -651,10 +654,10 @@ html {
   </div>
 
   <nav class="nav">
-    <a href="#">HOME</a>
-    <a href="#about">ABOUT US</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
+  <a href="#" class="nav-link">HOME</a>
+  <a href="#about" class="nav-link">ABOUT US</a>
+  <a href="#contact" class="nav-link">CONTACT US</a>
+</nav>
 
   <div class="hamburger" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -663,9 +666,9 @@ html {
 
 <!-- MOBILE MENU -->
 <div class="mobile-nav" id="mobile-nav">
-  <a href="#">HOME</a>
-  <a href="#about">ABOUT US</a>
-  <a href="#contact">CONTACT</a>
+  <a href="#" class="nav-link">HOME</a>
+  <a href="#about" class="nav-link">ABOUT US</a>
+  <a href="#contact" class="nav-link">CONTACT US </a>
 </div>
 
 <!-- HERO SECTION -->
@@ -961,6 +964,57 @@ function toggleMenu() {
   document.getElementById("mobile-nav").classList.toggle("show");
 }
 </script>
+<script>
+// Update active nav link based on scroll
+document.addEventListener('DOMContentLoaded', () => {
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav a');
+  const sections = document.querySelectorAll('section[id]');
 
+  // Function to remove active class from all links
+  function removeActiveClasses() {
+    navLinks.forEach(link => link.classList.remove('active'));
+  }
+
+  // Function to add active class based on scroll position
+  function addActiveClassOnScroll() {
+    let currentSection = '';
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100; // offset for sticky header
+      const sectionHeight = section.clientHeight;
+      if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+        currentSection = section.getAttribute('id');
+      }
+    });
+
+    // Special case: if scrolled near top → "HOME" is active
+    if (window.pageYOffset < 200) {
+      removeActiveClasses();
+      document.querySelector('.nav-link[href="#"]').classList.add('active');
+      document.querySelector('.mobile-nav a[href="#"]').classList.add('active');
+      return;
+    }
+
+    removeActiveClasses();
+    if (currentSection) {
+      document.querySelector(`.nav-link[href="#${currentSection}"]`)?.classList.add('active');
+      document.querySelector(`.mobile-nav a[href="#${currentSection}"]`)?.classList.add('active');
+    }
+  }
+
+  // Listen for scroll
+  window.addEventListener('scroll', addActiveClassOnScroll);
+
+  // Trigger once on load
+  addActiveClassOnScroll();
+
+  // Also update on click (for smooth scroll behavior)
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      setTimeout(addActiveClassOnScroll, 300); // wait for scroll to finish
+    });
+  });
+});
+</script>
 </body>
 </html>
