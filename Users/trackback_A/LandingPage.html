@@ -465,7 +465,7 @@ body {
 /* small CTA */
 .small-cta { display:flex; gap:12px; align-items:center; margin-top:18px; flex-wrap:wrap; }
 .small-btn {
-  background: linear-gradient(90deg,#0b2bd6,#05005C);
+  background: #05005C;
   color: #fff; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight:700;
   box-shadow: 0 6px 18px rgba(5,0,92,0.12);
 }
@@ -483,7 +483,7 @@ body {
 /* Actions */
 .actions { display:flex; gap:12px; align-items:center; margin-top:14px; }
 .btn-primary {
-  background: linear-gradient(90deg,#0b2bd6,#05005C);
+  background: #05005C;
   color:#fff; padding:12px 20px; border-radius:12px; border:none; font-weight:700; cursor:pointer;
   box-shadow: 0 8px 20px rgba(5,0,92,0.12);
 }
@@ -543,6 +543,100 @@ body.show-map .map-wrap[aria-hidden="true"] { display:block; }
   .hero { justify-content: center; text-align: center; }
   .hero-text { text-align: center; }
 }
+html {
+  scroll-behavior: smooth;
+}
+#how-it-works {
+  scroll-margin-top: 120px; /* adjust height depending on header */
+}
+.footer-links a {
+  position: relative;
+  color: #345;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #05005C;
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #05005C;
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+.footer-contact p {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.footer-contact p::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #05005C;
+  transition: width 0.3s ease;
+}
+
+.footer-contact p:hover {
+  color: #05005C;
+}
+
+.footer-contact p:hover::after {
+  width: 100%;
+}
+/* HOVER FIX FOR CONTACT US BUTTONS */
+.small-btn:hover {
+  background: #0a0a95 !important;
+  transform: translateY(-3px);
+}
+
+.btn-primary:hover {
+  background: #0a0a95 !important;
+  transform: translateY(-3px);
+}
+.linkless {
+  position: relative;
+  color: #05005C;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.linkless::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #05005C;
+  transition: width 0.3s ease;
+}
+
+.linkless:hover {
+  color: #05005C;
+}
+
+.linkless:hover::after {
+  width: 100%;
+}
+
+
 
 </style>
 </head>
@@ -557,7 +651,7 @@ body.show-map .map-wrap[aria-hidden="true"] { display:block; }
   </div>
 
   <nav class="nav">
-    <a href="#" class="active">HOME</a>
+    <a href="#">HOME</a>
     <a href="#about">ABOUT US</a>
     <a href="#contact">CONTACT</a>
   </nav>
@@ -724,33 +818,35 @@ body.show-map .map-wrap[aria-hidden="true"] { display:block; }
 
 
   <!-- How It Works -->
-  <div class="how-section">
 
-      <h3 class="section-subtitle center">How TrackBack Works</h3>
+<div id="how-it-works" class="how-section">
 
-      <div class="how-grid">
+    <h3 class="section-subtitle center">How TrackBack Works</h3>
 
-          <div class="how-step">
-              <div class="step-num">1</div>
-              <h4>Report Lost / Found</h4>
-              <p>Upload details and photos within seconds.</p>
-          </div>
+    <div class="how-grid">
 
-          <div class="how-step">
-              <div class="step-num">2</div>
-              <h4>Automatic Matching</h4>
-              <p>The system detects potential matches instantly.</p>
-          </div>
+        <div class="how-step">
+            <div class="step-num">1</div>
+            <h4>Report Lost / Found</h4>
+            <p>Upload details and photos within seconds.</p>
+        </div>
 
-          <div class="how-step">
-              <div class="step-num">3</div>
-              <h4>Recover & Earn Points</h4>
-              <p>Return items and unlock badges through good deeds.</p>
-          </div>
+        <div class="how-step">
+            <div class="step-num">2</div>
+            <h4>Automatic Matching</h4>
+            <p>The system detects potential matches instantly.</p>
+        </div>
 
-      </div>
+        <div class="how-step">
+            <div class="step-num">3</div>
+            <h4>Recover & Earn Points</h4>
+            <p>Return items and unlock badges through good deeds.</p>
+        </div>
 
-  </div>
+    </div>
+
+</div>
+
 
 </section>
 
@@ -813,7 +909,7 @@ body.show-map .map-wrap[aria-hidden="true"] { display:block; }
 
           <div class="row actions">
             <button type="submit" class="btn-primary">Send message</button>
-            <button type="button" id="toggle-map" class="btn-ghost" aria-expanded="false">Show map</button>
+         
           </div>
 
           <p class="form-note" id="formStatus" aria-live="polite"></p>
@@ -821,15 +917,7 @@ body.show-map .map-wrap[aria-hidden="true"] { display:block; }
       </div>
     </div>
 
-    <!-- MAP -->
-    <div class="map-wrap" id="map-wrap" aria-hidden="true">
-      <!-- Replace the src with a Google Maps iframe centered on CTU–Argao Campus if you have API access.
-           Below is a generic placeholder centered on Cebu (change as needed). -->
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15807.09087342359!2d123.73196043955078!3d9.651021012345678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOsKwMzgnMjMuNSJOIDEyM8KwNDMnMjYuMSJF!5e0!3m2!1sen!2sph!4v1699999999999"
-        width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        title="CTU–Argao Campus location"></iframe>
-    </div>
+   
   </div>
 </section>
 
@@ -854,12 +942,10 @@ body.show-map .map-wrap[aria-hidden="true"] { display:block; }
     <div class="footer-contact">
       <h4>Contact</h4>
       <p>trackback.ctu@gmail.com</p>
+      <br>
       <p>(032) 123-4567</p>
 
-      <div class="socials">
-        <a href="#" aria-label="TrackBack on Facebook">🔵</a>
-        <a href="#" aria-label="TrackBack email">✉️</a>
-      </div>
+     
     </div>
   </div>
 
