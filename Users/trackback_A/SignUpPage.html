@@ -332,8 +332,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   </nav>
 
   <div class="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
+  <span></span><span></span><span></span>
+</div>
 </header>
 
 
@@ -390,53 +390,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 <script type="module">
 import { registerUser } from "../Controllers/Auth/register.js";
 
+// Toggle mobile menu (if you keep mobile nav, but your HTML doesn't have #mobile-nav — adjust if needed)
 function toggleMenu() {
-  document.getElementById("navMenu").classList.toggle("open");
+  const nav = document.querySelector("nav");
+  nav.classList.toggle("open");
 }
 
-document.getElementById("signupForm").addEventListener("submit", async function (e) {
-  e.preventDefault();
-
-  const formData = {
-    FirstName: firstName.value.trim(),
-    LastName: lastName.value.trim(),
-    Email: email.value.trim(),
-    BirthDate: birthDate.value.trim(),
-    Password: password.value
-  };
-
-  if (password.value !== confirmPass.value) {
-    Swal.fire({
-      title: "Password Mismatch",
-      text: "Passwords do not match!",
-      icon: "error"
-    });
-    return;
-  }
-
-  const result = await registerUser(formData);
-
-  if (!result.success) {
-    Swal.fire({
-      title: "Error",
-      text: result.message,
-      icon: "error"
-    });
-    return;
-  }
-
-  Swal.fire({
-    title: "Good job!",
-    text: "Your account has been created!",
-    icon: "success"
-  }).then(() => {
-    window.location.href = "LogInPage.html";
-  });
-});
-
+// Password toggle
 window.togglePassword = function (fieldId, iconElement) {
   const input = document.getElementById(fieldId);
-
   if (input.type === "password") {
     input.type = "text";
     iconElement.textContent = "🙈";
@@ -445,62 +407,113 @@ window.togglePassword = function (fieldId, iconElement) {
     iconElement.textContent = "👁️";
   }
 };
-</script>
-<script>
-// --- MOBILE MENU ---
-function toggleMenu() {
-  document.getElementById("navMenu").classList.toggle("open");
-}
 
-// Close mobile menu when selecting a link
-document.querySelectorAll("#navMenu a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navMenu").classList.remove("open");
-  });
+// Form validation & submission
+document.getElementById("signupForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  // Get values
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPass = document.getElementById("confirmPass").value;
+
+  // 1. Validate First Name (letters only, min 2 chars)
+  if (!/^[A-Za-z\s]{2,30}$/.test(firstName)) {
+    Swal.fire({
+      title: "Invalid First Name",
+      text: "Please enter a valid first name (letters and spaces only, 2–30 characters).",
+      icon: "error"
+    });
+    return;
+  }
+
+  // 2. Validate Last Name (letters only, min 2 chars)
+  if (!/^[A-Za-z\s]{2,30}$/.test(lastName)) {
+    Swal.fire({
+      title: "Invalid Last Name",
+      text: "Please enter a valid last name (letters and spaces only, 2–30 characters).",
+      icon: "error"
+    });
+    return;
+  }
+
+  // 3. Validate Email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    Swal.fire({
+      title: "Invalid Email",
+      text: "Please enter a valid email address (e.g., user@example.com).",
+      icon: "error"
+    });
+    return;
+  }
+
+  // 4. Validate Password (min 8 chars)
+  if (password.length < 8) {
+    Swal.fire({
+      title: "Password Too Short",
+      text: "Password must be at least 8 characters long.",
+      icon: "error"
+    });
+    return;
+  }
+
+  // 5. Confirm Password Match
+  if (password !== confirmPass) {
+    Swal.fire({
+      title: "Password Mismatch",
+      text: "Passwords do not match!",
+      icon: "error"
+    });
+    return;
+  }
+
+  // If all valid → proceed to register
+  const formData = {
+    FirstName: firstName,
+    LastName: lastName,
+    Email: email,
+    BirthDate: document.getElementById("birthDate").value.trim(),
+    Password: password
+  };
+
+  try {
+    const result = await registerUser(formData);
+
+    if (!result.success) {
+      Swal.fire({
+        title: "Registration Failed",
+        text: result.message || "Something went wrong. Please try again.",
+        icon: "error"
+      });
+      return;
+    }
+
+    Swal.fire({
+      title: "Good job!",
+      text: "Your account has been created!",
+      icon: "success"
+    }).then(() => {
+      window.location.href = "LogInPage.html";
+    });
+  } catch (err) {
+    Swal.fire({
+      title: "Error",
+      text: "Unable to connect to the server. Please try again later.",
+      icon: "error"
+    });
+  }
 });
-
-// --- ACTIVE NAV LINK BASED ON CURRENT PAGE / HASH ---
-function setActiveLink() {
-  const navLinks = document.querySelectorAll("#navMenu a");
-  const currentURL = window.location.href;
-
-  navLinks.forEach(link => {
-    link.classList.remove("active");
-    if (currentURL.includes(link.getAttribute("href"))) {
-      link.classList.add("active");
-    }
-  });
-}
-
-setActiveLink();
-
-
 </script>
-<script>
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
 
-function activateNav() {
-  let scrollY = window.scrollY + 200;
-
-  sections.forEach(section => {
-    if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
-      navLinks.forEach(link => link.classList.remove("active"));
-
-      let activeLink = document.querySelector(`nav a[href*=${section.id}]`);
-      if (activeLink) activeLink.classList.add("active");
-    }
-  });
-}
-
-window.addEventListener("scroll", activateNav);
-</script>
+<!-- Keep hamburger toggle working -->
 <script>
 function toggleMenu() {
-  const menu = document.getElementById("mobile-nav");
-  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+  const nav = document.querySelector("nav");
+  nav.classList.toggle("open");
 }
 </script>
-
 </body>
 </html>
