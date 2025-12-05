@@ -1,149 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TrackBack — Approval</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
-  :root{
-    --nav-blue:#05005C;
-    --soft-blue:#e7e9ff;
-    --card-bg: #ffffff;
-    --muted:#777;
-    --accent:#24b354;
-    --danger:#d63131;
-    --pending:#d88900;
-    --glass: rgba(255,255,255,0.92);
-  }
+/* ---------- GLOBAL ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
 
-  /* ---------- Reset / base ---------- */
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:"Poppins",sans-serif;
-    background: linear-gradient(180deg,#f3f6ff 0%, #eef2ff 100%);
-    color:#111;
-    -webkit-font-smoothing:antialiased;
-  }
+body {
+    background: #f3f6fb;
+    display: flex;
+}
 
-  /* ---------- SIDEBAR (kept cohesive) ---------- */
-  .sidebar{
-    width:260px;
-    position:fixed;
-    left:0;top:0;bottom:0;
-    background:#fff;
-    border-right:1px solid #e6e7ee;
-    padding:22px;
-    overflow:auto;
-  }
-  .logo-section{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-  .logo-section img{width:42px;height:42px}
-  .logo-section h2{font-size:18px;margin:0;color:var(--nav-blue)}
-  .menu{margin-top:6px}
-  .menu-item{
-    display:block;padding:12px 14px;border-radius:10px;margin-bottom:8px;
-    color:var(--nav-blue);font-weight:600;cursor:pointer;text-decoration:none;
-  }
-  .menu-item:hover{background:var(--nav-blue);color:#fff}
-  .menu-item.active{background:var(--nav-blue);color:#fff}
+.upload-area.dragover{
+    background:#e2e5ff;
+    border-color:#05005C;
+}
 
-  /* ---------- Main content ---------- */
-  .main {
-    margin-left:260px;
-    padding:28px 44px;
-    min-height:100vh;
-  }
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    height: 100vh;
+    border-right: 1px solid #ddd;
+    padding: 25px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
 
-  /* top bar */
-  .topbar {
-    display:flex;align-items:center;gap:18px;margin-bottom:18px;
-  }
- 
-  .page-title{font-size:30px;font-weight:700}
+.sidebar .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
 
-  /* approval wrapper */
-  .approval-wrapper{
-    background:var(--glass);
-    padding:26px;border-radius:18px;
-    box-shadow:0 6px 24px rgba(6,12,60,0.08);
-    border:1px solid rgba(10,20,80,0.06);
-  }
+.sidebar .logo-section img {
+    width: 42px;
+}
 
-  /* tabs */
-  .tabs{display:flex;gap:8px;margin-bottom:18px}
-  .tab{
-    padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;
-    background:var(--soft-blue);color:var(--nav-blue);font-weight:600;border:1px solid rgba(5,0,92,0.05);
-  }
-  .tab.active{background:var(--nav-blue);color:#fff;box-shadow:0 6px 12px rgba(5,0,92,0.12)}
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05005C;
+}
 
-  /* search */
-  .search-row{display:flex;gap:14px;align-items:center;margin-bottom:18px}
-  .search{
-    flex:1;background:#fff;border-radius:12px;padding:10px 14px;border:1px solid #e7e7f6;display:flex;align-items:center;gap:10px;
-  }
-  .search input{border:0;outline:none;font-size:15px;width:100%}
-  .mini-btn{padding:8px 12px;border-radius:8px;background:#eef0ff;border:1px solid #d8dbff;font-weight:600;cursor:pointer}
+.menu {
+    margin-top: 10px;
+}
 
-  /* table */
-  .table-wrap{overflow:auto;border-radius:12px;padding:6px 6px 0 6px;background:transparent}
-  table {width:100%;border-collapse:collapse;background:var(--card-bg);border-radius:10px;overflow:hidden}
-  th, td{padding:12px 14px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
-  th{background:var(--nav-blue);color:#fff;font-weight:700}
-  tr:last-child td{border-bottom:0}
-  td.actions{display:flex;gap:10px;justify-content:flex-end}
+.menu-item {
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #05005C;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
 
-  .status{
-    display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;font-weight:700;font-size:13px;
-  }
-  .status._pending{background:#fff7ea;color:var(--pending);border:1px solid rgba(216,137,0,0.08)}
-  .status._approved{background:#f1fff4;color:var(--accent);border:1px solid rgba(36,179,84,0.08)}
-  .status._rejected{background:#fff1f1;color:var(--danger);border:1px solid rgba(214,49,49,0.06)}
+.menu-item:hover {
+    background: #05005C;
+    color: #ffffff;
+}
 
-  .btn{
-    padding:8px 12px;border-radius:8px;border:0;font-weight:700;cursor:pointer;font-size:13px;
-  }
- 
-  .btn.view{background:var(--nav-blue);color:#fff}
-  .btn.approve{background:#dff3e7;color:var(--accent);border:1px solid rgba(36,179,84,0.08)}
-  .btn.reject{background:#ffecec;color:var(--danger);border:1px solid rgba(214,49,49,0.06)}
-  .btn.small{padding:7px 9px;font-size:13px}
+.menu-item.active {
+    background: #05005C;
+    color: white;
+}
 
-  /* modal */
-  .modal-backdrop{
-    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;padding:20px;z-index:60;
-  }
-  .modal{
-    background:#fff;border-radius:12px;padding:18px;width:920px;max-width:100%;box-shadow:0 18px 60px rgba(6,12,60,0.18);animation:pop .14s ease;
-  }
-  @keyframes pop{from{transform:translateY(8px) scale(.995);opacity:0}to{transform:none;opacity:1}}
-
-  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .modal-title{font-size:18px;font-weight:700}
-  .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card-compare{background:#fafbff;border-radius:10px;padding:12px;border:1px solid #e3e6ff}
-  .card-compare img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px}
-  .card-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
-  .card-row b{width:120px;color:var(--nav-blue)}
-  .modal-actions{display:flex;gap:12px;justify-content:center;margin-top:14px}
-
-  /* responsive */
-  @media (max-width:980px){
-    .cards-grid{grid-template-columns:repeat(2,1fr)}
-    .modal{width:95%}
-    .main{padding:22px}
-    .table-wrap{overflow:auto}
-  }
-  @media (max-width:600px){
-    .main{padding:14px}
-    .tabs{flex-wrap:wrap}
-    th,td{padding:10px}
-    .modal-grid{grid-template-columns:1fr}
-    .card-compare img{height:180px}
-  }
+/* ---------- MAIN CONTENT ---------- */
+.main {
+    margin-left: 260px;
+    padding: 25px 35px;
+    width: calc(100% - 260px);
+}
 
 /* TOP BAR (EXACT FROM DASHBOARD) */
 .top-bar {
@@ -152,6 +96,8 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
+    width: 100%;
+    padding-right: 15.5px;
 }
 
 .top-bar h2 {
@@ -167,8 +113,339 @@
     border: 2px solid #05005C;
 }
 
+/* START OF NOTIFICATIONS CSS */
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
 
-.btn.cancel{
+.notification-btn {
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+}
+
+#notifCount {
+    font-size: 10px !important;
+    background: red;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 8px;
+    position: absolute;
+    top: -6px;
+    right: -10px;
+}
+
+/* Modal Backdrop */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+    position: relative;
+    background: #ffffff;
+    width: 350px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 0.2s ease;
+}
+
+/* NOTIFICATION LIST */
+.notif-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.notif-list li {
+    background: #f3f6ff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border-left: 4px solid #05005C;
+}
+
+/* CLOSE BUTTON */
+.close-modal {
+    width: 100%;
+    padding: 10px;
+    background: #05005C;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    background: #1a1a75;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* FILTER BUTTONS */
+.notif-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #05005C;
+    background: white;
+    color: #05005C;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filter-btn.active {
+    background: #05005C;
+    color: white;
+}
+
+/* UNREAD highlight */
+.unread {
+    border-left-color: #ff4b4b !important;
+    background: #fff5f5 !important;
+}
+.close-x {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #05005C;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.close-x:hover {
+    color: #1a1a75;
+}
+.notif-list li {
+    background: #f3f6ff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border-left: 4px solid #05005C;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Timestamp */
+.notif-time {
+    display: block;
+    font-size: 12px;
+    color: #6b6b6b;
+    margin-top: 3px;
+}
+
+/* READ (blue highlight) */
+.read {
+    background: #eef2ff !important;
+    border-left-color: #05005C !important;
+    color: #05005C;
+}
+
+.notification.read {
+    background-color: #ececec !important;
+    opacity: 0.6;
+} /* END OF NOTIFICATIONS CSS */
+
+
+:root {
+    --nav-blue: #05005C;
+    --soft-blue: #e7e9ff;
+    --card-bg: #ffffff;
+    --muted: #777;
+    --accent: #24b354;
+    --danger: #d63131;
+    --pending: #d88900;
+    --glass: rgba(255,255,255,0.92);
+}
+
+  /* ---------- Reset / base ---------- */
+*{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: "Poppins",sans-serif;
+      background: linear-gradient(180deg,#f3f6ff 0%, #eef2ff 100%);
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+}
+
+.approval-wrapper {
+    background: var(--glass);
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(6,12,60,0.08);
+    border: 1px solid rgba(10,20,80,0.06);
+}
+
+.tabs { 
+  display: flex; 
+  gap: 8px; 
+  margin-bottom: 18px;
+}
+
+.tab {
+  padding: 10px 18px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  background: var(--soft-blue);
+  color: var(--nav-blue);
+  font-weight: 600;
+  border: 1px solid rgba(5,0,92,0.05);
+}
+
+.tab.active {
+  background: var(--nav-blue);
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(5,0,92,0.12)
+}
+
+.search-row { 
+  display: flex; 
+  gap: 14px; 
+  align-items: center; 
+  margin-bottom:18px;
+}
+
+.search {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid #e7e7f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search input {
+  border: 0;
+  outline: none;
+  font-size: 15px;
+  width: 100%
+}
+
+.mini-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eef0ff;
+  border: 1px solid #d8dbff;
+  font-weight: 600; 
+  cursor: pointer
+}
+
+.table-wrap { 
+    overflow: auto; 
+    border-radius: 12px; 
+    background: transparent; 
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background: var(--card-bg); 
+}
+
+th, td { 
+    padding: 12px 14px; 
+    border-bottom: 1px solid #eee; 
+    font-size: 14px; 
+}
+
+th { 
+    background: var(--nav-blue); 
+    color: white; 
+}
+
+/* ------------------ ALIGNMENT FIX (ONLY THIS PART IS NEW) ------------------ */
+
+table th:nth-child(1), table td:nth-child(1) {
+    text-align: center;     /* Items */
+}
+
+table th:nth-child(2), table td:nth-child(2) {
+    text-align: center;     /* Finders / Claimant */
+}
+
+table th:nth-child(3), table td:nth-child(3) {
+    text-align: center;     /* Date Requested */
+    white-space: nowrap;
+}
+
+table th:nth-child(4), table td:nth-child(4) {
+    text-align: center;     /* Status */
+}
+
+table th:nth-child(5), table td:nth-child(5) {
+    text-align: center !important;   /* Action button aligned right */
+}
+
+/* Keep rows vertically centered */
+table td {
+    vertical-align: middle;
+}
+
+
+  .status{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;font-weight:700;font-size:13px;
+  }
+  .status._pending{background:#fff7ea;color:var(--pending);border:1px solid rgba(216,137,0,0.08)}
+  .status._approved{background:#f1fff4;color:var(--accent);border:1px solid rgba(36,179,84,0.08)}
+  .status._rejected{background:#fff1f1;color:var(--danger);border:1px solid rgba(214,49,49,0.06)}
+
+  .btn{
+    padding:8px 12px;border-radius:8px;border:0;font-weight:700;cursor:pointer;font-size:13px;
+  }
+ 
+  .btn.approve{background:#dff3e7;color:var(--accent);border:1px solid rgba(36,179,84,0.08)}
+  .btn.reject{background:#ffecec;color:var(--danger);border:1px solid rgba(214,49,49,0.06)}
+  .btn.small{padding:7px 9px;font-size:13px}
+
+  
+/* responsive */
+  @media (max-width:980px){
+    .cards-grid{grid-template-columns:repeat(2,1fr)}
+    .modal{width:95%}
+    .main{padding:22px}
+    .table-wrap{overflow:auto}
+  }
+  @media (max-width:600px){
+    .main{padding:14px}
+    .tabs{flex-wrap:wrap}
+    th,td{padding:10px}
+    .modal-grid{grid-template-columns:1fr}
+    .card-compare img{height:180px}
+  }
+
+  .btn.cancel{
     background: #05005C;
     color: #fff;
 }
@@ -177,154 +454,349 @@
     background: #0a0a95;
 }
 
-.btn.view:hover {
-    background: #0a0a95 !important; 
-    color: #fff !important;
-}
-
-
 </style>
+
 </head>
+
 <body>
 
 <!-- SIDEBAR -->
 <div class="sidebar">
-<div class="logo-section">
-    <a href="Dashboard.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
-        <img src="logo_TB.png">
-        <h2 style="color:#05005C;">TrackBack</h2>
-    </a>
-</div>
-
-  <div class="menu">
-    <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
-    <div class="menu-item" onclick="goTo('MyLostItem.html')">📦 My Lost Items</div>
-    <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
-    <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
-    <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
-    <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
-    <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
-  </div>
-</div>
-
-<!-- MAIN -->
-<div class="main">
-    <div class="top-bar">
-        <h2>Approval</h2>
-
-        <div class="profile-btn" onclick="goTo('profile.html')">
-            <img src="profilePic.jpg" id="profilePath">
-        </div>
+    <div class="logo-section">
+        <img src="logo_TB.png" />
+        <h2>TrackBack</h2>
     </div>
 
-  <div class="approval-wrapper">
-    <div class="tabs">
-      <div class="tab active" id="tab-my-claims">My Claims</div>
-      <div class="tab" id="tab-items-found">Items I Found</div>
+    <div class="menu">
+        <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
+        <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
+        <div class="menu-item" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
+        <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+        <div class="menu-item active" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
+        <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
+        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
     </div>
-
-    <div class="search-row">
-      <div class="search"><input id="search-input" placeholder="Search by item, name, or user..." /></div>
-      <button class="mini-btn" id="clear-search">Clear</button>
-    </div>
-
-    <div class="table-wrap">
-      <!-- Table container where JS will render the correct table -->
-      <div id="table-container"></div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL (hidden) -->
-<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-head">
-      <div class="modal-title" id="modal-title">Request details</div>
-      <div style="font-size:14px;color:#666;cursor:pointer" id="modal-close">✕</div>
-    </div>
-
-    <div class="modal-grid" id="modal-grid">
-      <!-- JS will populate two columns: Found Item (left) and Lost Item (right) -->
-    </div>
-
-    <div class="modal-actions" id="modal-actions">
-      <!-- Approve / Reject -->
-    </div>
-  </div>
 </div>
 
 <script>
-/* -------------------------
-   SAMPLE DATA (replace with real data/backend)
-   ------------------------- */
+function goTo(page) { window.location.href = page; }
+</script>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="top-bar">
+        <h2>Approval</h2>
+
+        <div class="top-right">
+            <button class="notification-btn" onclick="toggleNotifications()">🔔
+                <span id="notifCount">3</span>
+            </button>
+
+            <div class="profile-btn" onclick="goTo('profile.html')">
+                <img src="profilePic.jpg">
+            </div>
+        </div>
+    </div>
+
+        <!-- 🔔 NOTIFICATION MODAL -->
+    <div id="notifModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="toggleNotifications()">×</span>
+            <h3>Notifications</h3>
+
+            <!-- FILTER BUTTONS -->
+            <div class="notif-filter">
+                <button class="filter-btn active" onclick="filterNotifs('all')">All</button>
+                <button class="filter-btn" onclick="filterNotifs('unread')">Unread</button>
+            </div>
+
+            <!-- NOTIFICATION LIST -->
+            <ul class="notif-list" id="notifList">
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    New item you reported is now approved.
+                    <span class="notif-time">5 mins ago</span>
+                </li>
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    Someone wants to claim your found item.
+                    <span class="notif-time">1 hr ago</span>
+                </li>
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    Your profile update earned 5 points!
+                    <span class="notif-time">Yesterday</span>
+                </li>
+
+                <li id="noUnreadMsg" style="display: none; text-align: center; padding: 12px; color: #666; font-style: italic;">
+                    📭 No unread notifications
+                </li>
+            </ul> 
+        </div>
+    </div> <!-- 🔔 END OF NOTIFICATION MODAL -->
+
+    <div class="approval-wrapper">
+
+        <div class="tabs">
+            <div class="tab active" id="tab-my-claims">My Claims</div>
+            <div class="tab" id="tab-items-found">Items I Found</div>
+        </div>
+
+        <div class="search-row">
+          <div class="search"><input id="search-input" placeholder="Search by item, name, or user..." /></div>
+          <button class="mini-btn" id="clear-search">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+          <!-- Table container where JS will render the correct table -->
+        <div id="table-container"></div>
+
+    </div>
+
+</div>
+
+<!-- STATIC NOTIFICATIONS SCRIPT -->
+<script>
+    function toggleNotifications() {
+        document.getElementById("notifModal").style.display = "flex";
+    }
+
+    function closeNotifModal() {
+        document.getElementById("notifModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside the box
+    window.onclick = function(e) {
+        const modal = document.getElementById("notifModal");
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    function showAll() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelectorAll(".unread").forEach(item => item.style.display = "block");
+        document.querySelector(".filter-btn:nth-child(1)").classList.add("active");
+        
+        document.querySelectorAll("#notifList li").forEach(item => {
+            item.style.display = "block";
+        });
+    }
+
+    function showUnread() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelector(".filter-btn:nth-child(2)").classList.add("active");
+
+        document.querySelectorAll("#notifList li").forEach(item => {
+            item.style.display = item.classList.contains("unread") ? "block" : "none";
+        });
+    }
+</script>
+
+<script>
+    function toggleNotifications() {
+        const modal = document.getElementById("notifModal");
+        modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+    }
+
+    // Close on background click
+    window.onclick = function(event) {
+        const modal = document.getElementById("notifModal");
+        if (event.target === modal) modal.style.display = "none";
+    };
+
+    function markAsRead(element) {
+        element.classList.remove("unread");
+        element.classList.add("read");
+
+        updateNotifCount();
+    }
+
+    function updateNotifCount() {
+        const unreadItems = document.querySelectorAll(".notif.unread").length;
+        const countDisplay = document.getElementById("notifCount");
+        const noUnreadMsg = document.getElementById("noUnreadMsg");
+
+        // Update badge count
+        if (unreadItems === 0) {
+            countDisplay.style.display = "none";
+            noUnreadMsg.style.display = "block"; // Show "No unread" when filtering unread
+        } else {
+            countDisplay.textContent = unreadItems;
+            countDisplay.style.display = "inline-block";
+            noUnreadMsg.style.display = "none";
+        }
+
+        // Also hide "No unread" if "All" filter is active (optional polish)
+        const activeFilter = document.querySelector(".filter-btn.active").textContent.trim();
+        if (activeFilter === "All") {
+            noUnreadMsg.style.display = "none";
+        }
+    }
+
+    function filterNotifs(type) {
+        const allNotifs = document.querySelectorAll(".notif");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const noUnreadMsg = document.getElementById("noUnreadMsg");
+
+        // Reset buttons
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        if (type === "all") {
+            filterButtons[0].classList.add("active");
+            allNotifs.forEach(n => n.style.display = "block");
+            noUnreadMsg.style.display = "none"; // hide in "All"
+        } else if (type === "unread") {
+            filterButtons[1].classList.add("active");
+            
+            const unreadCount = Array.from(allNotifs).filter(n => n.classList.contains("unread")).length;
+            
+            allNotifs.forEach(n => {
+                n.style.display = n.classList.contains("unread") ? "block" : "none";
+            });
+
+            // Show/hide "No unread" message
+            noUnreadMsg.style.display = unreadCount === 0 ? "block" : "none";
+        }
+    }
+</script>
+
+<script>
+    function markAsRead(item) {
+        if (item.classList.contains("unread")) {
+            item.classList.remove("unread");
+            item.classList.add("read");
+
+            // update count
+            let count = document.getElementById("notifCount");
+            let newCount = parseInt(count.innerText) - 1;
+            count.innerText = newCount;
+
+            if (newCount <= 0) {
+                count.style.display = "none";
+            }
+        }
+
+        // If "Unread" filter active, hide read items
+        if (document.querySelector(".filter-btn:nth-child(2)").classList.contains("active")) {
+            item.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    function updateUnreadStatus() {
+    const allNotif = document.querySelectorAll(".notif-list li");
+    const unreadNotif = document.querySelectorAll(".notif-list li.unread");
+    const noUnreadMsg = document.getElementById("noUnreadMsg");
+    const notifCount = document.getElementById("notifCount");
+
+        // Update bell count
+        notifCount.innerText = unreadNotif.length;
+
+        if (unreadNotif.length === 0) {
+            noUnreadMsg.style.display = "block";
+        } else {
+            noUnreadMsg.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const notifBtn = document.getElementById("notifBtn");
+    const notificationsDropdown = document.getElementById("notificationsDropdown");
+    const notifCounter = document.getElementById("notifCounter");
+    const notificationsContainer = document.getElementById("notificationsContainer");
+    const noNotifMessage = document.getElementById("noNotif");
+
+        // Toggle dropdown
+        notifBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            notificationsDropdown.classList.toggle("show");
+        });
+
+        // Hide dropdown if clicking outside
+        document.addEventListener("click", function (e) {
+            if (!notificationsDropdown.contains(e.target)) {
+                notificationsDropdown.classList.remove("show");
+            }
+        });
+
+        // Mark notification as Read on click
+        notificationsContainer.addEventListener("click", function (e) {
+            const notif = e.target.closest(".notification");
+            if (!notif || notif.classList.contains("read")) return;
+
+            notif.classList.add("read"); // Mark as read
+            updateUnreadCounter();
+        });
+
+        function updateUnreadCounter() {
+            const unread = notificationsContainer.querySelectorAll(".notification:not(.read)").length;
+
+            if (unread > 0) {
+                notifCounter.textContent = unread;
+                notifCounter.style.display = "flex";
+                noNotifMessage.style.display = "none";
+            } else {
+                notifCounter.style.display = "none";
+                noNotifMessage.style.display = "block";
+            }
+        }
+
+        updateUnreadCounter(); // Run once on page load
+    });
+</script> <!--END SA STATIC NOTIFICATIONS SCRIPT-->
+
+<script>
+/* DATA */
 const myClaims = [
-  { id: 'c1', item: 'Smart Watch', finder: 'James Pantinople', dateRequested: '10/23/25', status: 'pending' },
-  { id: 'c2', item: 'Black Bag', finder: 'James Pantinople', dateRequested: '10/25/25', status: 'pending' },
-  { id: 'c3', item: 'Wallet', finder: 'Joshua Camarillo', dateRequested: '10/27/25', status: 'approved' },
-  { id: 'c4', item: 'School ID', finder: 'Ira Gonzaga', dateRequested: '10/28/25', status: 'rejected' }
+  { id: "1", item: "Smart Watch", finder: "James Pantinople", dateRequested: "10/23/25", status: "pending" },
+  { id: "2", item: "Black Bag", finder: "James Pantinople", dateRequested: "10/25/25", status: "pending" },
+  { id: "3", item: "Wallet", finder: "Joshua Camarillo", dateRequested: "10/27/25", status: "approved" },
+  { id: "4", item: "School ID", finder: "Ira Gonzaga", dateRequested: "10/28/25", status: "rejected" },
 ];
 
 const itemsIFound = [
-  // each record represents a claim request from another user to claim a found item you reported
-  { id:'f1', item:'Black Backpack', claimant:'James Pantinople', dateRequested:'10/23/25', status:'pending',
-    foundItem: { image:'https://images.unsplash.com/photo-1516822003754-cca485356ecb?w=800&q=60', category:'Wallets/Bags', description:'Black Backpack', location:'Library', dateFound:'10/23/25' },
-    lostItem:  { image:'https://images.unsplash.com/photo-1516822003754-cca485356ecb?w=800&q=60', category:'Wallets/Bags', description:'Black Backpack', location:'Library', dateLost:'10/23/25' }
-  },
-  { id:'f2', item:'Black Wallet', claimant:'James Pantinople', dateRequested:'10/25/25', status:'pending',
-    foundItem: { image:'https://images.unsplash.com/photo-1509099836639-18ba560c6b14?w=800&q=60', category:'Wallets/Bags', description:'Black Wallet', location:'Gym', dateFound:'10/24/25' },
-    lostItem:  { image:'https://images.unsplash.com/photo-1509099836639-18ba560c6b14?w=800&q=60', category:'Wallets/Bags', description:'Black Wallet', location:'Gym', dateLost:'10/24/25' }
-  },
-  { id:'f3', item:'Wallet', claimant:'Joshua Camarillo', dateRequested:'10/27/25', status:'approved',
-    foundItem: { image:'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=800&q=60', category:'Wallets/Bags', description:'Leather Wallet', location:'Library', dateFound:'10/27/25' },
-    lostItem:  { image:'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=800&q=60', category:'Wallets/Bags', description:'Leather Wallet', location:'Library', dateLost:'10/26/25' }
-  },
-  { id:'f4', item:'School ID', claimant:'Ira Gonzaga', dateRequested:'10/28/25', status:'rejected',
-    foundItem: { image:'https://images.unsplash.com/photo-1499336315816-097655dcfbda?w=800&q=60', category:'ID Cards', description:'Student ID', location:'Canteen', dateFound:'10/28/25' },
-    lostItem:  { image:'https://images.unsplash.com/photo-1499336315816-097655dcfbda?w=800&q=60', category:'ID Cards', description:'Student ID', location:'Canteen', dateLost:'10/28/25' }
-  }
+  { id:"A", item:"Black Backpack", claimant:"James Pantinople", dateRequested:"10/23/25", status:"pending" },
+  { id:"B", item:"Black Wallet", claimant:"James Pantinople", dateRequested:"10/25/25", status:"pending" },
+  { id:"C", item:"Wallet", claimant:"Joshua Camarillo", dateRequested:"10/27/25", status:"approved" },
+  { id:"D", item:"School ID", claimant:"Ira Gonzaga", dateRequested:"10/28/25", status:"rejected" },
 ];
 
-/* -------------------------
-   State & helpers
-   ------------------------- */
-let activeTab = 'my-claims'; // 'my-claims' or 'items-found'
-let searchTerm = '';
+let activeTab = "my-claims";
+let searchTerm = "";
 
-const tableContainer = document.getElementById('table-container');
-const tabMyClaims = document.getElementById('tab-my-claims');
-const tabItemsFound = document.getElementById('tab-items-found');
-const searchInput = document.getElementById('search-input');
-const clearSearchBtn = document.getElementById('clear-search');
+const tableContainer = document.getElementById("table-container");
 
-function goTo(page){ window.location.href = page; }
-
-/* status -> class & label */
-function statusClass(s){
-  if(s==='pending') return '_pending';
-  if(s==='approved') return '_approved';
-  if(s==='rejected') return '_rejected';
-  return '';
+function statusClass(s) {
+  if(s==="pending") return "_pending";
+  if(s==="approved") return "_approved";
+  return "_rejected";
 }
 
-/* -------------------------
-   Render tables
-   ------------------------- */
-function render(){
-  if(activeTab === 'my-claims') renderMyClaims();
-  else renderItemsFound();
+function statusIcon(s){
+  if(s==="pending") return "🕒";
+  if(s==="approved") return "✔";
+  return "✖";
 }
 
-function matchesFilter(text){
-  return text.toLowerCase().includes(searchTerm.toLowerCase());
+function render() {
+  if (activeTab === "my-claims") renderClaims();
+  else renderFound();
 }
 
-function renderMyClaims(){
-  const rows = myClaims.filter(row => {
-    if(!searchTerm) return true;
-    return matchesFilter(row.item) || matchesFilter(row.finder) || matchesFilter(row.dateRequested) || matchesFilter(row.status);
-  });
+function renderClaims() {
+  const rows = myClaims.filter(x => 
+    x.item.toLowerCase().includes(searchTerm) ||
+    x.finder.toLowerCase().includes(searchTerm)
+  );
 
-  const html = `
+  tableContainer.innerHTML = `
     <table>
       <thead>
         <tr>
@@ -332,34 +804,32 @@ function renderMyClaims(){
           <th>Finders</th>
           <th>Date Requested</th>
           <th>Status</th>
-          <th style="width:170px;text-align:right">Action</th>
+          <th style="text-align:right">Action</th>
         </tr>
       </thead>
       <tbody>
-        ${rows.map(r=>`
-          <tr data-id="${r.id}">
-            <td>${escapeHtml(r.item)}</td>
-            <td>${escapeHtml(r.finder)}</td>
-            <td>${escapeHtml(r.dateRequested)}</td>
-            <td><span class="status ${statusClass(r.status)}">${statusIcon(r.status)} ${caps(r.status)}</span></td>
-            <td class="actions">
-              <button class="btn cancel small" data-action="cancel" data-id="${r.id}">Cancel Request</button>
-            </td>
-          </tr>
-        `).join('')}
+      ${rows.map(r => `
+        <tr>
+          <td>${r.item}</td>
+          <td>${r.finder}</td>
+          <td>${r.dateRequested}</td>
+          <td><span class="status ${statusClass(r.status)}">${statusIcon(r.status)} ${r.status}</span></td>
+          <td style="text-align:right">
+              <button class="btn cancel" onclick="cancelClaim('${r.id}')">Cancel Request</button>
+          </td>
+        </tr>`).join("")}
       </tbody>
     </table>
   `;
-  tableContainer.innerHTML = html;
 }
 
-function renderItemsFound(){
-  const rows = itemsIFound.filter(row => {
-    if(!searchTerm) return true;
-    return matchesFilter(row.item) || matchesFilter(row.claimant) || matchesFilter(row.dateRequested) || matchesFilter(row.status) || matchesFilter(row.foundItem.description);
-  });
+function renderFound() {
+  const rows = itemsIFound.filter(x => 
+    x.item.toLowerCase().includes(searchTerm) ||
+    x.claimant.toLowerCase().includes(searchTerm)
+  );
 
-  const html = `
+  tableContainer.innerHTML = `
     <table>
       <thead>
         <tr>
@@ -367,303 +837,75 @@ function renderItemsFound(){
           <th>Claimant</th>
           <th>Date Requested</th>
           <th>Status</th>
-          <th style="width:170px;text-align:right">Action</th>
         </tr>
       </thead>
       <tbody>
-        ${rows.map(r=>`
-          <tr data-id="${r.id}">
-            <td>${escapeHtml(r.item)}</td>
-            <td>${escapeHtml(r.claimant)}</td>
-            <td>${escapeHtml(r.dateRequested)}</td>
-            <td><span class="status ${statusClass(r.status)}">${statusIcon(r.status)} ${caps(r.status)}</span></td>
-            <td class="actions">
-              <button class="btn view small" data-action="view" data-id="${r.id}">View Details</button>
-            </td>
-          </tr>
-        `).join('')}
+      ${rows.map(r => `
+        <tr>
+          <td>${r.item}</td>
+          <td>${r.claimant}</td>
+          <td>${r.dateRequested}</td>
+          <td><span class="status ${statusClass(r.status)}">${statusIcon(r.status)} ${r.status}</span></td>
+        </tr>`).join("")}
       </tbody>
     </table>
   `;
-  tableContainer.innerHTML = html;
 }
 
-/* -------------------------
-   Utilities & small helpers
-   ------------------------- */
-function statusIcon(s){
-  if(s==='pending') return '🕒';
-  if(s==='approved') return '✔';
-  if(s==='rejected') return '✖';
-  return '';
-}
-function caps(s){ return (s||'').toString().charAt(0).toUpperCase() + (s||'').toString().slice(1); }
-function escapeHtml(str){ return (''+str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-
-/* -------------------------
-   Tab switching
-   ------------------------- */
-tabMyClaims.addEventListener('click',()=>{
-  activeTab='my-claims';
-  tabMyClaims.classList.add('active');
-  tabItemsFound.classList.remove('active');
-  render();
-});
-tabItemsFound.addEventListener('click',()=>{
-  activeTab='items-found';
-  tabItemsFound.classList.add('active');
-  tabMyClaims.classList.remove('active');
-  render();
-});
-
-/* -------------------------
-   Search handling
-   ------------------------- */
-searchInput.addEventListener('input', (e)=>{
-  searchTerm = e.target.value.trim();
-  render();
-});
-clearSearchBtn.addEventListener('click', ()=>{
-  searchTerm = '';
-  searchInput.value = '';
-  render();
-});
-
-/* -------------------------
-   Delegated table actions (cancel, view, etc.)
-   ------------------------- */
-tableContainer.addEventListener('click', (ev)=>{
-  const btn = ev.target.closest('button');
-  if(!btn) return;
-  const action = btn.dataset.action || (btn.classList.contains('view') ? 'view' : (btn.classList.contains('cancel') ? 'cancel': ''));
-  const id = btn.dataset.id;
-  if(action==='cancel') handleCancel(id);
-  if(action==='view') openModal(id);
-});
-
-/* Cancel request in "My Claims" (updates sample state) */
-function handleCancel(id){
-  const idx = myClaims.findIndex(x=>x.id===id);
-  if(idx !== -1){
-    if(!confirm('Cancel this request?')) return;
-    myClaims[idx].status = 'rejected';
-    render();
-    alert('Request cancelled.');
-    return;
-  }
-  // also allow cancel from itemsIFound if needed
-  const idx2 = itemsIFound.findIndex(x=>x.id===id);
-  if(idx2 !== -1){
-    if(!confirm('Cancel this request?')) return;
-    itemsIFound[idx2].status = 'rejected';
-    render();
-    alert('Request cancelled.');
-  }
-}
-
-/* -------------------------
-   Modal actions
-   ------------------------- */
-const modalBackdrop = document.getElementById('modal-backdrop');
-const modalGrid = document.getElementById('modal-grid');
-const modalActions = document.getElementById('modal-actions');
-const modalClose = document.getElementById('modal-close');
-
-
-
-
-
-
-
-
-
-
-function openModal(id){
-  const rec = itemsIFound.find(x=>x.id===id);
-  if(!rec) return;
-
-  // left column - Found item
-  const left = `
-    <div class="card-compare">
-      <div style="text-align:center;font-weight:700;margin-bottom:8px;background:var(--nav-blue);color:#fff;padding:6px;border-radius:6px">Found Item</div>
-      <img src="${escapeHtml(rec.foundItem.image)}" alt="">
-      <div style="font-size:14px"><div class="card-row"><b>Category:</b><div>${escapeHtml(rec.foundItem.category)}</div></div>
-      <div class="card-row"><b>Description:</b><div>${escapeHtml(rec.foundItem.description)}</div></div>
-      <div class="card-row"><b>Location Found:</b><div>${escapeHtml(rec.foundItem.location)}</div></div>
-      <div class="card-row"><b>Date Found:</b><div>${escapeHtml(rec.foundItem.dateFound)}</div></div></div>
-    </div>
-  `;
-
-  // right column - Lost item (claimant's)
-  const right = `
-    <div class="card-compare">
-      <div style="text-align:center;font-weight:700;margin-bottom:8px;background:#222;color:#fff;padding:6px;border-radius:6px">Lost Item</div>
-      <img src="${escapeHtml(rec.lostItem.image)}" alt="">
-      <div style="font-size:14px"><div class="card-row"><b>Category:</b><div>${escapeHtml(rec.lostItem.category)}</div></div>
-      <div class="card-row"><b>Description:</b><div>${escapeHtml(rec.lostItem.description)}</div></div>
-      <div class="card-row"><b>Location (claimed):</b><div>${escapeHtml(rec.lostItem.location)}</div></div>
-      <div class="card-row"><b>Date (claimed):</b><div>${escapeHtml(rec.lostItem.dateLost)}</div></div></div>
-    </div>
-  `;
-
-  modalGrid.innerHTML = left + right;
-
-  // actions
-  modalActions.innerHTML = `
-    <button class="btn approve" id="modal-approve">Approve Request</button>
-    <button class="btn reject" id="modal-reject">Reject Request</button>
-  
-  `;
-
-  // attach actions
-  document.getElementById('modal-approve').onclick = ()=>{
-    if(!confirm('Approve this claim request?')) return;
-    rec.status = 'approved';
-    closeModal();
-    render();
-    alert('Request approved.');
-  };
-  document.getElementById('modal-reject').onclick = ()=>{
-    if(!confirm('Reject this claim request?')) return;
-    rec.status = 'rejected';
-    closeModal();
-    render();
-    alert('Request rejected.');
-  };
- 
-
-  modalBackdrop.style.display = 'flex';
-  modalBackdrop.setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
-}
-
-
-
-
-
-
-
-
-
-
-function closeModal(){
-  modalBackdrop.style.display = 'none';
-  modalBackdrop.setAttribute('aria-hidden','true');
-  document.body.style.overflow = '';
-}
-
-/* modal close handlers */
-modalBackdrop.addEventListener('click', (e)=>{
-  if(e.target === modalBackdrop) closeModal();
-});
-modalClose.addEventListener('click', closeModal);
-
-/* close modal with Escape key */
-document.addEventListener('keyup', (e)=>{
-  if(e.key === 'Escape') closeModal();
-});
-
-/* -------------------------
-   initial render
-   ------------------------- */
-render();
-
-async function handleCancel(id){
-  const result = await Swal.fire({
+function cancelClaim(id) {
+  Swal.fire({
     title: "Cancel Request?",
-    text: "Are you sure you want to cancel this request?",
     icon: "warning",
     showCancelButton: true,
-    confirmButtonColor: "#d63131",
-    cancelButtonColor: "#777",
-    confirmButtonText: "Yes, cancel it",
-    cancelButtonText: "No"
+  }).then(res => {
+    if (!res.isConfirmed) return;
+    const row = myClaims.find(x => x.id === id);
+    row.status = "rejected";
+    render();
   });
-
-  if (!result.isConfirmed) return;
-
-  const idx = myClaims.findIndex(x => x.id === id);
-  if (idx !== -1) {
-    myClaims[idx].status = 'rejected';
-
-    Swal.fire({
-      title: "Cancelled",
-      text: "Your request has been cancelled.",
-      icon: "success",
-      confirmButtonColor: "#24b354"
-    });
-
-    render();
-    return;
-  }
-
-  const idx2 = itemsIFound.findIndex(x => x.id === id);
-  if (idx2 !== -1) {
-    itemsIFound[idx2].status = 'rejected';
-
-    Swal.fire({
-      title: "Cancelled",
-      text: "The request has been cancelled.",
-      icon: "success",
-      confirmButtonColor: "#24b354"
-    });
-
-    render();
-  }
 }
 
-document.getElementById('modal-approve').onclick = async () => {
-  const result = await Swal.fire({
-    title: "Approve Request?",
-    text: "Confirm that this user is the correct owner.",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonColor: "#24b354",
-    cancelButtonColor: "#777",
-    confirmButtonText: "Approve",
-    cancelButtonText: "Cancel"
-  });
-
-  if (!result.isConfirmed) return;
-
-  rec.status = 'approved';
-  closeModal();
+/* search */
+document.getElementById("search-input").oninput = e => {
+  searchTerm = e.target.value.toLowerCase();
   render();
-
-  Swal.fire({
-    title: "Approved",
-    text: "The claim request has been approved.",
-    icon: "success",
-    confirmButtonColor: "#24b354"
-  });
 };
 
-document.getElementById('modal-reject').onclick = async () => {
-  const result = await Swal.fire({
-    title: "Reject Request?",
-    text: "Are you sure you want to reject this claim?",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonColor: "#d63131",
-    cancelButtonColor: "#777",
-    confirmButtonText: "Reject",
-    cancelButtonText: "Cancel"
-  });
-
-  if (!result.isConfirmed) return;
-
-  rec.status = 'rejected';
-  closeModal();
+document.getElementById("clear-search").onclick = () => {
+  searchTerm = "";
+  document.getElementById("search-input").value = "";
   render();
-
-  Swal.fire({
-    title: "Rejected",
-    text: "The claim request has been rejected.",
-    icon: "error",
-    confirmButtonColor: "#d63131"
-  });
 };
 
+/* tabs */
+document.getElementById("tab-my-claims").onclick = () => {
+  activeTab = "my-claims";
+  document.getElementById("tab-my-claims").classList.add("active");
+  document.getElementById("tab-items-found").classList.remove("active");
+  render();
+};
+
+document.getElementById("tab-items-found").onclick = () => {
+  activeTab = "items-found";
+  document.getElementById("tab-items-found").classList.add("active");
+  document.getElementById("tab-my-claims").classList.remove("active");
+  render();
+};
+
+/* notif */
+function toggleNotifications() {
+  const modal = document.getElementById("notifModal");
+  modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+}
+
+window.onclick = e => {
+  const modal = document.getElementById("notifModal");
+  if (e.target === modal) modal.style.display = "none";
+};
+
+/* initial load */
+render();
 </script>
+
 </body>
 </html>

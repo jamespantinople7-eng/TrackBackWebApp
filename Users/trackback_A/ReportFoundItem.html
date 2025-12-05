@@ -447,7 +447,7 @@ function goTo(page) {
 <div class="main">
 
     <div class="top-bar">
-        <h2>My Found Items</h2>
+        <h2>Report Found Items</h2>
 
         <div class="top-right">
             <button class="notification-btn" onclick="toggleNotifications()">
@@ -457,6 +457,43 @@ function goTo(page) {
             <div class="profile-btn" onclick="goTo('profile.html')">
                 <img src="profilePic.jpg" id="profilePath">
             </div>
+        </div>
+    </div>
+
+        <!-- 🔔 NOTIFICATION MODAL -->
+    <div id="notifModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="toggleNotifications()">×</span>
+            <h3>Notifications</h3>
+
+            <!-- FILTER BUTTONS -->
+            <div class="notif-filter">
+                <button class="filter-btn active" onclick="filterNotifs('all')">All</button>
+                <button class="filter-btn" onclick="filterNotifs('unread')">Unread</button>
+            </div>
+
+            <!-- NOTIFICATION LIST -->
+            <ul class="notif-list" id="notifList">
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    New item you reported is now approved.
+                    <span class="notif-time">5 mins ago</span>
+                </li>
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    Someone wants to claim your found item.
+                    <span class="notif-time">1 hr ago</span>
+                </li>
+
+                <li class="notif unread" onclick="markAsRead(this)">
+                    Your profile update earned 5 points!
+                    <span class="notif-time">Yesterday</span>
+                </li>
+
+                <li id="noUnreadMsg" style="display: none; text-align: center; padding: 12px; color: #666; font-style: italic;">
+                    📭 No unread notifications
+                </li>
+            </ul> 
         </div>
     </div>
 
@@ -744,6 +781,202 @@ document.getElementById("submitFound").addEventListener("click", async (e) => {
   });
 });
 </script>
+
+<!-- STATIC NOTIFICATIONS SCRIPT -->
+<script>
+    function toggleNotifications() {
+        document.getElementById("notifModal").style.display = "flex";
+    }
+
+    function closeNotifModal() {
+        document.getElementById("notifModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside the box
+    window.onclick = function(e) {
+        const modal = document.getElementById("notifModal");
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    function showAll() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelectorAll(".unread").forEach(item => item.style.display = "block");
+        document.querySelector(".filter-btn:nth-child(1)").classList.add("active");
+        
+        document.querySelectorAll("#notifList li").forEach(item => {
+            item.style.display = "block";
+        });
+    }
+
+    function showUnread() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelector(".filter-btn:nth-child(2)").classList.add("active");
+
+        document.querySelectorAll("#notifList li").forEach(item => {
+            item.style.display = item.classList.contains("unread") ? "block" : "none";
+        });
+    }
+</script>
+
+<script>
+    function toggleNotifications() {
+        const modal = document.getElementById("notifModal");
+        modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+    }
+
+    // Close on background click
+    window.onclick = function(event) {
+        const modal = document.getElementById("notifModal");
+        if (event.target === modal) modal.style.display = "none";
+    };
+
+    function markAsRead(element) {
+        element.classList.remove("unread");
+        element.classList.add("read");
+
+        updateNotifCount();
+    }
+
+    function updateNotifCount() {
+        const unreadItems = document.querySelectorAll(".notif.unread").length;
+        const countDisplay = document.getElementById("notifCount");
+        const noUnreadMsg = document.getElementById("noUnreadMsg");
+
+        // Update badge count
+        if (unreadItems === 0) {
+            countDisplay.style.display = "none";
+            noUnreadMsg.style.display = "block"; // Show "No unread" when filtering unread
+        } else {
+            countDisplay.textContent = unreadItems;
+            countDisplay.style.display = "inline-block";
+            noUnreadMsg.style.display = "none";
+        }
+
+        // Also hide "No unread" if "All" filter is active (optional polish)
+        const activeFilter = document.querySelector(".filter-btn.active").textContent.trim();
+        if (activeFilter === "All") {
+            noUnreadMsg.style.display = "none";
+        }
+    }
+
+    function filterNotifs(type) {
+        const allNotifs = document.querySelectorAll(".notif");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const noUnreadMsg = document.getElementById("noUnreadMsg");
+
+        // Reset buttons
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        if (type === "all") {
+            filterButtons[0].classList.add("active");
+            allNotifs.forEach(n => n.style.display = "block");
+            noUnreadMsg.style.display = "none"; // hide in "All"
+        } else if (type === "unread") {
+            filterButtons[1].classList.add("active");
+            
+            const unreadCount = Array.from(allNotifs).filter(n => n.classList.contains("unread")).length;
+            
+            allNotifs.forEach(n => {
+                n.style.display = n.classList.contains("unread") ? "block" : "none";
+            });
+
+            // Show/hide "No unread" message
+            noUnreadMsg.style.display = unreadCount === 0 ? "block" : "none";
+        }
+    }
+</script>
+
+<script>
+    function markAsRead(item) {
+        if (item.classList.contains("unread")) {
+            item.classList.remove("unread");
+            item.classList.add("read");
+
+            // update count
+            let count = document.getElementById("notifCount");
+            let newCount = parseInt(count.innerText) - 1;
+            count.innerText = newCount;
+
+            if (newCount <= 0) {
+                count.style.display = "none";
+            }
+        }
+
+        // If "Unread" filter active, hide read items
+        if (document.querySelector(".filter-btn:nth-child(2)").classList.contains("active")) {
+            item.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    function updateUnreadStatus() {
+    const allNotif = document.querySelectorAll(".notif-list li");
+    const unreadNotif = document.querySelectorAll(".notif-list li.unread");
+    const noUnreadMsg = document.getElementById("noUnreadMsg");
+    const notifCount = document.getElementById("notifCount");
+
+        // Update bell count
+        notifCount.innerText = unreadNotif.length;
+
+        if (unreadNotif.length === 0) {
+            noUnreadMsg.style.display = "block";
+        } else {
+            noUnreadMsg.style.display = "none";
+        }
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const notifBtn = document.getElementById("notifBtn");
+    const notificationsDropdown = document.getElementById("notificationsDropdown");
+    const notifCounter = document.getElementById("notifCounter");
+    const notificationsContainer = document.getElementById("notificationsContainer");
+    const noNotifMessage = document.getElementById("noNotif");
+
+        // Toggle dropdown
+        notifBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            notificationsDropdown.classList.toggle("show");
+        });
+
+        // Hide dropdown if clicking outside
+        document.addEventListener("click", function (e) {
+            if (!notificationsDropdown.contains(e.target)) {
+                notificationsDropdown.classList.remove("show");
+            }
+        });
+
+        // Mark notification as Read on click
+        notificationsContainer.addEventListener("click", function (e) {
+            const notif = e.target.closest(".notification");
+            if (!notif || notif.classList.contains("read")) return;
+
+            notif.classList.add("read"); // Mark as read
+            updateUnreadCounter();
+        });
+
+        function updateUnreadCounter() {
+            const unread = notificationsContainer.querySelectorAll(".notification:not(.read)").length;
+
+            if (unread > 0) {
+                notifCounter.textContent = unread;
+                notifCounter.style.display = "flex";
+                noNotifMessage.style.display = "none";
+            } else {
+                notifCounter.style.display = "none";
+                noNotifMessage.style.display = "block";
+            }
+        }
+
+        updateUnreadCounter(); // Run once on page load
+    });
+</script> <!--END SA STATIC NOTIFICATIONS SCRIPT-->
 
 </body>
 </html>

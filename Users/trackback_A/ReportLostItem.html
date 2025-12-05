@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TrackBack — User Dashboard</title>
+<title>TrackBack — Report Lost Items</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<!-- Add this inside <head> or before </body> -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <style>
 /* ---------- GLOBAL ---------- */
 * {
@@ -20,6 +20,11 @@
 body {
     background: #f3f6fb;
     display: flex;
+}
+
+.upload-area.dragover{
+    background:#e2e5ff;
+    border-color:#05005C;
 }
 
 /* ---------- SIDEBAR ---------- */
@@ -282,7 +287,7 @@ body {
 .report-wrapper{
     width:100%;
     max-width:850px;
-    margin:0 auto; /* centers the container */
+    margin:0 auto;
     margin-top:20px;
 }
 
@@ -367,9 +372,9 @@ input, select{
     margin-top:25px;
 }
 
-.buttons button {
-    flex: 1;          /* equal width */
-    margin: 0 5px;    /* spacing */
+.buttons button{
+    flex:1;
+    margin:0 5px;
 }
 
 .next-btn, .back-btn, .submit-btn{
@@ -409,11 +414,9 @@ input, select{
     display:none;
 }
 
-
-
 </style>
-</head>
 
+</head>
 <body>
 
 <!-- SIDEBAR -->
@@ -427,7 +430,7 @@ input, select{
         <div class="menu-item" onclick="goTo('Dashboard.html')">🏠 Dashboard</div>
         <div class="menu-item" onclick="goTo('../Lost And Found Functions/MyLostItem.html')">📦 My Lost Items</div>
         <div class="menu-item active" onclick="goTo('ReportLostItem.html')">📤 Report Lost Item</div>
-        <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
+        <div class="menu-item" onclick="goTo('reportFoundItem.html')">📥 Report Found Item</div>
         <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
         <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
         <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
@@ -444,7 +447,7 @@ function goTo(page) {
 <div class="main">
 
     <div class="top-bar">
-        <h2>My Lost Items</h2>
+        <h2>Report Lost Items</h2>
 
         <div class="top-right">
             <button class="notification-btn" onclick="toggleNotifications()">
@@ -457,74 +460,7 @@ function goTo(page) {
         </div>
     </div>
 
-    <div class="report-wrapper">
-        <div class="report-card">
-
-            <!-- STEP INDICATOR -->
-            <div class="step-indicator">
-                <div class="step-circle active" id="step1Circle">1</div>
-                <div class="step-circle" id="step2Circle">2</div>
-            </div>
-
-            <!-- STEP 1 -->
-            <div id="step1">
-
-                <label class="step-label">Upload Item Photo</label>
-
-                <div class="upload-area" id="uploadArea">
-                    <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png">
-                    <p>Click or drag image here<br><small>(Clear photo helps identification)</small></p>
-                </div>
-
-                <input type="file" id="uploadInput" accept="image/*" style="display:none;">
-
-                <div class="preview-box" id="previewBox">
-                    <img id="previewImg">
-                    <button class="remove-btn" id="removeImg">Remove</button>
-                </div>
-
-                <div class="buttons" style="justify-content:flex-end;">
-                    <button class="next-btn" id="toStep2">Next</button>
-                </div>
-
-            </div>
-
-            <!-- STEP 2 -->
-            <!-- STEP 2 -->
-                <div id="step2" class="hidden">
-                <label>Category *</label>
-                <select id="category" required>
-                    <option value="" disabled selected>Select Category</option>
-                    <option value="1">ID / Cards</option>
-                    <option value="2">Electronics</option>
-                    <option value="3">Clothing</option>
-                    <option value="4">Bags</option>
-                    <option value="5">Accessories</option>
-                    <option value="6">Others</option>
-                </select>
-
-                <label>Item Description *</label>
-                <input id="description" type="text" placeholder="Describe the item you lost" required>
-
-                <label>Where did you lose it? *</label>
-                <input id="locationLost" type="text" placeholder="Enter location" required>
-
-                <label>Date Lost *</label>
-                <input id="dateLost" type="date" required>
-
-                <label>Your Contact (optional)</label>
-                <input id="contactInfo" type="text" placeholder="Phone, email, etc.">
-
-                <div class="buttons">
-                    <button class="back-btn" id="backToStep1">Back</button>
-                    <button class="submit-btn" id="submitLostReport">Submit Report</button>
-                </div>
-                </div>
-
-        </div>
-    </div>
-
-    <!-- 🔔 NOTIFICATION MODAL -->
+        <!-- 🔔 NOTIFICATION MODAL -->
     <div id="notifModal" class="modal">
         <div class="modal-content">
             <span class="close-x" onclick="toggleNotifications()">×</span>
@@ -561,7 +497,73 @@ function goTo(page) {
         </div>
     </div>
 
-        </div>
+    <div class="report-wrapper">
+            <div class="report-card">
+
+                <!-- STEP INDICATOR -->
+                <div class="step-indicator">
+                    <div class="step-circle active" id="step1Circle">1</div>
+                    <div class="step-circle" id="step2Circle">2</div>
+                </div>
+
+                <!-- STEP 1 -->
+                <div id="step1">
+
+                    <label class="step-label">Upload Item Photo</label>
+
+                    <div class="upload-area" id="uploadArea">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png">
+                        <p>Click or drag image here<br><small>(Clear photo helps identification)</small></p>
+                    </div>
+
+                    <input type="file" id="uploadInput" accept="image/*" style="display:none;">
+
+                    <div class="preview-box" id="previewBox">
+                        <img id="previewImg">
+                        <button class="remove-btn" id="removeImg">Remove</button>
+                    </div>
+
+                    <div class="buttons" style="justify-content:flex-end;">
+                        <button class="next-btn" id="toStep2">Next</button>
+                    </div>
+
+                </div>
+
+                <!-- STEP 2 -->
+                <div id="step2" class="hidden">
+
+                    <label>Category *</label>
+
+                    <select id="category" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="1">ID / Cards</option>
+                        <option value="2">Electronics</option>
+                        <option value="3">Clothing</option>
+                        <option value="4">Bags</option>
+                        <option value="5">Accessories</option>
+                        <option value="6">Others</option>
+                    </select>
+
+                    <label>Item Description *</label>
+                    <input id="description" type="text" placeholder="Describe the item you lost" required>
+
+                    <label>Where did you lose it? *</label>
+                    <input id="locationLost" type="text" placeholder="Enter location" required>
+
+                    <label>Date Lost *</label>
+                    <input id="dateLost" type="date" required>
+
+                    <label>Your Contact (optional)</label>
+                    <input id="contactInfo" type="text" placeholder="Phone, email, etc.">
+
+                    <div class="buttons">
+                        <button class="back-btn" id="backToStep1">Back</button>
+                        <button class="submit-btn" id="submitLostReport">Submit Report</button>
+                    </div>
+                </div>
+
+            </div>
+
     </div>
 </div>
 
@@ -631,6 +633,54 @@ function goTo(page) {
     };
 
 </script>
+
+<script>
+    document.getElementById("submitLostReport").addEventListener("click", (e) => {
+    e.preventDefault();
+
+    // Get values
+    const category = document.getElementById("category")?.value;
+    const description = document.getElementById("description")?.value?.trim();
+    const locationLost = document.getElementById("locationLost")?.value?.trim();
+    const dateLost = document.getElementById("dateLost")?.value;
+    const contactInfo = document.getElementById("contactInfo")?.value?.trim();
+    const file = document.getElementById("uploadInput")?.files[0];
+
+    // Validate required fields
+    if (!category || !description || !locationLost || !dateLost) {
+        Swal.fire({
+        title: "Missing Information",
+        text: "Please fill in all required fields.",
+        icon: "warning",
+        confirmButtonText: "OK"
+        });
+        return;
+    }
+
+    // Validate image uploaded
+    if (!file) {
+        Swal.fire({
+        title: "No Photo Uploaded",
+        text: "Please upload a photo of your lost item.",
+        icon: "warning",
+        confirmButtonText: "OK"
+        });
+        return;
+    }
+
+    // ✅ All valid → Show success
+    Swal.fire({
+        title: "Report Submitted!",
+        text: "Your lost item report has been sent successfully.",
+        icon: "success",
+        confirmButtonText: "Great!"
+        }).then(() => {
+            // Optional: redirect to My Lost Items page
+            window.location.href = "../Lost And Found Functions/MyLostItem.html";
+        });
+    });
+</script>
+
 
 <!-- STATIC NOTIFICATIONS SCRIPT -->
 <script>
@@ -826,53 +876,7 @@ function goTo(page) {
 
         updateUnreadCounter(); // Run once on page load
     });
-</script>
-  
-<script>
-document.getElementById("submitLostReport").addEventListener("click", (e) => {
-  e.preventDefault();
+</script> <!--END SA STATIC NOTIFICATIONS SCRIPT-->
 
-  // Get values
-  const category = document.getElementById("category")?.value;
-  const description = document.getElementById("description")?.value?.trim();
-  const locationLost = document.getElementById("locationLost")?.value?.trim();
-  const dateLost = document.getElementById("dateLost")?.value;
-  const contactInfo = document.getElementById("contactInfo")?.value?.trim();
-  const file = document.getElementById("uploadInput")?.files[0];
-
-  // Validate required fields
-  if (!category || !description || !locationLost || !dateLost) {
-    Swal.fire({
-      title: "Missing Information",
-      text: "Please fill in all required fields.",
-      icon: "warning",
-      confirmButtonText: "OK"
-    });
-    return;
-  }
-
-  // Validate image uploaded
-  if (!file) {
-    Swal.fire({
-      title: "No Photo Uploaded",
-      text: "Please upload a photo of your lost item.",
-      icon: "warning",
-      confirmButtonText: "OK"
-    });
-    return;
-  }
-
-  // ✅ All valid → Show success
-  Swal.fire({
-    title: "Report Submitted!",
-    text: "Your lost item report has been sent successfully.",
-    icon: "success",
-    confirmButtonText: "Great!"
-  }).then(() => {
-    // Optional: redirect to My Lost Items page
-    window.location.href = "../Lost And Found Functions/MyLostItem.html";
-  });
-});
-</script>
 </body>
 </html>
