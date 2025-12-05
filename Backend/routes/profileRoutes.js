@@ -10,6 +10,14 @@ router.get("/me", auth, controller.getMe);
 
 // PUT /api/profile/me  -> update profile + optional picture
 // field name "profilePic" for the file
+router.put(
+  "/me",
+  auth,
+  upload.single("profilePic"),
+  controller.updateMe
+);
+
 router.get("/me/stats", auth, controller.getStats);
+
 
 module.exports = router;
