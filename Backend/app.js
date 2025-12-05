@@ -5,8 +5,10 @@ const sequelize = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const foundItemRoutes = require("./routes/foundItemRoutes");
+const lostItemRoutes = require("./routes/lostItemRoutes");
 const claimRoutes = require("./routes/claimRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 
@@ -16,8 +18,10 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/found", foundItemRoutes);
+app.use("/api/lost", lostItemRoutes);
 app.use("/api/claims", claimRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/profile", profileRoutes);
 
 // 🔹 root of the project (TRACKBACKWEBAPP)
 const rootDir = path.join(__dirname, "..");

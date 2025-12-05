@@ -444,9 +444,12 @@ function goTo(page) {
 
         <select id="categoryFilter" class="filter-field">
         <option value="all">All Categories</option>
-        <option value="ID Cards">ID Cards</option>
-        <option value="Wallets/Bags">Wallets/Bags</option>
-        <option value="Electronics">Electronics</option>
+        <option value="1">ID Cards</option>
+        <option value="2">Wallets/Bags</option>
+        <option value="3">Electronics</option>
+        <option value="4">Clothing</option>
+        <option value="5">Documents</option>
+        <option value="6">Personal</option>
         </select>
     </div>
 
@@ -573,36 +576,6 @@ function goTo(page) {
     </div>
 
 </div>
-
-    <script>
-        /* =============== FILTER & SEARCH LOGIC =============== */
-        const searchInput = document.getElementById("searchInput");
-        const statusFilter = document.getElementById("statusFilter");
-        const categoryFilter = document.getElementById("categoryFilter");
-        const items = document.querySelectorAll(".item-card");
-
-        function filterItems() {
-        const searchText = searchInput.value.toLowerCase();
-        const statusValue = statusFilter.value;
-        const categoryValue = categoryFilter.value;
-
-        items.forEach(item => {
-            const title = item.dataset.title.toLowerCase();
-            const itemStatus = item.dataset.status;
-            const itemCategory = item.dataset.category;
-
-            const matchesSearch = title.includes(searchText);
-            const matchesStatus = statusValue === "all" || itemStatus === statusValue;
-            const matchesCategory = categoryValue === "all" || itemCategory === categoryValue;
-
-            item.style.display = matchesSearch && matchesStatus && matchesCategory ? "block" : "none";
-        });
-        }
-
-        searchInput.addEventListener("input", filterItems);
-        statusFilter.addEventListener("change", filterItems);
-        categoryFilter.addEventListener("change", filterItems);
-    </script>
 
 <script type="module">
     import { profilePath } from "../utils/user.js";
@@ -806,6 +779,124 @@ function goTo(page) {
 
         updateUnreadCounter(); // Run once on page load
     });
+</script>
+<script type="module">
+import { getMyLostItems } from "../Controllers/Lost And Found Functions/GetLostItems.js";
+
+// HTML elements
+const itemsGrid = document.getElementById("itemsGrid");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+
+let allItems = []; // full list from backend
+
+// ============================
+// 1️⃣ Load Lost Items
+// ============================
+async function loadLostItems() {
+  const result = await getMyLostItems();
+
+  if (!result.success) {
+    itemsGrid.innerHTML = `<p style="color:red;">Failed to load items: ${result.message}</p>`;
+    return;
+  }
+
+  allItems = result.data.data; // backend sends { success, data }
+  renderItems(allItems);
+}
+
+// ============================
+// 2️⃣ Render Items to Grid
+// ============================
+function renderItems(items) {
+  if (!items.length) {
+    itemsGrid.innerHTML = `<p style="text-align:center;color:#777;">No lost items found.</p>`;
+    return;
+  }
+
+  itemsGrid.innerHTML = ""; // clear grid
+
+  items.forEach(item => {
+    const img = item.PhotoPath ?? "BackgroundTB.jpg";
+    const status = "lost";
+    const category = item.CategoryID;
+    const title = item.Description.substring(0, 20) + "..."; // shorten
+
+    const card = `
+      <div class="item-card"
+        data-status="${status}"
+        data-category="${category}"
+        data-title="${item.Description.toLowerCase()}">
+
+        <div class="status lost">Lost</div>
+        <img src="${img}">
+
+        <div class="item-info">
+          <h3>${title} <span>(${category})</span></h3>
+          <div class="details">
+            ${item.Description}<br>
+            📅 ${new Date(item.DateLost).toLocaleDateString()}<br>
+            📍 ${item.LocationLose}<br>
+          </div>
+        </div>
+      </div>
+    `;
+
+    itemsGrid.insertAdjacentHTML("beforeend", card);
+  });
+}
+
+// ============================
+// 3️⃣ Filtering Logic
+// ============================
+function applyFilters() {
+  const searchValue = searchInput.value.toLowerCase();
+  const statusValue = statusFilter.value;
+  const categoryValue = categoryFilter.value;
+
+  let visibleCount = 0;
+
+  document.querySelectorAll(".item-card").forEach(card => {
+    const matchesSearch = card.dataset.title.includes(searchValue);
+    const matchesStatus = statusValue === "all" || card.dataset.status === statusValue;
+    const matchesCategory = categoryValue === "all" || card.dataset.category === categoryValue;
+
+    const isVisible = matchesSearch && matchesStatus && matchesCategory;
+
+    card.style.display = isVisible ? "block" : "none";
+
+    if (isVisible) visibleCount++;
+  });
+
+  // Show "no items found" message
+  showNoItemsMessage(visibleCount);
+}
+
+function showNoItemsMessage(visibleCount) {
+  let msg = document.getElementById("noItemsMsg");
+
+  if (!msg) {
+    msg = document.createElement("p");
+    msg.id = "noItemsMsg";
+    msg.style.textAlign = "center";
+    msg.style.color = "#777";
+    msg.style.fontSize = "16px";
+    msg.style.marginTop = "20px";
+    itemsGrid.parentNode.appendChild(msg);
+  }
+
+  msg.textContent = visibleCount === 0 ? "No items match your search or filter." : "";
+}
+
+searchInput.addEventListener("input", applyFilters);
+statusFilter.addEventListener("change", applyFilters);
+categoryFilter.addEventListener("change", applyFilters);
+
+// ============================
+// 4️⃣ Load lost items on page load
+// ============================
+loadLostItems();
 </script>
 
 </body>

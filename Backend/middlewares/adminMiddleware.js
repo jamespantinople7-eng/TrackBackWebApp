@@ -1,8 +1,9 @@
-const { error } = require("../utils/response");
-
-module.exports = (req, res, next) => {
-  if (req.user.Role !== "Admin") {
-    return error(res, "Admin access required", 403);
+module.exports = function isAdmin(req, res, next) {
+  if (!req.user || req.user.Role !== "Admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Admins only",
+    });
   }
   next();
 };

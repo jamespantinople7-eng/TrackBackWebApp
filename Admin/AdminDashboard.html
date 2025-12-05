@@ -361,7 +361,7 @@
   <!-- HEADER -->
   <header class="dashboard-header">
     <div class="header-left">
-      <img src="../Users/trackback_A/logo_TB.png" class="header-logo" alt="logo">
+      <img src="logo_TB.png" class="header-logo" alt="logo">
       <h2>TrackBack — Admin</h2>
     </div>
 
@@ -423,47 +423,6 @@
               onclick="exportReport('csv')">Export CSV</button></div>
         </div>
 
-        <div class="panel" style="display:flex; gap:16px;">
-          <div style="flex:2">
-            <h3>Latest lost & found reports</h3>
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Item</th>
-                  <th>Category</th>
-                  <th>Location</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="latestReports">
-                <tr>
-                  <td>School ID</td>
-                  <td>ID Cards</td>
-                  <td>Canteen</td>
-                  <td><span class="status-pill status-verified">Available</span></td>
-                  <td><button class="action-btn btn-primary p-sm" onclick="openClaim(1)">Claim</button> <button
-                      class="action-btn btn-ghost p-sm" onclick="editItem(1)">Edit</button></td>
-                </tr>
-                <tr>
-                  <td>Smart Watch</td>
-                  <td>Electronics</td>
-                  <td>Library</td>
-                  <td><span class="status-pill status-new">New</span></td>
-                  <td><button class="action-btn btn-primary p-sm" onclick="openClaim(2)">Claim</button> <button
-                      class="action-btn btn-ghost p-sm" onclick="editItem(2)">Edit</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div style="flex:1">
-            <h3>Notifications</h3>
-            <div id="adminOverviewNotifications" style="margin-top:8px;">
-              <!-- latest notifications (max 3) rendered via JS -->
-            </div>
-          </div>
-
       </section>
 
       <!-- USERS SECTION -->
@@ -522,19 +481,14 @@
                 <th>Item</th>
                 <th>Owner</th>
                 <th>Category</th>
-                <th>Matched</th>
-                <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
+            <tbody id="lostItemsTableBody">
+              <!-- <tr>
                 <td>iPhone 12</td>
                 <td>A. Student</td>
                 <td>Electronics</td>
-                <td>No</td>
-                <td>btn archive</td>
-                <!-- <td><button class="action-btn btn-primary p-sm" onclick="manualMatch(201)">Manual Match</button></td> -->
-              </tr>
+              </tr> -->
             </tbody>
           </table>
         </div>
@@ -751,7 +705,7 @@
 
 <script type="module">
   import { getAdminNotifications, markNotificationReadAdmin } from "./Controllers/Notifications.js";
-  import { getAllFoundItems } from "./Controllers/Lost And Found Functions/FoundItems.js";
+  import { getAllFoundItemsAdmin, approveFoundItem, rejectFoundItem } from "./Controllers/Lost And Found Functions/FoundItems.js";
 
   // Helper: "time ago" formatting
   function timeAgo(dateStr) {
@@ -872,70 +826,120 @@
   };
 
   function renderFoundItems(items) {
-    const tbody = document.getElementById("foundItemsTableBody");
-    if (!tbody) return;
+  const tbody = document.getElementById("foundItemsTableBody");
+  if (!tbody) return;
 
-    if (!items.length) {
-      tbody.innerHTML = `
+  if (!items || !items.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" class="muted">No found items yet.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = items
+    .map((item) => {
+      const categoryName = CATEGORY_MAP[String(item.CategoryID)] || "Other";
+      const status = item.Status || "Unknown";
+
+      // choose status pill style
+      let statusClass = "status-verified"; // default
+      if (status === "Admin Approval" || status === "New") statusClass = "status-new";
+      if (status === "Claimed") statusClass = "status-claimed";
+
+      // 🧍 reporter from item.User (or fallbacks)
+      let reporterName = "";
+
+      console.log("Found item row (admin):", item);
+
+      if (item.User) {
+        const first = item.User.FirstName || "";
+        const last = item.User.LastName || "";
+        const fullName = `${first} ${last}`.trim();
+        reporterName = fullName || item.User.Email || "";
+      } else if (item.ReporterName) {
+        reporterName = item.ReporterName;
+      } else if (item.UserID) {
+        reporterName = `User ${item.UserID}`;
+      } else {
+        reporterName = "—";
+      }
+
+      // buttons: Accept/Reject for Admin Approval, Edit otherwise
+      let actionButtons ="-";
+
+      if (status === "Admin Approval") {
+        actionButtons = `
+          <button class="action-btn btn-primary p-sm" onclick="approveFoundItem('${item.ItemID}')">
+            Accept
+          </button>
+          <button class="action-btn btn-ghost p-sm" onclick="rejectFoundItem('${item.ItemID}')">
+            Reject
+          </button>
+        `;
+      }
+
+      return `
         <tr>
-          <td colspan="5" class="muted">No found items yet.</td>
+          <td>${item.Description || "Found item"}</td>
+          <td>${reporterName}</td>
+          <td>${categoryName}</td>
+          <td><span class="status-pill ${statusClass}">${status}</span></td>
+          <td>${actionButtons}</td>
         </tr>
       `;
-      return;
-    }
+    })
+    .join("");
+}
 
-    tbody.innerHTML = items
-      .map((item) => {
-        const categoryName = CATEGORY_MAP[String(item.CategoryID)] || "Other";
-        const status = item.Status || "Unknown";
 
-        // choose status pill style
-        let statusClass = "status-verified"; // default
-        if (status === "Admin Approval" || status === "New") statusClass = "status-new";
-        if (status === "Claimed") statusClass = "status-claimed";
 
-        return `
-          <tr>
-            <td>${item.Description || "Found item"}</td>
-            <td>${item.UserID || "Unknown reporter"}</td>
-            <td>${categoryName}</td>
-            <td><span class="status-pill ${statusClass}">${status}</span></td>
-            <td>
-              <!-- you can replace these with real actions -->
-              <button class="action-btn btn-ghost p-sm" onclick="editItem('${item.ItemID}')">Edit</button>
-            </td>
-          </tr>
-        `;
-      })
-      .join("");
-  }
 
   async function loadFoundItemsAndStats() {
-    try {
-      const result = await getAllFoundItems();
-      const items = result.data?.data || result.data || result || [];
-      const list = Array.isArray(items) ? items : [];
+  try {
+    const result = await getAllFoundItemsAdmin();
+    const items = result.data?.data || result.data || result || [];
 
-      // New reports = Status === "Admin Approval"
-      const newReports = list.filter((i) => i.Status === "Admin Approval").length;
-      const statNewReports = document.getElementById("statNewReports");
-      if (statNewReports) {
-        statNewReports.textContent = newReports;
-      }
+    const list = Array.isArray(items) ? items : [];
 
-      renderFoundItems(list);
-    } catch (err) {
-      console.error(err);
-      const tbody = document.getElementById("foundItemsTableBody");
-      if (tbody) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="muted">${err.message || "Failed to load found items."}</td>
-          </tr>
-        `;
-      }
+    const newReports = list.filter((i) => i.Status === "Admin Approval").length;
+    const statNewReports = document.getElementById("statNewReports");
+    if (statNewReports) statNewReports.textContent = newReports;
+
+    renderFoundItems(list);
+  } catch (err) {
+    console.error(err);
+    const tbody = document.getElementById("foundItemsTableBody");
+    if (tbody) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="muted">${err.message || "Failed to load found items."}</td>
+        </tr>
+      `;
     }
   }
+}
+
+window.approveFoundItem = async function (itemId) {
+    const res = await approveFoundItem(itemId);
+    if (!res.success) {
+      alert(res.message || "Failed to approve item");
+      return;
+    }
+    alert("Item approved");
+    loadFoundItemsAndStats(); // reload table
+  };
+
+  window.rejectFoundItem = async function (itemId) {
+    const res = await rejectFoundItem(itemId);
+    if (!res.success) {
+      alert(res.message || "Failed to reject item");
+      return;
+    }
+    alert("Item rejected");
+    loadFoundItemsAndStats(); // reload table
+  };
 
   // ---------------- INIT ----------------
 
@@ -944,6 +948,75 @@
 
   // (optional) refresh notifications every 30s:
   // setInterval(loadNotifications, 30000);
+
+import { getAllLostItemsAdmin } from "./Controllers/Lost And Found Functions/LostItems.js";
+
+const LOST_CATEGORY_MAP = {
+  "1": "ID Cards",
+  "2": "Wallets / Bags",
+  "3": "Electronics",
+  "4": "Clothing",
+  "5": "Documents",
+  "6": "Personal",
+};
+
+function renderLostItemsAdmin(items) {
+  const tbody = document.getElementById("lostItemsTableBody");
+  if (!tbody) return;
+
+  if (!items || items.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3" class="muted">No lost items found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = items
+    .map(item => {
+      // Owner name
+      const owner = item.User
+        ? `${item.User.FirstName} ${item.User.LastName}`
+        : `User ${item.UserID}`;
+
+      // Category name
+      const category = LOST_CATEGORY_MAP[item.CategoryID] || "Other";
+
+      return `
+        <tr>
+          <td>${item.Description}</td>
+          <td>${owner}</td>
+          <td>${category}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+// LOAD LOST ITEMS
+async function loadLostItemsAdmin() {
+  try {
+    const result = await getAllLostItemsAdmin();
+
+    // Your response structure is:
+    // { success: true, data: [ ... ] }
+    const items = result.data || [];
+
+    renderLostItemsAdmin(items);
+  } catch (err) {
+    console.error("Error loading lost items:", err);
+
+    document.getElementById("lostItemsTableBody").innerHTML = `
+      <tr>
+        <td colspan="3" class="muted">Failed to load items.</td>
+      </tr>
+    `;
+  }
+}
+
+// Call on page load
+loadLostItemsAdmin();
 </script>
 
 </body>
