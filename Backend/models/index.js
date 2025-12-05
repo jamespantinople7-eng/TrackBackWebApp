@@ -5,6 +5,7 @@ const User = require("./users.model");
 const Notifications = require("./notifications.model");
 const Categories = require("./categories.model");
 const FoundItems = require("./found_items.model");
+const LostItems = require("./lost_items.model");
 const ItemStatusHistory = require("./item_status_history.model");
 const ItemAnalytics = require("./item_analytics.model");
 const ItemMatch = require("./item_match.model");
@@ -44,12 +45,19 @@ SystemLogs.belongsTo(User, { foreignKey: "UserID" });
 User.hasMany(PasswordResetTokens, { foreignKey: "UserID" });
 PasswordResetTokens.belongsTo(User, { foreignKey: "UserID" });
 
+User.hasMany(LostItems, { foreignKey: "UserID" });
+LostItems.belongsTo(User, { foreignKey: "UserID" });
+
+Categories.hasMany(LostItems, { foreignKey: "CategoryID" });
+LostItems.belongsTo(Categories, { foreignKey: "CategoryID" });
+
 module.exports = {
   sequelize,
   User,
   Notifications,
   Categories,
   FoundItems,
+  LostItems,
   ItemStatusHistory,
   ItemAnalytics,
   ItemMatch,

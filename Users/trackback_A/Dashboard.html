@@ -606,7 +606,11 @@ body {
     opacity: 0.6;
 }
 
-
+.claim-btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: #9aa0c4;
+}
 </style>
 </head>
 
@@ -821,117 +825,14 @@ function goTo(page) {
 
     </div>
 </div>
-
-
-    <!-- LATEST LOST ITEMS -->
-    <div class="latest">
-        <h3>Latest Found Reports</h3>
-
-        <div class="card-container">
-
-            <!-- Card 1 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>School ID</h4>
-                    <p>Category: ID Cards</p>
-                    <p>📍 Canteen</p>
-                    <p>📅 4 hrs ago</p>
-                </div>
-                <button class="claim-btn" onclick="goTo('ClaimAnItem.html')">Claim Request</button>
+<div class="latest">
+            <h3>Latest Lost Reports</h3>
+            <div class="card-container" id="latestLostContainer">
+                <!-- dynamic cards will be injected here -->
             </div>
+        </div>
 
-            <!-- Card 2 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Smart Watch</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Library</p>
-                    <p>📅 2 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Black Backpack</h4>
-                    <p>Category: Bags</p>
-                    <p>📍 Gym</p>
-                    <p>📅 1 hr ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Notebook</h4>
-                    <p>Category: Books</p>
-                    <p>📍 Room 201</p>
-                    <p>📅 30 mins ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Jacket</h4>
-                    <p>Category: Clothing</p>
-                    <p>📍 Parking Area</p>
-                    <p>📅 5 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Calculator</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Science Building</p>
-                    <p>📅 3 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Cellphone</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Science Building</p>
-                    <p>📅 5 hrs ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
-
-            <!-- Card 8 -->
-            <div class="item-card">
-                <span class="available-tag">Available</span>
-                <div class="item-image"><img src="BackgroundTB.jpg"></div>
-                <div class="item-content">
-                    <h4>Tablet</h4>
-                    <p>Category: Electronics</p>
-                    <p>📍 Library</p>
-                    <p>📅 1 hr ago</p>
-                </div>
-                <button class="claim-btn">Claim Request</button>
-            </div>
+  
 
     <!-- 🔔 NOTIFICATION MODAL -->
     <div id="notifModal" class="modal">
@@ -974,12 +875,6 @@ function goTo(page) {
     </div>
 </div>
 
-<script type="module">
-    import { profilePath } from "../utils/user.js";
-    const profilePathDisplay = document.querySelector("#profilePath")
-
-    profilePath != null ? profilePathDisplay.src = profilePath : profilePathDisplay.src = "../../uploads/default.png"
-</script>
 
 <script>
     function toggleNotifications() {
@@ -1174,6 +1069,7 @@ function goTo(page) {
 
         updateUnreadCounter(); // Run once on page load
     });
+<<<<<<< Updated upstream
 
 
 </script>
@@ -1200,5 +1096,160 @@ function goTo(page) {
     });
 }
 </script>
+=======
+</script>
+<script type="module">
+        import { profilePath } from "../utils/user.js";
+        import { getAllFoundItems } from "../Controllers/Lost And Found Functions/FoundItems.js";
+        import { baseURL } from "../Controllers/baseURL.js"; // adjust path if your baseURL.js is elsewhere
+        import { requireUserSession, logout } from "../utils/session.js";
+
+        // Redirects away if not a normal user
+        // requireUserSession();
+
+        window.logoutBtn = function () {
+            if (confirm("Do you wish to continue?")) {
+                logout();                      // just clears token + user
+                window.location.href = "LogInPage.html"; // you control redirect
+            }
+        };
+
+
+        // set profile picture
+        const profilePathDisplay = document.querySelector("#profilePath");
+        profilePathDisplay.src = profilePath ?? "../../uploads/default.png";
+
+        // map CategoryID -> readable name
+        const CATEGORY_MAP = {
+            "1": "ID Cards",
+            "2": "Wallets / Bags",
+            "3": "Electronics",
+            "4": "Clothing",
+            "5": "Documents",
+            "6": "Personal",
+        };
+
+        function formatTimeAgo(dateString) {
+            if (!dateString) return "";
+            const date = new Date(dateString);
+            if (isNaN(date)) return "";
+
+            const diffMs = Date.now() - date.getTime();
+            const diffMin = Math.floor(diffMs / 60000);
+            if (diffMin < 1) return "just now";
+            if (diffMin < 60) return `${diffMin} min${diffMin === 1 ? "" : "s"} ago`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `${diffHr} hr${diffHr === 1 ? "" : "s"} ago`;
+            const diffDay = Math.floor(diffHr / 24);
+            return `${diffDay} day${diffDay === 1 ? "" : "s"} ago`;
+        }
+
+        async function loadLatestItems() {
+  const container = document.getElementById("latestLostContainer");
+  container.innerHTML = "<p>Loading latest reports...</p>";
+
+  const result = await getAllFoundItems();
+
+  if (!result.success) {
+    container.innerHTML = `<p style="color:red;">${result.message || "Failed to load items."}</p>`;
+    return;
+  }
+
+  // depending on your success() response: { success:true, data: items }
+  const items = result.data?.data || result.data || [];
+
+  if (!items || items.length === 0) {
+    container.innerHTML = "<p>No lost items reported yet.</p>";
+    return;
+  }
+
+  const backendRoot = baseURL;
+
+  // skip items still waiting for admin approval
+  const visibleItems = items.filter(item => item.Status !== "Admin Approval");
+
+  // ✅ if nothing remains after filtering, show a message
+  if (visibleItems.length === 0) {
+    container.innerHTML = "<p>No items available yet. All current reports are waiting for admin approval.</p>";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  visibleItems.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+
+    const categoryName = CATEGORY_MAP[String(item.CategoryID)] || "Unknown";
+    const timeAgo = formatTimeAgo(item.DateReported);
+
+    const imgSrc = item.PhotoPath
+      ? (item.PhotoPath.startsWith("http")
+          ? item.PhotoPath
+          : `${backendRoot}${item.PhotoPath}`)
+      : "BackgroundTB.jpg";
+
+      const isPending = item.Status === "Pending";
+
+    card.innerHTML = `
+      <span class="available-tag">${item.Status || "Available"}</span>
+      <div class="item-image">
+        <img src="${imgSrc}" alt="Found item">
+      </div>
+      <div class="item-content">
+        <h4>${item.Description || "Lost Item"}</h4>
+        <p>Category: ${categoryName}</p>
+        <p>📍 ${item.LocationFound || "Unknown location"}</p>
+        <p>📅 ${timeAgo}</p>
+      </div>
+      <button class="claim-btn" ${isPending ? "disabled" : ""}>
+        ${isPending ? "Pending Approval" : "Claim Request"}
+      </button>
+    `;
+
+    const claimBtn = card.querySelector(".claim-btn");
+    
+    if (!isPending) {
+    claimBtn.addEventListener("click", () => {
+      handleClaimRequest(item);   // defined below
+    });
+  }
+
+    container.appendChild(card);
+  });
+}
+
+loadLatestItems();
+
+// Claim
+import { createClaim } from "../Controllers/Lost And Found Functions/Claims.js";
+// make sure this import is at the top of the module with the others
+
+async function handleClaimRequest(item) {
+  // basic confirmation
+  const ok = confirm(`Send claim request for "${item.Description || "this item"}"?`);
+  if (!ok) return;
+
+  // optional note
+  const note = prompt("Optional note to the admin / finder (leave blank if none):", "") || "";
+
+  try {
+    const result = await createClaim(item.ItemID, note);
+
+    if (!result.success) {
+      alert(result.message || "Failed to send claim request.");
+      return;
+    }
+
+    alert("Your claim request has been submitted. Please wait for admin approval.");
+  } catch (err) {
+    console.error(err);
+    alert(err.message || "Something went wrong while sending your claim.");
+  }
+}
+
+
+    </script>
+>>>>>>> Stashed changes
 </body>
 </html>

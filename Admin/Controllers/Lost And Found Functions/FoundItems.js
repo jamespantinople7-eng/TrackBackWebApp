@@ -1,133 +1,78 @@
+// Controllers/Lost And Found Functions/FoundItems.js (admin helper)
 import { baseURL } from "../baseURL.js";
 
-/**
- * itemData shape:
- * {
- *   file,                // File from <input type="file">
- *   CategoryID,
- *   Description,
- *   LocationFound,
- *   ContactInfo,
- *   DateFound,
- *   ClaimLocation
- * }
- */
-export async function reportFoundItem(itemData) {
+export async function getAllFoundItemsAdmin() {
   try {
     const token = localStorage.getItem("token");
-    if (!token) {
-      throw new Error("You must be logged in to report a found item.");
-    }
+    if (!token) throw new Error("Not authenticated");
 
-    const {
-      file,
-      CategoryID,
-      Description,
-      LocationFound,
-      ContactInfo,
-      DateFound,
-      ClaimLocation,
-    } = itemData;
-
-    const formData = new FormData();
-
-    // image file → field name must match multer: upload.single("photo")
-    if (file) {
-      formData.append("photo", file);
-    }
-
-    // text fields (names must match what backend expects: req.body.CategoryID, etc.)
-    if (CategoryID !== undefined && CategoryID !== null) {
-      formData.append("CategoryID", CategoryID);
-    }
-    if (Description !== undefined && Description !== null) {
-      formData.append("Description", Description);
-    }
-    if (LocationFound !== undefined && LocationFound !== null) {
-      formData.append("LocationFound", LocationFound);
-    }
-    if (ContactInfo !== undefined && ContactInfo !== null) {
-      formData.append("ContactInfo", ContactInfo);
-    }
-    if (DateFound !== undefined && DateFound !== null) {
-      formData.append("DateFound", DateFound);
-    }
-    if (ClaimLocation !== undefined && ClaimLocation !== null) {
-      formData.append("ClaimLocation", ClaimLocation);
-    }
-
-    // Optional: log to debug what we're actually sending
-    // for (const [k, v] of formData.entries()) console.log(k, v);
-
-    const response = await fetch(`${baseURL}/api/found`, {
-      method: "POST",
+    const res = await fetch(`${baseURL}/api/found/admin/all`, {
       headers: {
-        // DO NOT set Content-Type; browser sets the multipart boundary
         Authorization: `Bearer ${token}`,
       },
-      body: formData,
     });
 
-    const data = await response.json();
+    const data = await res.json();
 
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to report found item");
+    if (!res.ok) {
+      throw new Error(data.message || "Failed to load items");
     }
 
+    // success(res, items) -> { success: true, data: items, ... }
     return { success: true, data };
   } catch (err) {
     return { success: false, message: err.message };
   }
 }
 
-// GET /api/found/me – unchanged
-export async function getMyFoundItems() {
+export async function approveFoundItem(itemId) {
   try {
     const token = localStorage.getItem("token");
-    if (!token) {
-      throw new Error("You must be logged in.");
-    }
+    if (!token) throw new Error("You must be logged in as admin.");
 
-    const response = await fetch(`${baseURL}/api/found/me`, {
+    const res = await fetch(`${baseURL}/api/found/${itemId}/approve`, {
+      method: "PATCH",
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
 
-    const data = await response.json();
+    const data = await res.json().catch(() => ({}));
 
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to load items");
+    if (!res.ok) {
+      console.error("Approve error payload:", data);
+      throw new Error(data.message || "Failed to approve item.");
     }
 
     return { success: true, data };
   } catch (err) {
+    console.error("approveFoundItem error:", err);
     return { success: false, message: err.message };
   }
 }
 
-export async function getAllFoundItems() {
+export async function rejectFoundItem(itemId) {
   try {
     const token = localStorage.getItem("token");
-    // if your GET /api/found is public, you can skip this part & headers
-    if (!token) {
-      throw new Error("You must be logged in.");
-    }
+    if (!token) throw new Error("You must be logged in as admin.");
 
-    const response = await fetch(`${baseURL}/api/found`, {
+    const res = await fetch(`${baseURL}/api/found/${itemId}/reject`, {
+      method: "PATCH",
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
 
-    const data = await response.json();
+    const data = await res.json().catch(() => ({}));
 
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to load items");
+    if (!res.ok) {
+      console.error("Reject error payload:", data);
+      throw new Error(data.message || "Failed to reject item.");
     }
 
     return { success: true, data };
   } catch (err) {
+    console.error("rejectFoundItem error:", err);
     return { success: false, message: err.message };
   }
 }

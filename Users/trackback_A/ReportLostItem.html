@@ -876,6 +876,7 @@ function goTo(page) {
 
         updateUnreadCounter(); // Run once on page load
     });
+<<<<<<< Updated upstream
 </script> <!--END SA STATIC NOTIFICATIONS SCRIPT-->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -903,5 +904,89 @@ function logoutConfirm() {
 }
 </script>
 
+=======
+</script>
+  
+<script type="module">
+import { reportLostItem } from "../Controllers/Lost And Found Functions/LostItems.js";
+
+document.getElementById("submitLostReport").addEventListener("click", async (e) => {
+  e.preventDefault();
+
+  // Get values
+  const category = document.getElementById("category")?.value;
+  const description = document.getElementById("description")?.value?.trim();
+  const locationLost = document.getElementById("locationLost")?.value?.trim();
+  const dateLost = document.getElementById("dateLost")?.value;
+  const contactInfo = document.getElementById("contactInfo")?.value?.trim();
+  const file = document.getElementById("uploadInput")?.files[0];
+
+  // Validate required fields
+  if (!category || !description || !locationLost || !dateLost) {
+    Swal.fire({
+      title: "Missing Information",
+      text: "Please fill in all required fields.",
+      icon: "warning",
+      confirmButtonText: "OK"
+    });
+    return;
+  }
+
+  // Validate image uploaded
+  if (!file) {
+    Swal.fire({
+      title: "No Photo Uploaded",
+      text: "Please upload a photo of your lost item.",
+      icon: "warning",
+      confirmButtonText: "OK"
+    });
+    return;
+  }
+
+  // Build data for backend
+  const payload = {
+    file,
+    CategoryID: category,
+    Description: description,
+    LocationLost: locationLost,
+    DateLost: dateLost,
+    ContactInfo: contactInfo,
+  };
+
+  // 🔄 Show loading Swal while submitting
+  Swal.fire({
+    title: "Submitting Report...",
+    text: "Please wait while we upload your lost item report.",
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading(),
+  });
+
+  const result = await reportLostItem(payload);
+
+  if (!result.success) {
+    Swal.fire({
+      title: "Submission Failed",
+      text: result.message || "An error occurred while submitting your report.",
+      icon: "error",
+      confirmButtonText: "OK"
+    });
+    return;
+  }
+
+  // 🎉 Success message
+  Swal.fire({
+    title: "Report Submitted!",
+    text: "Your lost item report has been sent successfully.",
+    icon: "success",
+    confirmButtonText: "Great!"
+  }).then((res) => {
+    setTimeout(()=>{
+        window.location.href = "../Lost And Found Functions/MyLostItem.html";
+    }, 2000)
+  });
+});
+</script>
+
+>>>>>>> Stashed changes
 </body>
 </html>
