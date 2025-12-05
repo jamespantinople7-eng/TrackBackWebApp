@@ -957,6 +957,28 @@ document.getElementById("submitLostReport").addEventListener("click", async (e) 
   });
 });
 </script>
-
+<script>
+    function logoutConfirm() {
+    Swal.fire({
+        title: 'Are you sure you want to log out?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Logged out successfully!',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = 'LandingPage.html';
+            });
+        }
+    });
+}
+</script>
 </body>
 </html>
