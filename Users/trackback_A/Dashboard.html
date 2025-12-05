@@ -6,7 +6,7 @@
 <title>TrackBack — User Dashboard</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
 /* ---------- GLOBAL ---------- */
 * {
@@ -626,7 +626,9 @@ body {
         <div class="menu-item" onclick="goTo('ReportFoundItem.html')">📥 Report Found Item</div>
         <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
         <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
-        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
+        <div class="menu-item" onclick="logoutConfirm()">🚪 Logout</div>
+
+
     </div>
 </div>
 
@@ -1172,7 +1174,31 @@ function goTo(page) {
 
         updateUnreadCounter(); // Run once on page load
     });
-</script>
 
+
+</script>
+<script>
+    function logoutConfirm() {
+    Swal.fire({
+        title: 'Are you sure you want to log out?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Logged out successfully!',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = 'LandingPage.html';
+            });
+        }
+    });
+}
+</script>
 </body>
 </html>
