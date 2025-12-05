@@ -1069,34 +1069,6 @@ function goTo(page) {
 
         updateUnreadCounter(); // Run once on page load
     });
-<<<<<<< Updated upstream
-
-
-</script>
-<script>
-    function logoutConfirm() {
-    Swal.fire({
-        title: 'Are you sure you want to log out?',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No',
-        reverseButtons: true
-    }).then((result) => {
-        if (result.isConfirmed) {
-            Swal.fire({
-                title: 'Logged out successfully!',
-                icon: 'success',
-                timer: 1500,
-                showConfirmButton: false
-            }).then(() => {
-                window.location.href = 'LandingPage.html';
-            });
-        }
-    });
-}
-</script>
-=======
 </script>
 <script type="module">
         import { profilePath } from "../utils/user.js";
@@ -1250,6 +1222,5 @@ async function handleClaimRequest(item) {
 
 
     </script>
->>>>>>> Stashed changes
 </body>
 </html>
