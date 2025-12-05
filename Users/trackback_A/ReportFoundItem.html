@@ -433,7 +433,7 @@ input, select{
         <div class="menu-item active" onclick="goTo('reportFoundItem.html')">📥 Report Found Item</div>
         <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
         <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
-        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
+        <div class="menu-item" onclick="logoutConfirm()">🚪 Logout</div>
     </div>
 </div>
 
@@ -572,89 +572,6 @@ function goTo(page) {
 <!-- ========================================================= -->
 <!-- ======================= SCRIPT ========================== -->
 <!-- ========================================================= -->
-<!-- <script>
-// STEP SWITCHING
-const step1 = document.getElementById("step1");
-const step2 = document.getElementById("step2");
-const step1Circle = document.getElementById("step1Circle");
-const step2Circle = document.getElementById("step2Circle");
-
-document.getElementById("toStep2").onclick = () => {
-    step1.classList.add("hidden");
-    step2.classList.remove("hidden");
-    step1Circle.classList.remove("active");
-    step2Circle.classList.add("active");
-};
-
-document.getElementById("backToStep1").onclick = () => {
-    step2.classList.add("hidden");
-    step1.classList.remove("hidden");
-    step2Circle.classList.remove("active");
-    step1Circle.classList.add("active");
-};
-
-// IMAGE UPLOAD FUNCTIONALITY
-const uploadArea = document.getElementById("uploadArea");
-const uploadInput = document.getElementById("uploadInput");
-const previewBox = document.getElementById("previewBox");
-const previewImg = document.getElementById("previewImg");
-const removeImg = document.getElementById("removeImg");
-
-// Common handler for both click-upload and drag-drop
-function handleFile(file) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-        alert("Please upload an image file.");
-        return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-        previewImg.src = reader.result;
-        previewBox.style.display = "block";
-        uploadArea.style.display = "none";
-    };
-    reader.readAsDataURL(file);
-}
-
-// Click to open file picker
-uploadArea.onclick = () => uploadInput.click();
-
-// Input change (normal file select)
-uploadInput.addEventListener("change", () => {
-    const file = uploadInput.files[0];
-    handleFile(file);
-});
-
-// Drag & Drop events
-uploadArea.addEventListener("dragover", (e) => {
-    e.preventDefault();  // needed to allow drop
-    e.stopPropagation();
-    uploadArea.classList.add("dragover");
-});
-
-uploadArea.addEventListener("dragleave", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    uploadArea.classList.remove("dragover");
-});
-
-uploadArea.addEventListener("drop", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    uploadArea.classList.remove("dragover");
-
-    const file = e.dataTransfer.files[0];
-    handleFile(file);
-});
-
-// Remove image
-removeImg.onclick = () => {
-    uploadInput.value = "";
-    previewBox.style.display = "none";
-    uploadArea.style.display = "block";
-};
-</script> -->
 <script type="module">
 import { reportFoundItem } from "../Controllers/Lost And Found Functions/FoundItems.js";
 
@@ -977,6 +894,31 @@ document.getElementById("submitFound").addEventListener("click", async (e) => {
         updateUnreadCounter(); // Run once on page load
     });
 </script> <!--END SA STATIC NOTIFICATIONS SCRIPT-->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function logoutConfirm() {
+    Swal.fire({
+        title: "Are you sure you want to log out?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, log out",
+        cancelButtonText: "Cancel",
+        reverseButtons: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: "Logged out!",
+                icon: "success",
+                timer: 1400,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = "../trackback_A/LandingPage.html";
+            });
+        }
+    });
+}
+</script>
 
 </body>
 </html>

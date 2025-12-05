@@ -1,368 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TrackBack — Profile</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TrackBack — Profile</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-<style>
-/* ───────────────────────────────────────────────
+  <style>
+    /* ───────────────────────────────────────────────
    GLOBAL THEME (Matches Dashboard)
 ─────────────────────────────────────────────── */
-:root{
-  --brand:#05005C;
-  --accent:#1c32ff;
-  --gray-bg:#f4f6fb;
-  --muted:#6b6f87;
-  --radius:16px;
-}
+    :root {
+      --brand: #05005C;
+      --accent: #1c32ff;
+      --gray-bg: #f4f6fb;
+      --muted: #6b6f87;
+      --radius: 16px;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif
+    }
 
-body{
-  background:var(--gray-bg);
-  min-height:100vh;
-  padding-top:120px;
-}
+    body {
+      background: var(--gray-bg);
+      min-height: 100vh;
+      padding-top: 120px;
+    }
 
-/* ───────────────────────────────────────────────
+    /* ───────────────────────────────────────────────
    TOP FIXED HEADER
 ─────────────────────────────────────────────── */
-header{
-  width:100%;
-  position:fixed;
-  top:0;
-  left:0;
-  z-index:10;
-  background:white;
-  padding:14px 40px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 3px 12px rgba(0,0,0,0.1);
-}
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      background: white;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    }
 
-header .logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-header .logo img{height:40px}
+    header .logo img {
+      height: 40px
+    }
 
-header .logo h2{
-  color:var(--brand);
-  font-size:22px;
-  font-weight:700;
-}
+    header .logo h2 {
+      color: var(--brand);
+      font-size: 22px;
+      font-weight: 700;
+    }
 
-nav{
-  display:flex;
-  gap:24px;
-}
+    nav {
+      display: flex;
+      gap: 24px;
+    }
 
-nav a{
-  text-decoration:none;
-  font-weight:600;
-  font-size:15px;
-  color:var(--brand);
-  padding:6px 14px;
-  border-radius:8px;
-  transition:.2s;
-}
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--brand);
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: .2s;
+    }
 
-nav a:hover,
-nav a.active{
-  background:var(--brand);
-  color:white;
-}
+    nav a:hover,
+    nav a.active {
+      background: var(--brand);
+      color: white;
+    }
 
-/* ───────────────────────────────────────────────
+    /* ───────────────────────────────────────────────
    PAGE CONTAINER
 ─────────────────────────────────────────────── */
-.page{
-  width:100%;
-  max-width:1200px;
-  margin:0 auto;
-  padding:20px;
-}
+    .page {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-/* ───────────────────────────────────────────────
+    /* ───────────────────────────────────────────────
    PROFILE LAYOUT
 ─────────────────────────────────────────────── */
-.profile-wrapper{
-  display:grid;
-  grid-template-columns:280px 1fr;
-  gap:24px;
-}
+    .profile-wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+    }
 
-/* ─────────── LEFT CARD ─────────── */
-.profile-card{
-  background:white;
-  border-radius:var(--radius);
-  padding:24px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.08);
-  text-align:center;
-  height: 650px;
-}
+    /* ─────────── LEFT CARD ─────────── */
+    .profile-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      height: 650px;
+    }
 
-.profile-card .avatar{
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  overflow:hidden;
-  margin:0 auto;
-  border:4px solid white;
-  box-shadow:0 4px 10px rgba(0,0,0,0.15);
-}
+    .profile-card .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto;
+      border: 4px solid white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
 
-.profile-card .avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+    .profile-card .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-.name{
-  font-size:20px;
-  font-weight:700;
-  margin-top:14px;
-  color:var(--brand);
-}
+    .name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 14px;
+      color: var(--brand);
+    }
 
-.role{
-  background:#e8eeff;
-  color:var(--brand);
-  padding:6px 12px;
-  font-weight:600;
-  border-radius:14px;
-  font-size:13px;
-  margin-top:6px;
-}
+    .role {
+      background: #e8eeff;
+      color: var(--brand);
+      padding: 6px 12px;
+      font-weight: 600;
+      border-radius: 14px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
 
-.quote{
-  margin-top:10px;
-  color:var(--muted);
-  font-size:14px;
-}
+    .quote {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-.contact-list{
-  margin-top:14px;
-  color:var(--muted);
-  font-size:14px;
-  text-align: left;
-}
+    .contact-list {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: left;
+    }
 
-.contact-list a{
-  color:var(--brand);
-  font-weight:600;
-  text-decoration:none;
-}
+    .contact-list a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
 
-.edit-profile {
-  margin-top: 18px;
-  background: white;
-  border: 2px solid var(--brand);
-  padding: 10px 20px;
-  color: var(--brand);
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
+    .edit-profile {
+      margin-top: 18px;
+      background: white;
+      border: 2px solid var(--brand);
+      padding: 10px 20px;
+      color: var(--brand);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
 
-  /* LEFT ALIGN */
-  display: block;
-  margin-left: 0;
-}
+      /* LEFT ALIGN */
+      display: block;
+      margin-left: 0;
+    }
 
 
-.edit-profile:hover{
-  background:var(--brand);
-  color:white;
-}
+    .edit-profile:hover {
+      background: var(--brand);
+      color: white;
+    }
 
-/* ─────────── RIGHT SIDE ─────────── */
-.right-side .card{
-  background:white;
-  border-radius:var(--radius);
-  padding:20px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.09);
-  margin-bottom:20px;
-}
+    /* ─────────── RIGHT SIDE ─────────── */
+    .right-side .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+      margin-bottom: 20px;
+    }
 
-.stats-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
 
-.stat{
-  background:#fafbff;
-  padding:14px;
-  border-radius:12px;
-  text-align:center;
-  border:1px solid #e7e9f3;
-  transition:.2s;
-}
+    .stat {
+      background: #fafbff;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e7e9f3;
+      transition: .2s;
+    }
 
-.stat:hover{
-  transform:translateY(-4px);
-  box-shadow:0 6px 12px rgba(0,0,0,0.08);
-}
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    }
 
-.stat .label{
-  color:var(--muted);
-  font-weight:600;
-  font-size:13px;
-}
+    .stat .label {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
 
-.stat .value{
-  font-size:26px;
-  font-weight:800;
-  color:var(--brand);
-  margin-top:4px;
-}
+    .stat .value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-top: 4px;
+    }
 
-/* HERO POINTS */
-.hero-points-container{
-  background:#ffffff;
-  padding:25px;
-  border-radius:20px;
-  width:100%;
-  box-shadow:0 4px 12px rgba(0,0,0,0.08);
-  margin-top:20px;
-}
+    /* HERO POINTS */
+    .hero-points-container {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 20px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-top: 20px;
+    }
 
-.badge-level-info{
-  display:flex;
-  align-items:center;
-  gap:25px;
-}
+    .badge-level-info {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
 
-.badge-icon img{
-  width:110px;
-}
+    .badge-icon img {
+      width: 110px;
+    }
 
-.level-details h3{
-  font-size:20px;
-  font-weight:600;
-  color:var(--brand);
-}
+    .level-details h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--brand);
+    }
 
-.level-details h2{
-  font-size:24px;
-  font-weight:700;
-  margin:8px 0;
-  color:var(--brand);
-}
+    .level-details h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 8px 0;
+      color: var(--brand);
+    }
 
-.progress-bar-new{
-  width:260px;
-  height:12px;
-  background:#e5e5e5;
-  border-radius:10px;
-  overflow:hidden;
-}
+    .progress-bar-new {
+      width: 260px;
+      height: 12px;
+      background: #e5e5e5;
+      border-radius: 10px;
+      overflow: hidden;
+    }
 
-.progress-fill-new{
-  height:100%;
-  background:#05005C;
-}
+    .progress-fill-new {
+      height: 100%;
+      background: #05005C;
+    }
 
-.progress-text-new{
-  font-size:14px;
-  color:#555;
-  margin-top:6px;
-}
+    .progress-text-new {
+      font-size: 14px;
+      color: #555;
+      margin-top: 6px;
+    }
 
-.two-grid{
-  display:grid;
-  grid-template-columns:1fr 300px;
-  gap:24px;
-}
+    .two-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+    }
 
-/* ACHIEVEMENTS */
-.achievements{
-  background:white;
-  border-radius:var(--radius);
-  padding:20px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.1);
-  text-align:center;
-  height: 310px;
+    /* ACHIEVEMENTS */
+    .achievements {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      height: 310px;
 
-}
+    }
 
-.ach-title{
-  color:var(--brand);
-  font-weight:700;
-  margin-bottom:14px;
-}
+    .ach-title {
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
 
-.badge-list{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:14px;
-}
+    .badge-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
 
-.badge-item{
-  width:70px;
-  height:70px;
-  background:#f3f4ff;
-  border:1px solid #d9dcf8;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 4px 10px rgba(0,0,0,0.08);
-}
+    .badge-item {
+      width: 70px;
+      height: 70px;
+      background: #f3f4ff;
+      border: 1px solid #d9dcf8;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
 
-.badge-item img{
-  width:55px;
-  object-fit:contain;
-}
+    .badge-item img {
+      width: 55px;
+      object-fit: contain;
+    }
 
-/* ACTIVITY FEED */
-.activity-card h3{
-  color:var(--brand);
-  font-weight:800;
-  margin-bottom:14px;
-}
+    /* ACTIVITY FEED */
+    .activity-card h3 {
+      color: var(--brand);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
 
-.activity-list{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-.activity-item{
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  background:#f7f8ff;
-  border-radius:12px;
-  padding:12px;
-  border:1px solid #ececff;
-  transition:.2s;
-}
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f7f8ff;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #ececff;
+      transition: .2s;
+    }
 
-.activity-item:hover{
-  transform:translateX(4px);
-}
+    .activity-item:hover {
+      transform: translateX(4px);
+    }
 
-.activity-text{
-  font-size:14px;
-  color:var(--brand);
-  font-weight:600;
-}
+    .activity-text {
+      font-size: 14px;
+      color: var(--brand);
+      font-weight: 600;
+    }
 
-.activity-time{
-  font-size:12px;
-  color:var(--muted);
-}
-    
-/* MODAL 
+    .activity-time {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* MODAL 
 #editModal{
   position:fixed;
   inset:0;
@@ -380,163 +388,172 @@ nav a.active{
 } */
 
 
-/* MODAL FIXES */
-#editModal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.6);
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  z-index:2000;
-}
+    /* MODAL FIXES */
+    #editModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 2000;
+    }
 
-#editModal .modal-box{
-  background:white;
-  padding:24px;
-  width:420px;
-  border-radius:16px;
-  max-height:90vh;
-  overflow-y:auto;
-}
+    #editModal .modal-box {
+      background: white;
+      padding: 24px;
+      width: 420px;
+      border-radius: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
 
-#editModal label{
-  font-weight:600;
-  color:#05005C;
-  font-size:14px;
-  margin-top:10px;
-  display:block;
-}
+    #editModal label {
+      font-weight: 600;
+      color: #05005C;
+      font-size: 14px;
+      margin-top: 10px;
+      display: block;
+    }
 
-#editModal input, 
-#editModal textarea{
-  width:100%;
-  padding:10px;
-  margin-top:4px;
-  border:1px solid #c7c9dd;
-  border-radius:10px;
-  font-size:14px;
-  outline:none;
-}
+    #editModal input,
+    #editModal textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      border: 1px solid #c7c9dd;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
 
-#editModal textarea{
-  resize:none;
-  height:80px;
-}
-
-
-
-</style>
+    #editModal textarea {
+      resize: none;
+      height: 80px;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">
-    <img src="logo_TB.png">
-    <h2>TrackBack</h2>
-  </div>
-
-  <nav>
-    <a href="Dashboard.html" class="active">Home</a>
-  </nav>
-</header>
-
-<div class="page">
-
-  <div class="profile-wrapper">
-
-    <!-- LEFT PROFILE CARD -->
-    <div class="profile-card">
-
-      <div class="avatar">
-        <img src="../../uploads/default.png" id="profilePath">
-      </div>
-
-      <div class="name" id="name">John Doe</div>
-      <div class="role">💠Top Rescuer</div>
-      <div class="quote">“Honesty is the best policy”</div>
-
-      <div class="contact-list">
-        📧 <a href="#" id="email">mamitestnickol@gmail.com</a><br>
-        📅 <span id="bday">January 11, 2005</span>
-      </div>
-
-      <button class="edit-profile">✏️ Edit Profile</button>
+  <header>
+    <div class="logo">
+      <img src="logo_TB.png">
+      <h2>TrackBack</h2>
     </div>
 
-    <!-- RIGHT SIDE -->
-    <div class="right-side">
+    <nav>
+      <a href="Dashboard.html" class="active">Home</a>
+    </nav>
+  </header>
 
-      <div class="card">
-        <div class="stats-grid">
-          <div class="stat"><div class="label">Items Found</div><div class="value">5</div></div>
-          <div class="stat"><div class="label">Items Returned</div><div class="value">3</div></div>
-          <div class="stat"><div class="label">Reports Submitted</div><div class="value">8</div></div>
+  <div class="page">
+
+    <div class="profile-wrapper">
+
+      <!-- LEFT PROFILE CARD -->
+      <div class="profile-card">
+
+        <div class="avatar">
+          <img src="../../uploads/default.png" id="profilePath">
         </div>
 
-        <!-- HERO POINTS -->
-        <div class="hero-points-container">
-          <div class="badge-level-info">
+        <div class="name" id="name">John Doe</div>
+        <div class="role">💠Top Rescuer</div>
+        <div class="quote">“Honesty is the best policy”</div>
 
-            <div class="badge-icon">
-              <img src="L3_TopRescuerer_badge.jpg" alt="Badge">
+        <div class="contact-list">
+          📧 <a href="#" id="email">mamitestnickol@gmail.com</a><br>
+          📅 <span id="bday">January 11, 2005</span>
+        </div>
+
+        <button class="edit-profile">✏️ Edit Profile</button>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="right-side">
+
+        <div class="card">
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="label">Items Found</div>
+              <div class="value" id="itemsFoundCount">0</div>
             </div>
-
-            <div class="level-details">
-              <h3>Your Badge & Level</h3>
-              <h2>Level 3 — Top Rescuer</h2>
-
-              <div class="progress-bar-new">
-                <div class="progress-fill-new" style="width:45%"></div>
-              </div>
-
-              <p class="progress-text-new">45% to Level 4</p>
+            <div class="stat">
+              <div class="label">Items Returned</div>
+              <div class="value" id="itemsReturnedCount">0</div>
             </div>
-
+            <div class="stat">
+              <div class="label">Reports Submitted</div>
+              <div class="value" id="reportsSubmittedCount">0</div>
+            </div>
           </div>
-        </div>
 
-      </div>
 
-      <div class="two-grid">
+          <!-- HERO POINTS -->
+          <div class="hero-points-container">
+            <div class="badge-level-info">
 
-        <div class="card activity-card">
-          <h3>Recent Activity</h3>
-
-          <div class="activity-list">
-
-            <div class="activity-item">
-              <div class="activity-icon">💼</div>
-              <div>
-                <div class="activity-text">Returned a wallet</div>
-                <div class="activity-time">2 days ago</div>
+              <div class="badge-icon">
+                <img src="L3_TopRescuerer_badge.jpg" alt="Badge">
               </div>
-            </div>
 
-            <div class="activity-item">
-              <div class="activity-icon">📱</div>
-              <div>
-                <div class="activity-text">Reported iPad Air lost</div>
-                <div class="activity-time">4 days ago</div>
+              <div class="level-details">
+                <h3>Your Badge & Level</h3>
+                <h2>Level 3 — Top Rescuer</h2>
+
+                <div class="progress-bar-new">
+                  <div class="progress-fill-new" style="width:45%"></div>
+                </div>
+
+                <p class="progress-text-new">45% to Level 4</p>
               </div>
-            </div>
 
-            <div class="activity-item">
-              <div class="activity-icon">🆔</div>
-              <div>
-                <div class="activity-text">Found School ID at Canteen</div>
-                <div class="activity-time">6 days ago</div>
-              </div>
             </div>
-
           </div>
+
         </div>
 
-        <div class="achievements">
-          <h3 class="ach-title">Achievements</h3>
-          <div class="badge-list" id="badgeList"></div>
+        <div class="two-grid">
+
+          <div class="card activity-card">
+            <h3>Recent Activity</h3>
+
+            <div class="activity-list">
+
+              <div class="activity-item">
+                <div class="activity-icon">💼</div>
+                <div>
+                  <div class="activity-text">Returned a wallet</div>
+                  <div class="activity-time">2 days ago</div>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-icon">📱</div>
+                <div>
+                  <div class="activity-text">Reported iPad Air lost</div>
+                  <div class="activity-time">4 days ago</div>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-icon">🆔</div>
+                <div>
+                  <div class="activity-text">Found School ID at Canteen</div>
+                  <div class="activity-time">6 days ago</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="achievements">
+            <h3 class="ach-title">Achievements</h3>
+            <div class="badge-list" id="badgeList"></div>
+          </div>
+
         </div>
 
       </div>
@@ -545,154 +562,183 @@ nav a.active{
 
   </div>
 
-</div>
+  <!-- MODAL -->
+  <div id="editModal">
+    <div class="modal-box">
 
-<!-- MODAL -->
-<div id="editModal">
-  <div class="modal-box">
+      <h2 style="color:#05005C; margin-bottom:12px;">Edit Profile</h2>
 
-    <h2 style="color:#05005C; margin-bottom:12px;">Edit Profile</h2>
+      <div style="text-align:center; margin-bottom:14px;">
+        <img id="editPreview" src="../../uploads/default.png"
+          style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #05005C;">
+        <br>
+        <input type="file" id="editPic" accept="image/*" style="margin-top:10px;">
+      </div>
 
-    <div style="text-align:center; margin-bottom:14px;">
-      <img id="editPreview" src="../../uploads/default.png" 
-           style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #05005C;">
-      <br>
-      <input type="file" id="editPic" accept="image/*" style="margin-top:10px;">
+      <label>Name</label>
+      <input type="text" id="editName">
+
+      <label>Email</label>
+      <input type="email" id="editEmail">
+
+      <label>Birthday</label>
+      <input type="date" id="editBday">
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+        <button id="closeModal"
+          style="padding:10px 16px; border:none; background:#ccc; border-radius:8px; cursor:pointer;">Cancel</button>
+
+        <button id="saveProfile"
+          style="padding:10px 16px; border:none; background:#05005C; color:white; border-radius:8px; font-weight:700; cursor:pointer;">Save</button>
+      </div>
+
     </div>
-
-    <label>Name</label>
-    <input type="text" id="editName">
-
-    <label>Email</label>
-    <input type="email" id="editEmail">
-
-    <label>Birthday</label>
-    <input type="date" id="editBday">
-
-    <label>Bio</label>
-    <textarea id="editBio"></textarea>
-
-    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
-      <button id="closeModal" style="padding:10px 16px; border:none; background:#ccc; border-radius:8px; cursor:pointer;">Cancel</button>
-
-      <button id="saveProfile" style="padding:10px 16px; border:none; background:#05005C; color:white; border-radius:8px; font-weight:700; cursor:pointer;">Save</button>
-    </div>
-
   </div>
-</div>
 
+  <script type="module">
+    import { getMyProfile, updateMyProfile } from "../Controllers/Profile.js";
+    import { getProfileStats } from "../Controllers/ProfileStats.js";
 
-<script>
-/* LOAD SAVED DATA */
-let savedPic = localStorage.getItem("profilePath");
-let savedName = localStorage.getItem("name");
-let savedEmail = localStorage.getItem("email");
-let savedBday = localStorage.getItem("bday");
-let savedBio = localStorage.getItem("bio");
+    const profilePathImg = document.querySelector("#profilePath");
+    const nameDisplay = document.querySelector("#name");
+    const emailDisplay = document.querySelector("#email");
+    const bdayDisplay = document.querySelector("#bday");
 
-const profilePathDisplay = document.querySelector("#profilePath");
-const nameDisplay = document.querySelector("#name");
-const emailDisplay = document.querySelector("#email");
-const bdayDisplay = document.querySelector("#bday");
-const quoteDisplay = document.querySelector(".quote");
+    const editBtn = document.querySelector(".edit-profile");
+    const editModal = document.querySelector("#editModal");
+    const closeModal = document.querySelector("#closeModal");
+    const editName = document.querySelector("#editName");
+    const editEmail = document.querySelector("#editEmail");
+    const editBday = document.querySelector("#editBday");
+    const editPic = document.querySelector("#editPic");
+    const editPreview = document.querySelector("#editPreview");
+    const saveBtn = document.querySelector("#saveProfile");
 
-profilePathDisplay.src = savedPic ?? "../../uploads/default.png";
-nameDisplay.innerText = savedName ?? "John Doe";
-emailDisplay.innerText = savedEmail ?? "johndoe@gmail.com";
-emailDisplay.href = "mailto:" + (savedEmail ?? "johndoe@gmail.com");
+     const itemsFoundEl = document.getElementById("itemsFoundCount");
+  const itemsReturnedEl = document.getElementById("itemsReturnedCount");
+  const reportsSubmittedEl = document.getElementById("reportsSubmittedCount");
 
-bdayDisplay.innerText = savedBday 
-  ? new Date(savedBday).toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"})
-  : "January 11, 2005";
+    let currentProfile = null;
+    let selectedFile = null;
 
-quoteDisplay.innerText = savedBio ?? "“Honesty is the best policy”";
+    // load profile from backend
+    async function loadProfile() {
+      const result = await getMyProfile();
+      if (!result.success) {
+        console.error(result.message);
+        return;
+      }
 
-/* EDIT PROFILE */
-const editBtn = document.querySelector(".edit-profile");
-const editModal = document.querySelector("#editModal");
-const closeModal = document.querySelector("#closeModal");
+      const user = result.data.data || result.data;
 
-const editName = document.querySelector("#editName");
-const editEmail = document.querySelector("#editEmail");
-const editBday = document.querySelector("#editBday");
-const editPic = document.querySelector("#editPic");
-const editPreview = document.querySelector("#editPreview");
-const editBio = document.querySelector("#editBio");
+      currentProfile = user;
 
-const saveBtn = document.querySelector("#saveProfile");
+      const fullName = [user.FirstName, user.LastName].filter(Boolean).join(" ");
 
-editBtn.onclick = () => {
-  editModal.style.display = "flex";
-  editName.value = nameDisplay.innerText;
-  editEmail.value = emailDisplay.innerText;
-  editBday.value = savedBday ?? "";
-  editPreview.src = profilePathDisplay.src;
-  editBio.value = savedBio ?? "";
-};
+      profilePathImg.src = user.ProfilePath || "../../uploads/default.png";
+      nameDisplay.textContent = fullName || "John Doe";
+      emailDisplay.textContent = user.Email || "johndoe@gmail.com";
+      emailDisplay.href = "mailto:" + (user.Email || "johndoe@gmail.com");
+      if (user.BirthDate) {
+        const d = new Date(user.BirthDate);
+        bdayDisplay.textContent = d.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+      }
 
-closeModal.onclick = () => editModal.style.display = "none";
-window.onclick = e => { if(e.target === editModal) editModal.style.display = "none"; }
+      // also sync localStorage if you still use utils/user.js
+      localStorage.setItem("user", JSON.stringify(user));
+    }
 
-editPic.onchange = () => {
-  const file = editPic.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => editPreview.src = e.target.result;
-  reader.readAsDataURL(file);
-};
+    await loadProfile();
 
-saveBtn.onclick = () => {
-  const newName = editName.value.trim();
-  const newEmail = editEmail.value.trim();
-  const newBday = editBday.value;
-  const newPic = editPreview.src;
-  const newBio = editBio.value.trim();
+    // open modal
+    editBtn.onclick = () => {
+      if (!currentProfile) return;
 
-  nameDisplay.innerText = newName;
-  emailDisplay.innerText = newEmail;
-  emailDisplay.href = "mailto:" + newEmail;
-  quoteDisplay.innerText = newBio;
+      editModal.style.display = "flex";
 
-  bdayDisplay.innerText = new Date(newBday).toLocaleDateString(
-    "en-US", {year:"numeric", month:"long", day:"numeric"}
-  );
+      const fullName =
+        [currentProfile.FirstName, currentProfile.LastName]
+          .filter(Boolean)
+          .join(" ");
 
-  profilePathDisplay.src = newPic;
+      editName.value = fullName;
+      editEmail.value = currentProfile.Email || "";
+      editBday.value = currentProfile.BirthDate
+        ? currentProfile.BirthDate.split("T")[0]
+        : "";
 
-  localStorage.setItem("profilePath", newPic);
-  localStorage.setItem("name", newName);
-  localStorage.setItem("email", newEmail);
-  localStorage.setItem("bday", newBday);
-  localStorage.setItem("bio", newBio);
+      editPreview.src = currentProfile.ProfilePath || "../../uploads/default.png";
+      selectedFile = null;
+    };
 
-  editModal.style.display = "none";
-};
+    closeModal.onclick = () => (editModal.style.display = "none");
+    window.onclick = (e) => {
+      if (e.target === editModal) editModal.style.display = "none";
+    };
 
+    // pick image
+    editPic.onchange = () => {
+      const file = editPic.files[0];
+      if (!file) return;
+      selectedFile = file;
 
-/* ACHIEVEMENTS */
-const allBadges = [
-  "L1_helper_badge.jpg",
-  "L2_Finder_badge.jpg",
-  "L3_TopRescuerer_badge.jpg",
-  "L4_champion_badge.jpg",
-  "L5_trackbackChampion_badge.jpg"
-];
+      const reader = new FileReader();
+      reader.onload = (e) => (editPreview.src = e.target.result);
+      reader.readAsDataURL(file);
+    };
 
-let userLevel = 3; 
-const badgeList = document.getElementById("badgeList");
+    // save (send to backend)
+    saveBtn.onclick = async () => {
+      const fullName = editName.value.trim();
+      const [firstName, ...rest] = fullName.split(" ");
+      const lastName = rest.join(" ");
 
-for (let i = 0; i < userLevel; i++) {
-  const badge = document.createElement("div");
-  badge.className = "badge-item";
+      const payload = {
+        FirstName: firstName || "",
+        LastName: lastName || "",
+        Email: editEmail.value.trim(),
+        BirthDate: editBday.value || null,
+        profileFile: selectedFile || null,
+      };
 
-  const img = document.createElement("img");
-  img.src = allBadges[i];
-  img.alt = "Badge " + (i + 1);
+      const result = await updateMyProfile(payload);
+      if (!result.success) {
+        alert(result.message || "Failed to update profile");
+        return;
+      }
 
-  badge.appendChild(img);
-  badgeList.appendChild(badge);
-}
-</script>
+      alert("Profile updated successfully.");
+      editModal.style.display = "none";
+      await loadProfile();
+    };
+
+    async function loadStats() {
+    if (!itemsFoundEl || !itemsReturnedEl || !reportsSubmittedEl) return;
+
+    const result = await getProfileStats();
+    if (!result.success) {
+      console.error(result.message);
+      // you can also show 0 if it fails
+      itemsFoundEl.textContent = "0";
+      itemsReturnedEl.textContent = "0";
+      reportsSubmittedEl.textContent = "0";
+      return;
+    }
+
+    const stats = result.data.data || result.data;
+
+    itemsFoundEl.textContent = stats.itemsFound ?? 0;
+    itemsReturnedEl.textContent = stats.itemsReturned ?? 0;
+    reportsSubmittedEl.textContent = stats.reportsSubmitted ?? 0;
+  }
+
+  loadStats();
+  </script>
 
 </body>
+
 </html>
