@@ -433,7 +433,7 @@ input, select{
         <div class="menu-item" onclick="goTo('reportFoundItem.html')">📥 Report Found Item</div>
         <div class="menu-item" onclick="goTo('ApprovalOfClaims.html')">☑️ Approval</div>
         <div class="menu-item" onclick="goTo('Settings.html')">⚙️ Settings</div>
-        <div class="menu-item" onclick="goTo('LandingPage.html')">🚪 Logout</div>
+        <div class="menu-item" onclick="logoutConfirm()">🚪 Logout</div>
     </div>
 </div>
 
@@ -877,6 +877,31 @@ function goTo(page) {
         updateUnreadCounter(); // Run once on page load
     });
 </script> <!--END SA STATIC NOTIFICATIONS SCRIPT-->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function logoutConfirm() {
+    Swal.fire({
+        title: "Are you sure you want to log out?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, log out",
+        cancelButtonText: "Cancel",
+        reverseButtons: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: "Logged out!",
+                icon: "success",
+                timer: 1400,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = "../trackback_A/LandingPage.html";
+            });
+        }
+    });
+}
+</script>
 
 </body>
 </html>
