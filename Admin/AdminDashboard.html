@@ -353,6 +353,17 @@
       padding: 18px;
       font-size: 13px;
     }
+
+  .chart {
+    width: 100%;
+    height: 260px; /* tweak height as you like */
+  }
+
+  .chart canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
   </style>
 </head>
 
@@ -366,7 +377,7 @@
     </div>
 
     <div class="header-right">
-      <img src="profile.png" alt="admin" onclick="openProfile()">
+      <img src="profilePic.jpg" alt="admin" onclick="openProfile()">
     </div>
   </header>
 
@@ -417,10 +428,15 @@
 
         <div class="panel">
           <h3>Trend: Lost items (last 30 days)</h3>
-          <div class="chart">[Trend graph placeholder — feedback requested: should this be per day / per week / per
-            month?]</div>
-          <div style="display:flex; justify-content:flex-end; margin-top:8px;"><button class="action-btn btn-ghost p-sm"
-              onclick="exportReport('csv')">Export CSV</button></div>
+<div class="chart">
+  <canvas id="lostTrendChart"></canvas>
+</div>
+<div style="display:flex; justify-content:flex-end; margin-top:8px;">
+  <button class="action-btn btn-ghost p-sm" onclick="exportReport('csv')">
+    Export CSV
+  </button>
+</div>
+
         </div>
 
       </section>
@@ -701,7 +717,63 @@
     // default show overview
     showSection('overview');
   </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const ctx = document.getElementById("lostTrendChart").getContext("2d");
 
+    // Static example: weekly counts over last 30 days (4 weeks)
+    const labels = ["Week 1", "Week 2", "Week 3", "Week 4"];
+    const data = [18, 22, 19, 25]; // 🔹 static numbers – just for display
+
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Lost items",
+            data,
+            tension: 0.35,
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+          },
+          tooltip: {
+            enabled: true,
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: "Last 30 days (by week)",
+            },
+          },
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "Number of lost items",
+            },
+            ticks: {
+              precision: 0,
+            },
+          },
+        },
+      },
+    });
+  });
+</script>
 
 <script type="module">
   import { getAdminNotifications, markNotificationReadAdmin } from "./Controllers/Notifications.js";
