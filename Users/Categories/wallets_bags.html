@@ -9,188 +9,150 @@
 
 <style>
 /* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
 
-body {
-  background: #f5f7ff;
-  margin: 0;
-}
+body{background:#f5f7ff;}
 
 /* MAIN CONTENT */
-.main {
-  padding: 40px 60px;
-  width: 100%;
-}
+.main{padding:40px 60px;width:100%;}
 
 /* TOP BAR */
-.top-bar {
-  font-size: 28px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
+.top-bar{font-size:28px;display:flex;align-items:center;gap:15px;margin-bottom:25px;}
+
+.back-btn{
+  font-size:32px;cursor:pointer;color:#05005C;text-decoration:none;
 }
 
-.back-btn {
-  font-size: 32px;        
-  font-weight: 500;
-  cursor: pointer;
-  color: #05005C;         
-  text-decoration: none;
-  padding: 0;             
-  background: none;     
+.page-title{font-size:38px;font-weight:700;color:#111;}
+
+.filters-row{display:flex;align-items:center;gap:20px;margin-bottom:35px;}
+
+.search-box{
+  flex:1;background:white;border-radius:14px;padding:14px 20px;
+  display:flex;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.07);
 }
 
-.back-btn:hover {
-  color: #000083;       
+.search-box input{border:none;outline:none;font-size:16px;width:100%;}
+
+.filters-row select{
+  padding:14px 18px;border-radius:14px;border:none;background:white;
+  font-size:15px;font-weight:500;color:#333;cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,0.07);height:50px;
+}
+
+.cards-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
+}
+
+.item-card{
+  background:white;border-radius:20px;
+  box-shadow:0px 2px 10px rgba(0,0,0,0.1);
+  overflow:hidden;border:1px solid #eee;
+  transition:0.2s;
+}
+
+.item-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0px 5px 18px rgba(0,0,0,0.15);
+}
+
+.item-card img{
+  width:100%;height:160px;object-fit:cover;
+}
+
+.status-badge{
+  background:#ddffe4;color:#1d8a3b;
+  padding:5px 12px;font-size:12px;border-radius:12px;
+  position:absolute;top:12px;right:12px;font-weight:700;
+  border:1px solid #32c957;
+}
+
+.item-info{padding:18px;}
+.item-title{font-size:18px;font-weight:600;}
+.item-desc{font-size:14px;color:#777;margin-bottom:12px;}
+.meta{font-size:13px;color:#555;margin-bottom:4px;}
+
+.claim-btn{
+  display:block;width:100%;padding:14px;background:#05005C;color:white;
+  border:none;font-size:15px;font-weight:600;text-align:center;
+  cursor:pointer;border-radius:0 0 20px 20px;
+}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.45);
+  display:none;justify-content:center;align-items:center;
+  z-index:999;
+}
+
+.modal-box{
+  width:90%;max-width:1100px;background:white;border-radius:14px;
+  padding:25px;animation:pop 0.2s ease-out;
+}
+
+@keyframes pop{from{transform:scale(.93);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+.modal-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;
+}
+
+.modal-title{font-size:24px;font-weight:700;}
+.close-btn{font-size:28px;cursor:pointer;}
+
+.modal-columns{
+  display:flex;gap:25px;margin-top:10px;
+}
+
+.modal-col{
+  flex:1;background:#fff;border:1px solid #ddd;border-radius:12px;
+  padding:15px;
+}
+
+.modal-col img{
+  width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px;
+}
+
+.label{font-weight:700;color:#1a1a75;margin-top:-2px;text-align: center;font-size: 32px; margin-bottom: 5px;}
+.value{margin-bottom:6px;}
+
+.upload-box{
+  border:2px dashed #999;padding:28px;text-align:center;
+  border-radius:12px;color:#666;margin-bottom:12px;cursor:pointer;
+}
+
+.input-field{
+  width:100%;padding:12px;border-radius:8px;border:1px solid #aaa;
+  margin-bottom:12px;font-size:15px;
+}
+
+.modal-footer{
+  display:flex;justify-content:center;margin-top:25px;
+}
+
+.request-btn{
+  background:#05005C;color:white;padding:14px 30px;border:none;
+  border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;
+}
+
+.value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.icon {
+    font-size: 20px;
 }
 
 
-.page-title {
-  font-size: 38px;
-  font-weight: 700;
-  color: #111;
-}
-
-/* Filters Row */
-.filters-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 35px;
-  width: 100%;
-}
-
-/* Search Box */
-.search-box {
-  flex: 1;
-  background: white;
-  border-radius: 14px;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-}
-
-.search-box input {
-  border: none;
-  outline: none;
-  font-size: 16px;
-  width: 100%;
-}
-
-/* ---- MATCHED SELECT DROPDOWNS ---- */
-.filters-row select {
-  padding: 14px 18px; 
-  border-radius: 14px;
-  border: none;
-  background: white;
-  font-size: 15px;
-  font-weight: 500;
-  color: #333;
-  cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-  outline: none;
-  height: 50px; /* Matches search bar height */
-}
-
-.filters-row select:hover {
-  background: #fafafa;
-}
-
-.filters-row select:focus {
-  box-shadow: 0 0 0 3px rgba(91, 91, 231, 0.25);
-}
-
-/* Cards Grid */
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-}
-
-/* Card Design */
-.item-card {
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
-  overflow: hidden;
-  padding-bottom: 0;
-  border: 1px solid #eee;
-  position: relative;
-  transition: 0.2s;
-
-}
-
-
-.item-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0px 5px 18px rgba(0,0,0,0.15);
-}
-
-.item-card img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-}
-
-/* Badge */
-.status-badge {
-  background: #ddffe4;
-  color: #1d8a3b;
-  padding: 5px 12px;
-  font-size: 12px;
-  border-radius: 12px;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font-weight: 700;
-  border: 1px solid #32c957;
-}
-
-.item-info {
-  padding: 18px;
-}
-
-.item-title {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.item-desc {
-  font-size: 14px;
-  color: #777;
-  margin-bottom: 12px;
-}
-
-.meta {
-  font-size: 13px;
-  color: #555;
-  margin-bottom: 4px;
-}
-
-.claim-btn {
-  display: block;
-  width: 100%;
-  padding: 14px 0;
-  background: #05005C;
-  color: #fff;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 0 0 20px 20px;
-  margin: 0;
-  transition: 0.2s ease-in-out;
-}
-
-.claim-btn:hover {
-  background: #000083;
+.desc-value #modalFoundDesc {
+    font-weight: 700;
+    font-size: 17px;
+    color: #222;
 }
 
 </style>
@@ -198,96 +160,193 @@ body {
 
 <body>
 
-<!-- MAIN CONTENT -->
 <div class="main">
-
-    <!-- TOP BAR -->
     <div class="top-bar">
         <a class="back-btn" href="../trackback_A/Dashboard.html">←</a>
         <h2 class="page-title">Wallets and Bags</h2>
     </div>
 
-    <!-- Filters -->
     <div class="filters-row">
         <div class="search-box">
             <input type="text" placeholder="Search items..."> 🔍
         </div>
-
-        <select>
-            <option>All Status</option>
-            <option>Available</option>
-            <option>Claimed</option>
-        </select>
-
-        <select>
-            <option>Sort by</option>
-            <option>Recent</option>
-            <option>Most Viewed</option>
-        </select>
+        <select><option>All Status</option><option>Available</option><option>Claimed</option></select>
+        <select><option>Sort by</option><option>Recent</option><option>Most Viewed</option></select>
     </div>
 
-    <!-- Cards -->
-<div class="cards-grid">
-
-    <!-- CARD 1 -->
-    <div class="item-card">
-        <span class="status-badge">Available</span>
-        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
-        <div class="item-info">
-            <div class="item-title">Journal</div>
-            <div class="item-desc">Red booklet</div>
-            <div class="meta">⏱ 4 hrs ago</div>
-            <div class="meta">📍 Canteen</div>
-            <div class="meta">👁 12 views</div>
+    <div class="cards-grid">
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde">
+            <div class="item-info">
+                <div class="item-title">Journal</div>
+                <div class="item-desc">Red booklet</div>
+                <div class="meta">⏱ 4 hrs ago</div>
+                <div class="meta">📍 Canteen</div>
+            </div>
+            <button class="claim-btn">Claim Journal</button>
         </div>
-        <a href="../trackback_A/ClaimAnItem.html" class="claim-btn">Claim Request</a>
-    </div>
 
-    <!-- CARD 2 -->
-    <div class="item-card">
-        <span class="status-badge">Available</span>
-        <img src="https://images.unsplash.com/photo-1506765515384-028b60a970df">
-        <div class="item-info">
-            <div class="item-title">Notebook</div>
-            <div class="item-desc">Blue ruled notebook</div>
-            <div class="meta">⏱ 1 hr ago</div>
-            <div class="meta">📍 Library</div>
-            <div class="meta">👁 8 views</div>
+        <div class="item-card">
+            <span class="status-badge">Available</span>
+            <img src="https://images.unsplash.com/photo-1506765515384-028b60a970df">
+            <div class="item-info">
+                <div class="item-title">Notebook</div>
+                <div class="item-desc">Blue ruled notebook</div>
+                <div class="meta">⏱ 1 hr ago</div>
+                <div class="meta">📍 Library</div>
+            </div>
+            <button class="claim-btn">Claim Notebook</button>
         </div>
-        <a href="../trackback_A/ClaimAnItem.html" class="claim-btn">Claim Request</a>
     </div>
-
-    <!-- CARD 3 -->
-    <div class="item-card">
-        <span class="status-badge">Available</span>
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330">
-        <div class="item-info">
-            <div class="item-title">ID Card</div>
-            <div class="item-desc">Student ID</div>
-            <div class="meta">⏱ 2 hrs ago</div>
-            <div class="meta">📍 Hallway</div>
-            <div class="meta">👁 20 views</div>
-        </div>
-        <a href="../trackback_A/ClaimAnItem.html" class="claim-btn">Claim Request</a>
-    </div>
-
-    <!-- CARD 4 -->
-    <div class="item-card">
-        <span class="status-badge">Available</span>
-        <img src="https://images.unsplash.com/photo-1536290374951-79f8e4d1b6b0">
-        <div class="item-info">
-            <div class="item-title">Folder</div>
-            <div class="item-desc">Yellow envelope</div>
-            <div class="meta">⏱ 3 hrs ago</div>
-            <div class="meta">📍 Registrar</div>
-            <div class="meta">👁 15 views</div>
-        </div>
-        <a href="../trackback_A/ClaimAnItem.html" class="claim-btn">Claim Request</a>
-    </div>
-
 </div>
 
+<!-- ================= MODAL ================= -->
+<div class="modal-bg" id="claimModal">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <div class="modal-title">Request Claim</div>
+            <div class="close-btn" onclick="closeModal()">×</div>
+        </div>
+
+        <div class="modal-columns">
+
+<div class="modal-col">
+    <div class="label">Found Item</div>
+    <img id="modalFoundImg">
+
+  <div class="value desc-value">
+    <span class="icon"></span>
+    <span id="modalFoundDesc"></span>
 </div>
+    <div class="value"><span class="icon">📍</span> <span id="modalFoundLoc"></span></div>
+    <div class="value"><span class="icon">📅</span> <span id="modalFoundDate"></span></div>
+</div>
+
+
+            <!-- LOST ITEM -->
+            <div class="modal-col">
+
+                <!-- DROPDOWN -->
+                <select id="lostDropdown" class="input-field">
+                    <option value="new">Create New Lost Item</option>
+                    <option value="1">ID – Blue Card</option>
+                    <option value="2">Wallet – Brown Leather</option>
+                </select>
+
+                <!-- UPLOAD -->
+                <div id="lostUploadBox" class="upload-box">Click to upload lost item photo</div>
+                <input type="file" id="lostFileInput" accept="image/*" style="display:none;">
+                <img id="lostItemImg" style="display:none;">
+
+                <!-- INPUT FIELDS -->
+                <input id="lostDescInput" class="input-field" placeholder="Enter description">
+                <input id="lostLocInput" class="input-field" placeholder="Enter location lost">
+                <input id="lostDateInput" type="date" class="input-field">
+
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="request-btn" onclick="goToClaim()">Request Claim</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* SAMPLE DATA */
+const lostItems = {
+    1: {
+        img: "https://images.unsplash.com/photo-1521120098171-9533dfd5f68f",
+        desc: "Blue School ID",
+        loc: "Hallway",
+        date: "2025-10-20"
+    },
+    2: {
+        img: "https://images.unsplash.com/photo-1526304640581-33ba4bd34568",
+        desc: "Brown Leather Wallet",
+        loc: "Gym",
+        date: "2025-10-18"
+    }
+};
+
+/* OPEN MODAL */
+document.querySelectorAll(".claim-btn").forEach(btn=>{
+    btn.addEventListener("click", function(){
+        let card = this.closest(".item-card");
+        document.getElementById("modalFoundImg").src = card.querySelector("img").src;
+        document.getElementById("modalFoundDesc").innerText = card.querySelector(".item-desc").innerText;
+        document.getElementById("modalFoundLoc").innerText = "Canteen";
+        document.getElementById("modalFoundDate").innerText = "10/23/25";
+        document.getElementById("claimModal").style.display="flex";
+    });
+});
+
+/* LOST DROPDOWN */
+document.getElementById("lostDropdown").addEventListener("change", function(){
+    let val = this.value;
+
+    if(val === "new"){
+        showUploadMode();
+    } else {
+        showSavedItem(val);
+    }
+});
+
+/* FILE UPLOAD CLICK */
+document.getElementById("lostUploadBox").onclick = () => {
+    document.getElementById("lostFileInput").click();
+};
+
+/* FILE UPLOAD PREVIEW */
+document.getElementById("lostFileInput").addEventListener("change", function(){
+    const file = this.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+    reader.onload = e => {
+        document.getElementById("lostItemImg").src = e.target.result;
+        document.getElementById("lostItemImg").style.display = "block";
+    };
+    reader.readAsDataURL(file);
+});
+
+/* FUNCTIONS */
+function showUploadMode(){
+    document.getElementById("lostUploadBox").style.display="block";
+    document.getElementById("lostItemImg").style.display="none";
+
+    document.getElementById("lostDescInput").style.display="block";
+    document.getElementById("lostLocInput").style.display="block";
+    document.getElementById("lostDateInput").style.display="block";
+
+    document.getElementById("lostDescInput").value="";
+    document.getElementById("lostLocInput").value="";
+    document.getElementById("lostDateInput").value="";
+}
+
+function showSavedItem(id){
+    let item = lostItems[id];
+
+    document.getElementById("lostUploadBox").style.display="none";
+    document.getElementById("lostItemImg").style.display="block";
+    document.getElementById("lostItemImg").src = item.img;
+
+    document.getElementById("lostDescInput").value = item.desc;
+    document.getElementById("lostLocInput").value = item.loc;
+    document.getElementById("lostDateInput").value = item.date;
+}
+
+function closeModal(){
+    document.getElementById("claimModal").style.display="none";
+}
+
+function goToClaim(){
+    window.location.href = "../trackback_A/ClaimAnItem.html";
+}
+</script>
 
 </body>
 </html>
