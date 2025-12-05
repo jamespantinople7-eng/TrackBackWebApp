@@ -49,6 +49,7 @@ body{background:#f5f7ff;}
   box-shadow:0px 2px 10px rgba(0,0,0,0.1);
   overflow:hidden;border:1px solid #eee;
   transition:0.2s;
+  position: relative;
 }
 
 .item-card:hover{
@@ -254,99 +255,160 @@ body{background:#f5f7ff;}
 
     </div>
 </div>
+<script type="module">
+  import { baseURL } from "../Controllers/baseURL.js";
+  import { getAllFoundItems } from "../Controllers/Lost And Found Functions/FoundItems.js";
 
-<script>
-/* SAMPLE DATA */
-const lostItems = {
-    1: {
-        img: "https://images.unsplash.com/photo-1521120098171-9533dfd5f68f",
-        desc: "Blue School ID",
-        loc: "Hallway",
-        date: "2025-10-20"
-    },
-    2: {
-        img: "https://images.unsplash.com/photo-1526304640581-33ba4bd34568",
-        desc: "Brown Leather Wallet",
-        loc: "Gym",
-        date: "2025-10-18"
+  // 🔹 This page = ID Cards → CategoryID = 1
+  const CATEGORY_ID = 1;
+
+  const grid = document.querySelector(".cards-grid");
+  const searchInput = document.querySelector(".search-box input");
+  const statusSelect = document.querySelectorAll(".filters-row select")[0]; // "All Status"
+  const sortSelect = document.querySelectorAll(".filters-row select")[1];   // "Sort by"
+
+  let allCategoryItems = [];
+
+  function formatTimeAgo(dateString) {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    if (isNaN(date)) return "";
+
+    const diffMs = Date.now() - date.getTime();
+    const diffMin = Math.floor(diffMs / 60000);
+    if (diffMin < 1) return "just now";
+    if (diffMin < 60) return `${diffMin} min${diffMin === 1 ? "" : "s"} ago`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr} hr${diffHr === 1 ? "" : "s"} ago`;
+    const diffDay = Math.floor(diffHr / 24);
+    return `${diffDay} day${diffDay === 1 ? "" : "s"} ago`;
+  }
+
+  function renderCards() {
+    if (!grid) return;
+
+    const term = (searchInput?.value || "").toLowerCase().trim();
+    const statusFilter = statusSelect?.value || "All Status";
+    const sortFilter = sortSelect?.value || "Sort by";
+
+    let list = allCategoryItems.slice();
+
+    // 🔍 Search by description / location
+    if (term) {
+      list = list.filter((item) => {
+        const desc = (item.Description || "").toLowerCase();
+        const loc = (item.LocationFound || "").toLowerCase();
+        return desc.includes(term) || loc.includes(term);
+      });
     }
-};
 
-/* OPEN MODAL */
-document.querySelectorAll(".claim-btn").forEach(btn=>{
-    btn.addEventListener("click", function(){
-        let card = this.closest(".item-card");
-        document.getElementById("modalFoundImg").src = card.querySelector("img").src;
-        document.getElementById("modalFoundDesc").innerText = card.querySelector(".item-desc").innerText;
-        document.getElementById("modalFoundLoc").innerText = "Canteen";
-        document.getElementById("modalFoundDate").innerText = "10/23/25";
-        document.getElementById("claimModal").style.display="flex";
+    // ✅ Status filter
+    if (statusFilter !== "All Status") {
+      list = list.filter(
+        (item) =>
+          (item.Status || "").toLowerCase() === statusFilter.toLowerCase()
+      );
+    }
+
+    // 🧮 Sort
+    if (sortFilter === "Recent") {
+      list.sort(
+        (a, b) =>
+          new Date(b.DateReported).getTime() -
+          new Date(a.DateReported).getTime()
+      );
+    }
+
+    grid.innerHTML = "";
+
+    if (!list.length) {
+      grid.innerHTML = `<p style="padding:10px;">No items found for this category.</p>`;
+      return;
+    }
+
+    list.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      const imgSrc = item.PhotoPath
+        ? item.PhotoPath.startsWith("http")
+          ? item.PhotoPath
+          : `${baseURL}${item.PhotoPath}`
+        : "https://via.placeholder.com/400x250?text=No+Image";
+
+      const rawStatus = item.Status || "Available";
+      const statusLower = rawStatus.toLowerCase();
+      const isPending = statusLower === "pending"; // 👈 only "Pending", not "Admin Approval"
+
+      const badgeText = rawStatus;
+      const buttonLabel = isPending ? "Pending Approval" : "Claim Item";
+
+      const timeAgo = formatTimeAgo(item.DateReported);
+
+      card.innerHTML = `
+        <span class="status-badge">${badgeText}</span>
+        <img src="${imgSrc}" alt="Found item">
+        <div class="item-info">
+          <div class="item-title">${item.Description || "Lost Item"}</div>
+          <div class="item-desc">${item.Description || ""}</div>
+          <div class="meta">⏱ ${timeAgo}</div>
+          <div class="meta">📍 ${item.LocationFound || "Unknown location"}</div>
+        </div>
+        <button class="claim-btn" ${isPending ? "disabled" : ""}>
+          ${buttonLabel}
+        </button>
+      `;
+
+      grid.appendChild(card);
     });
-});
+  }
 
-/* LOST DROPDOWN */
-document.getElementById("lostDropdown").addEventListener("change", function(){
-    let val = this.value;
+  async function initCategoryPage() {
+    if (!grid) return;
+    grid.innerHTML = "<p>Loading items...</p>";
 
-    if(val === "new"){
-        showUploadMode();
-    } else {
-        showSavedItem(val);
+    try {
+      const result = await getAllFoundItems();
+
+      if (!result.success) {
+        grid.innerHTML = `<p style="color:red;">${
+          result.message || "Failed to load items."
+        }</p>`;
+        return;
+      }
+
+      const items = result.data?.data || result.data || [];
+
+      // 🔥 Filter by Category + HIDE "Admin Approval"
+      allCategoryItems = items.filter(
+        (item) =>
+          String(item.CategoryID) === String(CATEGORY_ID) &&
+          (item.Status || "").toLowerCase() !== "admin approval"
+      );
+
+      if (!allCategoryItems.length) {
+        grid.innerHTML =
+          "<p>No items in this category yet (or they are still waiting for admin approval).</p>";
+        return;
+      }
+
+      renderCards();
+    } catch (err) {
+      console.error(err);
+      grid.innerHTML =
+        "<p style='color:red;'>Something went wrong loading items.</p>";
     }
-});
+  }
 
-/* FILE UPLOAD CLICK */
-document.getElementById("lostUploadBox").onclick = () => {
-    document.getElementById("lostFileInput").click();
-};
+  // Hook filters
+  if (searchInput) searchInput.addEventListener("input", renderCards);
+  if (statusSelect) statusSelect.addEventListener("change", renderCards);
+  if (sortSelect) sortSelect.addEventListener("change", renderCards);
 
-/* FILE UPLOAD PREVIEW */
-document.getElementById("lostFileInput").addEventListener("change", function(){
-    const file = this.files[0];
-    if(!file) return;
-
-    const reader = new FileReader();
-    reader.onload = e => {
-        document.getElementById("lostItemImg").src = e.target.result;
-        document.getElementById("lostItemImg").style.display = "block";
-    };
-    reader.readAsDataURL(file);
-});
-
-/* FUNCTIONS */
-function showUploadMode(){
-    document.getElementById("lostUploadBox").style.display="block";
-    document.getElementById("lostItemImg").style.display="none";
-
-    document.getElementById("lostDescInput").style.display="block";
-    document.getElementById("lostLocInput").style.display="block";
-    document.getElementById("lostDateInput").style.display="block";
-
-    document.getElementById("lostDescInput").value="";
-    document.getElementById("lostLocInput").value="";
-    document.getElementById("lostDateInput").value="";
-}
-
-function showSavedItem(id){
-    let item = lostItems[id];
-
-    document.getElementById("lostUploadBox").style.display="none";
-    document.getElementById("lostItemImg").style.display="block";
-    document.getElementById("lostItemImg").src = item.img;
-
-    document.getElementById("lostDescInput").value = item.desc;
-    document.getElementById("lostLocInput").value = item.loc;
-    document.getElementById("lostDateInput").value = item.date;
-}
-
-function closeModal(){
-    document.getElementById("claimModal").style.display="none";
-}
-
-function goToClaim(){
-    window.location.href = "../trackback_A/ClaimAnItem.html";
-}
+  // 🚀 Start
+  initCategoryPage();
 </script>
+
 
 </body>
 </html>
