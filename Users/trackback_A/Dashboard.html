@@ -147,10 +147,6 @@ body {
 .gamification-box,
 .recent-activity-box {
     background: #fff;
-/* UNIVERSAL BOX STYLE */
-.gamification-box,
-.recent-activity-box {
-    background: #fff;
     padding: 20px;
     border-radius: 14px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.10);
@@ -175,35 +171,17 @@ body {
     flex: 1;
     flex-direction: column;
     gap: 4px;
-.badge-icon img {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-}
-
-.badge-details {
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
 }
 
 .level-info {
     font-size: 20px;
     font-weight: 700;
     color: #00003A; /* dark navy like your sample */
-    font-size: 20px;
-    font-weight: 700;
-    color: #00003A; /* dark navy like your sample */
 }
 
 /* Progress bar */
-/* Progress bar */
 .progress-bar {
     width: 100%;
-    background: #e6e6e6;
-    height: 10px;
-    border-radius: 8px;
-    margin: 8px 0;
     background: #e6e6e6;
     height: 10px;
     border-radius: 8px;
@@ -213,77 +191,6 @@ body {
 .progress {
     height: 100%;
     background: #05005C;
-    border-radius: 8px;
-}
-
-/* Percentage label */
-.progress-label {
-    font-size: 13px;
-    color: #6f6f6f;
-    margin-top: -2px;
-}
-
-/* RECENT ACTIVITY – MATCH GAMIFICATION BOX */
-.recent-activity-box {
-    background: #fff;
-    padding: 20px;
-    border-radius: 14px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
-    width: 100%;
-    color: #000;
-    text-align: left;
-}
-
-.recent-activity-box h3 {
-    margin-bottom: 12px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #05005C;
-}
-
-
-/* GRID OF CARDS */
-.activity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 20px !important;   /* smaller gap between boxes */
-}
-
-/* INNER CARDS (white + border) */
-.activity-card {
-    background: #f8f9ff;
-    padding: 18px;
-    border-radius: 14px;
-    text-align: center;
-    border: 1px solid #d9dff5;
-    transition: transform 0.2s;
-}
-
-.activity-card:hover {
-    transform: scale(1.03);
-}
-
-.activity-number {
-    font-size: 28px;
-    font-weight: 700;
-    color: #003c8f;
-}
-
-.activity-label {
-    font-size: 14px;
-    margin-top: 6px;
-    color: #333;
-}
-
-
-/* -------- RESPONSIVE FIX -------- */
-@media (max-width: 900px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ---------- TASK LIST ---------- */
     border-radius: 8px;
 }
 
@@ -387,7 +294,6 @@ body {
     border-radius: 18px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     margin-top: 30px;
-    margin-top: 30px;
 }
 
 .category-box h3 {
@@ -401,14 +307,11 @@ body {
     display: flex;
     justify-content: center;
     gap: 70px;
-    justify-content: center;
-    gap: 70px;
     flex-wrap: wrap;
     padding: 10px 0;
 }
 
 .category-item {
-    width: 120px;
     width: 120px;
     height: 120px;
     background: #ffffff;
@@ -416,10 +319,8 @@ body {
     box-shadow: 0 4px 10px rgba(0,0,0,0.10);
     display: flex;
     flex-direction: column;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
     gap: 10px;
     cursor: pointer;
     transition: 0.2s;
@@ -443,15 +344,11 @@ body {
 }
 
 .category-item:hover span,
-.category-item:hover span,
 .category-item:hover svg {
-    color: white;
-    fill: white;
     color: white;
     fill: white;
 }
 
-/* ---------- LATEST ITEMS CARDS ---------- */
 /* ---------- LATEST ITEMS CARDS ---------- */
 .latest {
     margin-top: 30px;
@@ -742,7 +639,6 @@ function goTo(page) {
 <!-- MAIN CONTENT -->
 <div class="main">
 
-
     <div class="top-bar">
         <h2>Dashboard</h2>
 
@@ -820,15 +716,7 @@ function goTo(page) {
                     <span>Report a lost item (+20 pts)</span>
                     <button class="task-btn">Do Task</button>
                 </div>
-                <div class="task-item">
-                    <span>Report a lost item (+20 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
 
-                <div class="task-item">
-                    <span>View 5 items (+10 pts)</span>
-                    <button class="task-btn">Do Task</button>
-                </div>
                 <div class="task-item">
                     <span>View 5 items (+10 pts)</span>
                     <button class="task-btn">Do Task</button>
@@ -859,7 +747,6 @@ function goTo(page) {
 <div class="category-box">
     <h3>Browse by Category</h3>
 
-    <div class="category-list">
     <div class="category-list">
 
         <!-- ID Cards -->
@@ -929,9 +816,6 @@ function goTo(page) {
             </svg>
             <span>Personal</span>
         </div>
-
-    </div>
-</div>
 
     </div>
 </div>
