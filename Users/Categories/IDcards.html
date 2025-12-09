@@ -258,38 +258,120 @@ body{background:#f5f7ff;}
 <script type="module">
   import { baseURL } from "../Controllers/baseURL.js";
   import { getAllFoundItems } from "../Controllers/Lost And Found Functions/FoundItems.js";
+  import { createClaim } from "../Controllers/Lost And Found Functions/Claims.js";
+  import { reportLostItem } from "../Controllers/Lost And Found Functions/LostItems.js";
 
   // 🔹 This page = ID Cards → CategoryID = 1
   const CATEGORY_ID = 1;
 
-  const grid = document.querySelector(".cards-grid");
-  const searchInput = document.querySelector(".search-box input");
+  const grid         = document.querySelector(".cards-grid");
+  const searchInput  = document.querySelector(".search-box input");
   const statusSelect = document.querySelectorAll(".filters-row select")[0]; // "All Status"
-  const sortSelect = document.querySelectorAll(".filters-row select")[1];   // "Sort by"
+  const sortSelect   = document.querySelectorAll(".filters-row select")[1]; // "Sort by"
 
-  let allCategoryItems = [];
+  // 🔔 Modal elements
+  const claimModal      = document.getElementById("claimModal");
+  const modalFoundImg   = document.getElementById("modalFoundImg");
+  const modalFoundDesc  = document.getElementById("modalFoundDesc");
+  const modalFoundLoc   = document.getElementById("modalFoundLoc");
+  const modalFoundDate  = document.getElementById("modalFoundDate");
+
+  // LOST ITEM (right column)
+  const lostDropdown   = document.getElementById("lostDropdown");
+  const lostUploadBox  = document.getElementById("lostUploadBox");
+  const lostFileInput  = document.getElementById("lostFileInput");
+  const lostItemImg    = document.getElementById("lostItemImg");
+  const lostDescInput  = document.getElementById("lostDescInput");
+  const lostLocInput   = document.getElementById("lostLocInput");
+  const lostDateInput  = document.getElementById("lostDateInput");
+
+  let allCategoryItems   = [];
+  let currentFoundItem   = null;
+  let currentFoundImgSrc = "";
 
   function formatTimeAgo(dateString) {
     if (!dateString) return "";
     const date = new Date(dateString);
     if (isNaN(date)) return "";
 
-    const diffMs = Date.now() - date.getTime();
+    const diffMs  = Date.now() - date.getTime();
     const diffMin = Math.floor(diffMs / 60000);
     if (diffMin < 1) return "just now";
     if (diffMin < 60) return `${diffMin} min${diffMin === 1 ? "" : "s"} ago`;
-    const diffHr = Math.floor(diffMin / 60);
+    const diffHr  = Math.floor(diffMin / 60);
     if (diffHr < 24) return `${diffHr} hr${diffHr === 1 ? "" : "s"} ago`;
     const diffDay = Math.floor(diffHr / 24);
     return `${diffDay} day${diffDay === 1 ? "" : "s"} ago`;
   }
 
+  // 🔁 reset right-side fields when opening modal
+  function resetLostSide() {
+    if (lostDropdown)  lostDropdown.value = "new";
+    if (lostItemImg)   lostItemImg.style.display = "none";
+    if (lostDescInput) lostDescInput.value = "";
+    if (lostLocInput)  lostLocInput.value = "";
+    if (lostDateInput) lostDateInput.value = "";
+  }
+
+  // 🔓 open modal and fill with found item data
+  function openClaimModal(item, imgSrc) {
+    currentFoundItem   = item;
+    currentFoundImgSrc = imgSrc;
+
+    modalFoundImg.src          = imgSrc;
+    modalFoundDesc.textContent = item.Description || "Found item";
+    modalFoundLoc.textContent  = item.LocationFound || "Unknown location";
+    modalFoundDate.textContent = item.DateReported
+      ? new Date(item.DateReported).toLocaleString("en-PH", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "";
+
+    resetLostSide();
+    claimModal.style.display = "flex";
+  }
+
+  // expose closeModal for inline onclick="closeModal()"
+  window.closeModal = function () {
+    claimModal.style.display = "none";
+  };
+
+  // click outside to close
+  claimModal.addEventListener("click", (e) => {
+    if (e.target === claimModal) {
+      window.closeModal();
+    }
+  });
+
+  // 📷 file upload preview for lost item
+  if (lostUploadBox && lostFileInput && lostItemImg) {
+    lostUploadBox.addEventListener("click", () => {
+      lostFileInput.click();
+    });
+
+    lostFileInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        lostItemImg.src = e.target.result;
+        lostItemImg.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderCards() {
     if (!grid) return;
 
-    const term = (searchInput?.value || "").toLowerCase().trim();
+    const term         = (searchInput?.value || "").toLowerCase().trim();
     const statusFilter = statusSelect?.value || "All Status";
-    const sortFilter = sortSelect?.value || "Sort by";
+    const sortFilter   = sortSelect?.value || "Sort by";
 
     let list = allCategoryItems.slice();
 
@@ -297,7 +379,7 @@ body{background:#f5f7ff;}
     if (term) {
       list = list.filter((item) => {
         const desc = (item.Description || "").toLowerCase();
-        const loc = (item.LocationFound || "").toLowerCase();
+        const loc  = (item.LocationFound || "").toLowerCase();
         return desc.includes(term) || loc.includes(term);
       });
     }
@@ -330,23 +412,21 @@ body{background:#f5f7ff;}
       const card = document.createElement("div");
       card.className = "item-card";
 
+      // make sure tag stays on top of image
+      card.style.position = "relative";
+
       const imgSrc = item.PhotoPath
         ? item.PhotoPath.startsWith("http")
           ? item.PhotoPath
           : `${baseURL}${item.PhotoPath}`
         : "https://via.placeholder.com/400x250?text=No+Image";
 
-      const rawStatus = item.Status || "Available";
-      const statusLower = rawStatus.toLowerCase();
-      const isPending = statusLower === "pending"; // 👈 only "Pending", not "Admin Approval"
-
-      const badgeText = rawStatus;
-      const buttonLabel = isPending ? "Pending Approval" : "Claim Item";
-
-      const timeAgo = formatTimeAgo(item.DateReported);
+      const status    = item.Status || "Available";
+      const timeAgo   = formatTimeAgo(item.DateReported);
+      const isPending = status.toLowerCase() === "pending";
 
       card.innerHTML = `
-        <span class="status-badge">${badgeText}</span>
+        <span class="status-badge">${status}</span>
         <img src="${imgSrc}" alt="Found item">
         <div class="item-info">
           <div class="item-title">${item.Description || "Lost Item"}</div>
@@ -355,9 +435,18 @@ body{background:#f5f7ff;}
           <div class="meta">📍 ${item.LocationFound || "Unknown location"}</div>
         </div>
         <button class="claim-btn" ${isPending ? "disabled" : ""}>
-          ${buttonLabel}
+          ${isPending ? "Pending Approval" : "Claim Item"}
         </button>
       `;
+
+      const claimBtn = card.querySelector(".claim-btn");
+
+      // only allow click if not pending
+      if (!isPending) {
+        claimBtn.addEventListener("click", () => {
+          openClaimModal(item, imgSrc);
+        });
+      }
 
       grid.appendChild(card);
     });
@@ -379,16 +468,16 @@ body{background:#f5f7ff;}
 
       const items = result.data?.data || result.data || [];
 
-      // 🔥 Filter by Category + HIDE "Admin Approval"
+      // 🔥 Filter by Category + hide those waiting for admin approval
       allCategoryItems = items.filter(
         (item) =>
           String(item.CategoryID) === String(CATEGORY_ID) &&
-          (item.Status || "").toLowerCase() !== "admin approval"
+          item.Status !== "Admin Approval"
       );
 
       if (!allCategoryItems.length) {
         grid.innerHTML =
-          "<p>No items in this category yet (or they are still waiting for admin approval).</p>";
+          "<p>No items in this category yet. Check again later.</p>";
         return;
       }
 
@@ -400,10 +489,60 @@ body{background:#f5f7ff;}
     }
   }
 
-  // Hook filters
-  if (searchInput) searchInput.addEventListener("input", renderCards);
+  // 🌟 When clicking "Request Claim" in modal
+  window.goToClaim = async function () {
+    if (!currentFoundItem) {
+      alert("Please select an item to claim first.");
+      return;
+    }
+
+    const desc     = (lostDescInput?.value || "").trim();
+    const loc      = (lostLocInput?.value || "").trim();
+    const dateLost = lostDateInput?.value || "";
+
+    if (!desc || !loc || !dateLost) {
+      alert("Please fill in description, location and date for your lost item.");
+      return;
+    }
+
+    // Payload for My Lost Items – status will be "Found"
+    const lostPayload = {
+      Description: desc,
+      LocationLost: loc,
+      DateLost: dateLost,
+      CategoryID: currentFoundItem.CategoryID,
+      Status: "Found",
+      // Optional link to found item if you support it in your backend:
+      FoundItemID: currentFoundItem.ItemID,
+    };
+
+    try {
+      // 1) Add to My Lost Items as "Found"
+      const lostRes = await reportLostItem(lostPayload);
+      if (!lostRes.success) {
+        alert(lostRes.message || "Failed to add in My Lost Items.");
+        return;
+      }
+
+      // 2) Create claim request for this found item
+      const claimRes = await createClaim(currentFoundItem.ItemID, "");
+      if (!claimRes.success) {
+        alert(claimRes.message || "Failed to send claim request.");
+        return;
+      }
+
+      alert("Request sent! The item was added to your My Lost Items as 'Found'.");
+      window.closeModal();
+    } catch (err) {
+      console.error(err);
+      alert(err.message || "Something went wrong while submitting your request.");
+    }
+  };
+
+  // Attach filters
+  if (searchInput)  searchInput.addEventListener("input", renderCards);
   if (statusSelect) statusSelect.addEventListener("change", renderCards);
-  if (sortSelect) sortSelect.addEventListener("change", renderCards);
+  if (sortSelect)   sortSelect.addEventListener("change", renderCards);
 
   // 🚀 Start
   initCategoryPage();
